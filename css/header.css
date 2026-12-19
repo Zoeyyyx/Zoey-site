@@ -68,9 +68,11 @@ body:not([data-page="admin"]) .topbar,
 }
 
 .global-header-brand-mark {
+  flex: 0 0 46px;
   width: 46px;
   height: 46px;
-  border-radius: 16px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
   display: grid;
   place-items: center;
   background:
@@ -291,9 +293,10 @@ body:not([data-page="admin"]) .topbar,
 }
 
 .global-header.topbar.is-condensed .global-header-brand-mark {
+  flex-basis: 42px;
   width: 42px;
   height: 42px;
-  border-radius: 14px;
+  border-radius: 50%;
 }
 
 .global-header.topbar.is-hidden {

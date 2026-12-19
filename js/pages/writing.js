@@ -61,7 +61,6 @@ function createPostCard(post) {
         <div class="writing-card-cover">${coverMarkup}</div>
         <div class="writing-card-copy">
           <div class="writing-card-meta">
-            <span class="writing-card-category">${escapeHtml(post.category)}</span>
             <time datetime="${escapeHtml(post.publish_date)}">${escapeHtml(formatDate(post.publish_date))}</time>
           </div>
           <h3>${escapeHtml(post.title)}</h3>
@@ -167,8 +166,7 @@ function renderSections(categories) {
         <section class="writing-section">
           <header class="writing-section-head">
             <div>
-              <p class="section-label">${escapeHtml(category.label)}</p>
-              <h3>${escapeHtml(category.label)}</h3>
+              <h2>${escapeHtml(category.label)}</h2>
             </div>
           </header>
           <div class="writing-card-list">

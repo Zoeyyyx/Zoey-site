@@ -38,7 +38,7 @@ body[data-page="writing-article"] .topbar {
 
 .writing-card-copy h3,
 .writing-feed-intro h2,
-.writing-section-head h3,
+.writing-section-head h2,
 .writing-panel h3 {
   margin: 0;
   font-family: "Times New Roman", "Cormorant Garamond", serif;
@@ -150,11 +150,6 @@ body[data-page="writing-article"] .topbar {
   justify-content: space-between;
   gap: 16px;
   padding: 0 4px;
-}
-
-.writing-section-head h3 {
-  font-size: clamp(1.8rem, 3vw, 2.4rem);
-  line-height: 1;
 }
 
 .writing-more-link {

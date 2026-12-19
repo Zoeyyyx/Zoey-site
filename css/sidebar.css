@@ -93,7 +93,7 @@
   gap: 12px;
   width: 100%;
   min-height: 44px;
-  padding: 0 12px 0 30px;
+  padding: 0 12px;
   border: 0;
   border-radius: 999px;
   background: transparent;
@@ -115,20 +115,7 @@
 .subpage-sidebar-left .subpage-side-chip-row > .subpage-side-chip::before,
 .subpage-sidebar-left .subpage-side-chip-row > a::before,
 .subpage-sidebar-left .subpage-side-chip-row > button::before {
-  content: "";
-  position: absolute;
-  left: 10px;
-  top: 50%;
-  width: 8px;
-  height: 8px;
-  border: 1px solid rgba(94, 79, 65, 0.32);
-  border-radius: 50%;
-  transform: translateY(-50%);
-  transition:
-    background-color var(--motion-mid) var(--ease-standard),
-    border-color var(--motion-mid) var(--ease-standard),
-    opacity var(--motion-mid) var(--ease-standard);
-  opacity: 0.72;
+  display: none;
 }
 
 .sidebar-action + .sidebar-action,
@@ -197,8 +184,7 @@
 .subpage-sidebar-left .visual-filter-button:hover::before,
 .subpage-sidebar-left .view-toggle:hover::before,
 .subpage-sidebar-left .subpage-side-list > a:hover::before {
-  background: rgba(94, 79, 65, 0.18);
-  border-color: rgba(94, 79, 65, 0.42);
+  display: none;
 }
 
 .subpage-sidebar-left .writing-category-button.is-active,
@@ -213,13 +199,29 @@
   transform: none;
 }
 
+.subpage-sidebar-left .writing-category-button.is-active::after,
+.subpage-sidebar-left .visual-filter-button.is-active::after,
+.subpage-sidebar-left .view-toggle.is-active::after,
+.subpage-sidebar-left .subpage-side-list > .is-active::after,
+.subpage-sidebar-left .subpage-side-list > [aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: auto;
+  bottom: 4px;
+  width: min(76px, 46%);
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-yellow-soft, #ffd75a), var(--color-yellow, #f2b705));
+  transform: none;
+}
+
 .subpage-sidebar-left .writing-category-button.is-active::before,
 .subpage-sidebar-left .visual-filter-button.is-active::before,
 .subpage-sidebar-left .view-toggle.is-active::before,
 .subpage-sidebar-left .subpage-side-list > .is-active::before,
 .subpage-sidebar-left .subpage-side-list > [aria-current="page"]::before {
-  background: rgba(94, 79, 65, 0.22);
-  border-color: rgba(94, 79, 65, 0.54);
+  display: none;
 }
 
 body[data-page="notes"] .subpage-sidebar-left {

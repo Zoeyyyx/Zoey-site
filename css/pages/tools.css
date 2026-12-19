@@ -56,7 +56,8 @@
 }
 
 .tool-card-primary {
-  min-height: 260px;
+  min-height: 0;
+  align-content: start;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(247, 241, 233, 0.94)),
     radial-gradient(circle at top right, rgba(242, 231, 210, 0.5), transparent 42%);

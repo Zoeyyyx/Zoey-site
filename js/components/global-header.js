@@ -93,12 +93,12 @@ function buildNavItems(items, root, activeId) {
     .join("");
 }
 
-function buildHeaderMarkup(root, activeId) {
+export function buildHeaderMarkup(root, activeId) {
   return `
     <div class="global-header-shell">
       <div class="global-header-brand-wrap">
         <a class="global-header-brand" href="${resolveSitePath(`${root}index.html`)}" aria-label="回到 Zoey 首页">
-          <span class="global-header-brand-mark">Z</span>
+          <span class="global-header-brand-mark"><img src="${root}assets/brand/zoey-v2.2.svg" alt="" /></span>
           <span class="global-header-brand-copy">
             <strong>Zoey</strong>
             <small>notes, works, fragments</small>
@@ -130,59 +130,21 @@ function bindMobileMenu(header) {
     menuButton.setAttribute("aria-expanded", String(isOpen));
   });
 
-  nav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      nav.classList.remove("is-open");
-      menuButton.classList.remove("is-open");
-      menuButton.setAttribute("aria-expanded", "false");
-    });
-  });
-}
-
-function bindScrollBehavior(header) {
-  let lastY = window.scrollY;
-  let ticking = false;
-
-  const syncState = () => {
-    const currentY = window.scrollY;
-    const delta = currentY - lastY;
-    const nav = header.querySelector(".global-header-nav");
-    const isMenuOpen = Boolean(nav?.classList.contains("is-open"));
-
-    header.classList.toggle("is-scrolled", currentY > 8);
-    header.classList.toggle("is-condensed", currentY > 30);
-
-    if (isMenuOpen || currentY <= 72) {
-      header.classList.remove("is-hidden");
-    } else if (delta > 10 && currentY > 220) {
-      header.classList.add("is-hidden");
-    } else if (delta < -8) {
-      header.classList.remove("is-hidden");
-    }
-
-    lastY = currentY;
-    ticking = false;
+  const closeMenu = () => {
+    nav.classList.remove("is-open");
+    menuButton.classList.remove("is-open");
+    menuButton.setAttribute("aria-expanded", "false");
   };
 
-  syncState();
-
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (ticking) {
-        return;
-      }
-
-      ticking = true;
-      window.requestAnimationFrame(syncState);
-    },
-    { passive: true }
-  );
+  nav.addEventListener("click", (event) => {
+    if (event.target.closest("a")) closeMenu();
+  });
+  window.addEventListener("pageshow", closeMenu);
 }
 
 export function initGlobalHeader() {
   const header = document.querySelector(".topbar");
-  if (!header || document.body.dataset.page === "admin") {
+  if (!header || header.dataset.headerReady || document.body.dataset.page === "admin") {
     return;
   }
 
@@ -190,7 +152,9 @@ export function initGlobalHeader() {
   const root = document.body.dataset.navRoot || "";
 
   header.classList.add("global-header");
-  header.innerHTML = buildHeaderMarkup(root, activeId);
+  if (!header.querySelector(".global-header-shell")) {
+    header.innerHTML = buildHeaderMarkup(root, activeId);
+  }
+  header.dataset.headerReady = "true";
   bindMobileMenu(header);
-  bindScrollBehavior(header);
 }

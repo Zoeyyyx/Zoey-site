@@ -1,0 +1,49 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AlbumViewer from '../components/AlbumViewer.astro';
+import '../styles/gallery.css';
+import '../styles/album-viewer.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const fixture = import.meta.env.DEV ? base + 'src/dev/gallery-fixtures.js' : undefined;
+const filters = [
+  ['all', '全部'],
+  ['photo', '摄影'],
+  ['drawing', '绘画'],
+];
+---
+<Layout page="gallery" title="Zoey | 视觉" description="Zoey 的摄影与绘画画册。">
+  <main class="subpage-main visual-page album-page" data-album-page data-fixture={fixture}>
+    <div class="subpage-system">
+      <aside class="subpage-sidebar-left" aria-label="视觉分类与目录">
+        <div class="subpage-rail-card">
+          <div class="subpage-rail-head"><h1>视觉</h1></div>
+          <div class="sidebar-body">
+            <div class="album-filter-section">
+              <div class="album-filters" role="group" aria-label="画册分类">
+              {filters.map(([key, label]) => (
+                <button type="button" data-album-filter={key} aria-pressed={key === 'all' ? 'true' : 'false'}>{label}</button>
+              ))}
+              </div>
+            </div>
+            <nav aria-labelledby="album-catalog-title">
+              <div class="album-catalog-head">
+                <h2 id="album-catalog-title">画册目录</h2>
+                <span data-album-count aria-label="当前分类画册数量"></span>
+              </div>
+              <ol class="album-catalog" data-album-catalog></ol>
+            </nav>
+          </div>
+        </div>
+      </aside>
+
+      <section class="subpage-content-main album-stage" data-album-stage aria-label="画册总览">
+        <p class="album-status" data-album-status role="status">正在载入画册…</p>
+        <div class="album-grid" data-album-grid></div>
+        <AlbumViewer />
+      </section>
+
+      <aside class="subpage-sidebar-right album-detail" data-album-detail aria-label="画册信息" aria-live="polite" aria-atomic="true"></aside>
+    </div>
+  </main>
+</Layout>

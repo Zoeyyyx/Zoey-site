@@ -1,0 +1,243 @@
+.album-page[data-viewer] {
+  padding-bottom: 0;
+}
+
+.album-page[data-viewer] .album-stage {
+  display: block;
+  padding: 0;
+  background: #fff;
+}
+
+.album-stage:has(.album-viewer:not([hidden])) {
+  scroll-margin-top: var(--global-header-height, 88px);
+}
+
+.album-stage [hidden] {
+  display: none;
+}
+
+.album-viewer {
+  --viewer-arrow-width: clamp(32px, 4.6%, 48px);
+  --viewer-thumb-height: clamp(64px, 8.5dvh, 88px);
+  --viewer-thumbnail-gap: 2px;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) clamp(44px, 6.2dvh, 56px) auto;
+  gap: 2px;
+  box-sizing: border-box;
+  height: calc(100dvh - var(--global-header-height, 88px));
+  min-height: 220px;
+  padding-block: clamp(16px, 2dvh, 24px) clamp(8px, 1.5dvh, 18px);
+  background: #fff;
+  color: var(--album-ink);
+}
+
+.album-viewer:fullscreen,
+.viewer-fullscreen-dialog,
+.viewer-fullscreen-dialog .album-viewer {
+  width: 100%;
+  height: 100%;
+}
+
+.viewer-fullscreen-dialog {
+  position: fixed;
+  inset: 0;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+.album-viewer button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.album-viewer svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.55px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.viewer-toolbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding-inline: clamp(12px, 2.6%, 28px);
+  font-size: clamp(0.88rem, 1.22vw, 1.2rem);
+}
+
+.viewer-toolbar button {
+  min-height: 44px;
+  padding: 0 4px;
+  color: #4b5664;
+}
+
+.viewer-toolbar button:hover,
+.viewer-arrow:not(:disabled):hover {
+  color: var(--album-ink);
+}
+
+.viewer-back {
+  justify-self: start;
+  gap: 8px;
+}
+
+.viewer-counter {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.viewer-fullscreen {
+  justify-self: end;
+  min-width: 40px;
+}
+
+.viewer-body {
+  display: grid;
+  min-height: 0;
+  grid-template-columns: var(--viewer-arrow-width) minmax(0, 1fr) var(--viewer-arrow-width);
+}
+
+.album-viewer .viewer-arrow {
+  align-self: center;
+  min-height: 48px;
+  padding: 0;
+  color: #68717d;
+}
+
+.album-viewer .viewer-arrow:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+.viewer-display {
+  position: relative;
+  min-height: 0;
+  touch-action: pan-y pinch-zoom;
+}
+
+.viewer-photos,
+.viewer-photo {
+  position: absolute;
+  inset: 0;
+}
+
+.viewer-photo {
+  background: white;
+}
+
+.viewer-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  object-fit: contain;
+}
+
+.viewer-notice {
+  position: absolute;
+  inset: 50% 0 auto;
+  display: grid;
+  justify-items: center;
+  justify-content: center;
+  gap: 8px;
+  transform: translateY(-50%);
+  color: #4b5664;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.viewer-notice[data-over-photo] {
+  inset: auto 0 0;
+  transform: none;
+  background: #fffffff5;
+  padding: 8px;
+}
+
+.viewer-notice button {
+  padding: 4px 8px;
+  color: var(--album-active);
+  text-decoration: underline;
+}
+
+.viewer-tools {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.viewer-wheel-hint {
+  color: #80868c;
+  font-size: .78em;
+  transition: opacity 180ms;
+}
+
+.album-viewer[data-wheel-used] .viewer-wheel-hint { opacity: 0; }
+
+.viewer-filmstrip {
+  position: relative;
+  height: calc(var(--viewer-thumb-height) + 8px);
+  margin-inline: clamp(10px, 2%, 20px);
+  overflow: clip;
+}
+
+.viewer-filmstrip:empty { display: none; }
+
+.viewer-filmstrip button {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(var(--dock-width), calc(var(--viewer-thumb-height) * 1.5));
+  aspect-ratio: 3 / 2;
+  padding: 0;
+}
+
+.viewer-filmstrip button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media (hover: none), (max-width: 640px) {
+  .viewer-wheel-hint { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewer-wheel-hint { transition: none; }
+}
+
+.viewer-filmstrip img,
+.viewer-thumb-placeholder {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  object-fit: cover;
+  background: #f2f3f4;
+}
+
+@media (max-width: 640px) {
+  .album-viewer {
+    --viewer-arrow-width: 28px;
+    --viewer-thumbnail-gap: 1px;
+  }
+
+  .album-viewer svg {
+    width: 19px;
+    height: 19px;
+  }
+}

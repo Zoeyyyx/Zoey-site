@@ -1,0 +1,13 @@
+{
+  "name": "astro-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/legacy.mjs && astro dev",
+    "build": "node scripts/legacy.mjs && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "7.5.2"
+  }
+}

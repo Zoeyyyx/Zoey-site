@@ -4,6 +4,7 @@ const ADMIN_NAV_ITEMS = [
   { id: "posts", href: "posts.html", label: "文章" },
   { id: "gallery", href: "gallery.html", label: "视觉" },
   { id: "music", href: "music.html", label: "音乐" },
+  { id: "background-music", href: "music.html?view=background", label: "浮窗音乐" },
   { id: "music-reviews", href: "music.html?view=reviews", label: "乐评" }
 ];
 

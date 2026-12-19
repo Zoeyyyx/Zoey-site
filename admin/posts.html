@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
@@ -8,7 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style.css?v=20260531-admin-ux">
+  <link rel="icon" sizes="any" href="../assets/brand/zoey-v2.2.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/zoey-v2.2-32.png" />
+  <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/brand/zoey-v2.2.svg" />
+  <link rel="apple-touch-icon" sizes="192x192" href="../assets/brand/zoey-v2.2-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/brand/zoey-v2.2-512.png" />
 </head>
 <body data-page="admin" data-admin-page="posts">
   <div class="page-shell page-shell-wide">
@@ -33,14 +38,17 @@
           <p class="section-label">Admin / Posts</p>
           <h1>文章管理</h1>
         </div>
-        <button class="admin-primary-button" id="createNewRecord" type="button">新建文章</button>
+        <div class="admin-titlebar-actions">
+          <p class="lead">先写标题、Slug 与摘要，再上传封面并保存正文。封面 URL 仍走原 Storage 字段。</p>
+          <button class="admin-primary-button" id="createNewRecord" type="button">新建文章</button>
+        </div>
       </section>
 
       <p class="admin-notice" id="adminNotice" hidden></p>
 
       <section class="admin-crud-layout">
         <aside class="paper admin-list-panel">
-          <p class="section-label">Records</p>
+          <p class="section-label">文章列表</p>
           <div class="admin-record-list" id="adminRecordList" aria-live="polite"></div>
         </aside>
 

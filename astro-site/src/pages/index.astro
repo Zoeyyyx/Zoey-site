@@ -1,0 +1,61 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout page="home" title="Zoey | 个人网站" description="Zoey 的个人网站首页，收纳碎碎念、文章、音乐、视觉与工具。">
+
+  <main class="home-page">
+    <section class="home-hero hero" aria-label="Zoey 世界入口">
+      <img class="hero-cover hero-visual__image" id="homeHeroImage" alt="">
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-content hero-copy" id="homeHeroCopy"></div>
+    </section>
+
+    <div class="home-scroll-layer">
+      <section class="home-section recent">
+        <div class="home-section-heading">
+          <div>
+            <p class="section-label">Recent Activity</p>
+            <h2>最近更新。</h2>
+          </div>
+          <div class="home-recent-stats" id="homeRecentStats" aria-label="站点内容统计"></div>
+        </div>
+        <div class="home-recent-grid" id="homeRecentGrid" aria-live="polite"></div>
+      </section>
+
+      <section class="home-section sections">
+        <div class="home-section-heading">
+          <div>
+            <p class="section-label">Sections</p>
+            <h2>栏目精选</h2>
+          </div>
+          <p>按栏目继续浏览。</p>
+        </div>
+        <div class="home-browse-grid" id="homeBrowseGrid" aria-live="polite"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="home-footer" aria-label="页脚">
+    <div class="home-footer__inner">
+      <div class="home-footer__brand">
+        <strong>Zoey Site</strong>
+        <p>Notes, Works, Fragments</p>
+      </div>
+
+      <nav class="home-footer__nav" aria-label="Footer Navigation">
+        <p>Navigation</p>
+        <a href="notes.html">Notes</a>
+        <a data-astro-reload href="writing.html">Writing</a>
+        <a data-astro-reload href="music.html">Music</a>
+        <a data-astro-reload href="gallery.html">Visual</a>
+        <a data-astro-reload href="tools.html">Tools</a>
+      </nav>
+
+      <div class="home-footer__meta">
+        <p>Updated from Shanghai / Tokyo</p>
+        <p>© 2026 Zoey</p>
+      </div>
+    </div>
+  </footer>
+</Layout>

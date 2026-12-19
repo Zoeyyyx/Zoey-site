@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
@@ -8,7 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style.css?v=20260531-admin-ux">
+  <link rel="icon" sizes="any" href="../assets/brand/zoey-v2.2.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/zoey-v2.2-32.png" />
+  <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/brand/zoey-v2.2.svg" />
+  <link rel="apple-touch-icon" sizes="192x192" href="../assets/brand/zoey-v2.2-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/brand/zoey-v2.2-512.png" />
 </head>
 <body data-page="admin" data-admin-page="music">
   <div class="page-shell page-shell-wide">
@@ -36,6 +41,7 @@
         <div class="admin-titlebar-actions">
           <div class="admin-mode-switch" aria-label="音乐管理模式">
             <button class="admin-secondary-button is-active" id="musicItemsMode" data-admin-view="music-items" type="button">音乐条目</button>
+            <button class="admin-secondary-button" id="backgroundMusicMode" data-admin-view="background-music" type="button">背景音乐</button>
             <button class="admin-secondary-button" id="musicReviewsMode" data-admin-view="music-reviews" type="button">乐评</button>
           </div>
           <button class="admin-primary-button" id="createNewRecord" type="button">新建音乐条目</button>
@@ -46,7 +52,7 @@
 
       <section class="admin-crud-layout">
         <aside class="paper admin-list-panel">
-          <p class="section-label">Records</p>
+          <p class="section-label">音乐列表</p>
           <div class="admin-record-list" id="adminRecordList" aria-live="polite"></div>
         </aside>
 
@@ -96,6 +102,55 @@
             <div class="admin-form-actions">
               <button class="admin-primary-button" type="submit">保存</button>
               <button class="admin-danger-button" id="deleteRecord" type="button">删除</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="paper admin-editor-panel" id="backgroundMusicPanel" data-admin-panel="background-music" hidden>
+          <form class="admin-form" id="backgroundMusicForm">
+            <input type="hidden" name="id">
+            <input type="hidden" name="audio_url">
+            <div class="admin-settings-head">
+              <div>
+                <p class="section-label">Background Queue</p>
+                <h2>浮窗背景音乐</h2>
+              </div>
+              <p>这里只放网站左下角播放器的背景音乐队列，不会混入“音乐条目”和你的个人创作音乐。</p>
+            </div>
+            <div class="admin-form-grid">
+              <label class="admin-field">
+                <span>歌曲名</span>
+                <input type="text" name="title" required>
+              </label>
+              <label class="admin-field">
+                <span>演唱者 / 来源</span>
+                <input type="text" name="artist" placeholder="可写歌手、采样来源或 Zoey">
+              </label>
+              <label class="admin-field">
+                <span>发布日期</span>
+                <input type="datetime-local" name="publish_date">
+              </label>
+              <label class="admin-field">
+                <span>播放排序</span>
+                <input type="number" name="sort_order" placeholder="数字越小越靠前">
+              </label>
+              <label class="admin-field admin-field-wide">
+                <span>背景音频上传</span>
+                <input type="file" name="audio_file" accept="audio/*">
+                <small class="admin-field-note">建议放环境音乐、氛围采样或站点背景歌，不放个人作品成品。</small>
+              </label>
+              <label class="admin-field admin-field-wide">
+                <span>歌词 / 一行提示</span>
+                <textarea name="lyrics_or_notes" rows="8" placeholder="每行一句，浮窗会按播放进度切换。"></textarea>
+              </label>
+            </div>
+            <label class="admin-checkbox">
+              <input type="checkbox" name="is_published">
+              <span>加入前台背景音乐队列</span>
+            </label>
+            <div class="admin-form-actions">
+              <button class="admin-primary-button" type="submit">保存背景音乐</button>
+              <button class="admin-danger-button" id="deleteBackgroundMusicRecord" type="button">删除</button>
             </div>
           </form>
         </section>

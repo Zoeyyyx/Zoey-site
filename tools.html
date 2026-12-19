@@ -1,27 +1,149 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zoey | 工具</title>
+  <title>Zoey | 工具箱</title>
   <meta name="description" content="Zoey 的工具入口页，收纳练习器与站内小工具。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Playfair+Display:wght@600;700&display=optional" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20261216-stable-nav">
+  <link rel="icon" sizes="any" href="./assets/brand/zoey-v2.2.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/brand/zoey-v2.2-32.png" />
+  <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/brand/zoey-v2.2.svg" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./assets/brand/zoey-v2.2-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./assets/brand/zoey-v2.2-512.png" />
 </head>
-<body data-page="tools">
+<body class="site-section" data-page="tools">
   <div class="page-shell subpage-frame">
-    <header class="topbar" aria-label="全站主导航"></header>
+    <header class="topbar global-header" aria-label="全站主导航">
+    <div class="global-header-shell">
+      <div class="global-header-brand-wrap">
+        <a class="global-header-brand" href="./index.html" aria-label="回到 Zoey 首页">
+          <span class="global-header-brand-mark"><img src="./assets/brand/zoey-v2.2.svg" alt="" /></span>
+          <span class="global-header-brand-copy">
+            <strong>Zoey</strong>
+            <small>notes, works, fragments</small>
+          </span>
+        </a>
+        <button class="global-header-menu" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+      <nav class="global-header-nav" id="site-nav" aria-label="全站主导航">
+
+      <a
+        class="global-header-link"
+        href="./notes.html"
+        data-nav-id="notes"
+
+      >
+        <span class="global-header-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M7 4.75h10A1.75 1.75 0 0 1 18.75 6.5v11A1.75 1.75 0 0 1 17 19.25H7A1.75 1.75 0 0 1 5.25 17.5v-11A1.75 1.75 0 0 1 7 4.75Z"></path>
+        <path d="M8.5 9.25h7"></path>
+        <path d="M8.5 12h7"></path>
+        <path d="M8.5 14.75H13"></path>
+      </svg>
+    </span>
+        <span class="global-header-copy">
+          <strong>碎碎念</strong>
+          <small>Notes</small>
+        </span>
+        <span class="global-header-tooltip" role="tooltip">最近的片段、念头与记录</span>
+      </a>
+
+      <a
+        class="global-header-link"
+        href="./writing.html"
+        data-nav-id="writing"
+
+      >
+        <span class="global-header-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6.75 4.75h8.5l3 3v11.5H6.75z"></path>
+        <path d="M15.25 4.75v3.5h3"></path>
+        <path d="M9 12.25h6"></path>
+        <path d="M9 15h6"></path>
+      </svg>
+    </span>
+        <span class="global-header-copy">
+          <strong>文章</strong>
+          <small>Writing</small>
+        </span>
+        <span class="global-header-tooltip" role="tooltip">较完整的文字与思考</span>
+      </a>
+
+      <a
+        class="global-header-link"
+        href="./music.html"
+        data-nav-id="music"
+
+      >
+        <span class="global-header-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 18.25a2.25 2.25 0 1 1 0-4.5"></path>
+        <path d="M16 16.75a2.25 2.25 0 1 1 0-4.5"></path>
+        <path d="M11.25 18V7.25l7-1.5v8.75"></path>
+      </svg>
+    </span>
+        <span class="global-header-copy">
+          <strong>音乐</strong>
+          <small>Music</small>
+        </span>
+        <span class="global-header-tooltip" role="tooltip">封面、旋律与声音档案</span>
+      </a>
+
+      <a
+        class="global-header-link"
+        href="./gallery.html"
+        data-nav-id="gallery"
+
+      >
+        <span class="global-header-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="4.75" y="5.5" width="14.5" height="13" rx="2"></rect>
+        <circle cx="9" cy="10" r="1.6"></circle>
+        <path d="m6.75 16 3.5-3.5 2.5 2.5 2.75-2.75L19 16"></path>
+      </svg>
+    </span>
+        <span class="global-header-copy">
+          <strong>视觉</strong>
+          <small>Visual</small>
+        </span>
+        <span class="global-header-tooltip" role="tooltip">摄影、画画与视觉片段</span>
+      </a>
+
+      <a
+        class="global-header-link is-active"
+        href="./tools.html"
+        data-nav-id="tools"
+        aria-current="page"
+      >
+        <span class="global-header-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M14.5 5.5a3.25 3.25 0 0 0-4.8 4.35l-4.2 4.2a1.7 1.7 0 1 0 2.4 2.4l4.2-4.2a3.25 3.25 0 0 0 4.35-4.8l-2.15 2.15-2.15-2.15Z"></path>
+      </svg>
+    </span>
+        <span class="global-header-copy">
+          <strong>工具箱</strong>
+          <small>Tools</small>
+        </span>
+        <span class="global-header-tooltip" role="tooltip">一些慢慢长出来的小工具</span>
+      </a>
+
+      </nav>
+    </div>
+    </header>
 
     <main class="subpage-main tool-card-page">
       <div class="subpage-system">
         <aside class="subpage-sidebar-left">
           <div class="subpage-rail-card">
             <div class="subpage-rail-head">
-              <p class="section-label">Tools / Utilities</p>
-              <h1>工具</h1>
-              <p>工具页也进入同一套三栏框架，只让中栏的卡片内容发生变化。</p>
+              <h1>工具箱</h1>
             </div>
 
             <div class="subpage-side-list">
@@ -34,64 +156,25 @@
         </aside>
 
         <section class="subpage-content-main">
-          <section class="subpage-content-intro">
-            <p class="section-label">Tools Frontpage</p>
-            <p>把站内的小工具收在同一个入口里，直接进入可用内容，不再让壳层盖过功能本身。</p>
-          </section>
-
           <section class="tool-card-grid" aria-label="工具入口">
             <a class="paper tool-card tool-card-primary" href="doremi.html" aria-label="进入 Doremi 乐理练习工具">
               <div class="tool-card-head">
-                <p class="section-label">Music Theory Tool</p>
-                <span class="tool-card-state">已接入</span>
+                <h2>Doremi</h2>
+                <span class="tool-card-state">进入工具</span>
               </div>
-              <h1>Doremi</h1>
-              <p>用于乐理、识谱与听觉练习的小工具，适合随手做一点日常训练。</p>
+              <p>乐理、识谱与练耳。</p>
             </a>
-
-            <article class="paper tool-card tool-card-muted" aria-label="待接入工具">
-              <div class="tool-card-head">
-                <p class="section-label">Next</p>
-                <span class="tool-card-state tool-card-state-muted">待接入</span>
-              </div>
-              <h2>下一张工具卡</h2>
-              <p>之后可以继续接入新的练习页或小型辅助网页。</p>
-            </article>
-
-            <article class="paper tool-card tool-card-muted" aria-label="待接入工具">
-              <div class="tool-card-head">
-                <p class="section-label">Next</p>
-                <span class="tool-card-state tool-card-state-muted">待接入</span>
-              </div>
-              <h2>还在整理中</h2>
-              <p>先留一个安静的位置，等下一个工具自然长出来。</p>
-            </article>
-
-            <article class="paper tool-card tool-card-muted" aria-label="待接入工具">
-              <div class="tool-card-head">
-                <p class="section-label">Next</p>
-                <span class="tool-card-state tool-card-state-muted">待接入</span>
-              </div>
-              <h2>更多小网页</h2>
-              <p>以后如果还有别的小网页接进站内，这里会继续补上。</p>
-            </article>
           </section>
         </section>
 
         <aside class="subpage-sidebar-right">
           <div class="subpage-rail-stack">
             <section class="subpage-side-card">
-              <p class="section-label">System</p>
-              <h3>统一骨架</h3>
-              <p>工具页的左右栏也固定下来，只让中栏工具卡和详情内容变化。</p>
-            </section>
-
-            <section class="subpage-side-card">
-              <p class="section-label">Next</p>
+              <h3>工具分类</h3>
               <div class="subpage-side-chip-row">
-                <span class="subpage-side-chip">Ear</span>
-                <span class="subpage-side-chip">Staff</span>
-                <span class="subpage-side-chip">More</span>
+                <span class="subpage-side-chip">乐理</span>
+                <span class="subpage-side-chip">识谱</span>
+                <span class="subpage-side-chip">练耳</span>
               </div>
             </section>
           </div>
@@ -100,6 +183,6 @@
     </main>
   </div>
 
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/main.js?v=20261216-stable-nav"></script>
 </body>
 </html>

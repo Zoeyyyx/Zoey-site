@@ -26,6 +26,12 @@ export async function uploadPublicAsset({ bucket, file, folder = "uploads", base
     });
 
   if (uploadError) {
+    const message = uploadError.message || "";
+
+    if (/row-level security|violates row-level security/i.test(message)) {
+      throw new Error(`音频文件上传被 Supabase Storage RLS 拦截。bucket=${bucket}，path=${filePath}。请确认当前登录账号是后台管理员，且 storage.objects 上传策略已部署。`);
+    }
+
     throw uploadError;
   }
 

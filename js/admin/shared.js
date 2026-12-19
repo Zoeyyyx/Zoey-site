@@ -51,13 +51,13 @@ export function renderAdminList(root, items, activeId, renderMeta) {
   }
 
   if (!items.length) {
-    root.innerHTML = '<p class="writing-empty">这里还没有内容。</p>';
+    root.innerHTML = '<p class="admin-empty">这里还没有内容。先点击右上角的新建按钮。</p>';
     return;
   }
 
   root.innerHTML = items
     .map((item) => `
-      <button class="admin-record-item${item.id === activeId ? " is-active" : ""}" type="button" data-record-id="${escapeHtml(item.id)}">
+      <button class="admin-record-item${item.id === activeId ? " is-active" : ""}" type="button" data-record-id="${escapeHtml(item.id)}" aria-pressed="${item.id === activeId ? "true" : "false"}">
         <strong>${escapeHtml(item.title || item.slug || "未命名内容")}</strong>
         <span>${escapeHtml(renderMeta(item))}</span>
         <small>${item.is_published ? "已发布" : "草稿"}</small>

@@ -94,7 +94,7 @@ function renderReviewCard(review) {
       <div class="music-review-card-body">
         <div class="music-card-head">
           <div>
-            <p class="section-label">Music Review</p>
+
             <h2>${escapeHtml(review.song_name || review.title)}</h2>
           </div>
           <span class="music-card-date">${escapeHtml(formatDate(review.published_at))}</span>
@@ -128,7 +128,7 @@ function renderMusicItem(item) {
       <div class="music-card-body">
         <div class="music-card-head">
           <div>
-            <p class="section-label">Music Item</p>
+
             <h2>${escapeHtml(item.title)}</h2>
           </div>
           <span class="music-card-date">${escapeHtml(formatDate(item.publish_date))}</span>
@@ -160,7 +160,7 @@ function renderMusicPage({ items, reviews }) {
     <section class="music-section-block">
       <div class="music-section-head">
         <div>
-          <p class="section-label">Reviews</p>
+
           <h2>乐评</h2>
         </div>
         <span>${reviews.length} 篇</span>
@@ -177,7 +177,7 @@ function renderMusicPage({ items, reviews }) {
     <section class="music-section-block">
       <div class="music-section-head">
         <div>
-          <p class="section-label">Archive</p>
+
           <h2>音乐条目</h2>
         </div>
         <span>${items.length} 条</span>
@@ -200,7 +200,7 @@ function renderReviewDetail(review) {
           ${renderCover(review.cover_url, review.title)}
         </div>
         <div class="music-review-hero-copy">
-          <p class="section-label">Music Review</p>
+
           <h2>${escapeHtml(review.title)}</h2>
           <p class="music-card-artist">${escapeHtml(review.song_name || "未命名歌曲")} · ${escapeHtml(review.artist || "未署名")}</p>
           ${review.album ? `<p class="music-card-description">专辑：${escapeHtml(review.album)}</p>` : ""}

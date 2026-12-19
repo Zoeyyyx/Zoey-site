@@ -1,0 +1,129 @@
+---
+const { page } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<header transition:persist="site-header" class="topbar global-header zoey-header" aria-label="全站主导航">
+    <div class="global-header-shell">
+      <div class="global-header-brand-wrap">
+        <a class="global-header-brand" href={base} aria-label="回到 Zoey 首页">
+          <span class="global-header-brand-mark"><img src={base + "assets/brand/zoey-v2.2.svg"} alt="" fetchpriority="high" /></span>
+          <span class="global-header-brand-name">Zoey</span>
+        </a>
+        <button class="global-header-menu" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+      <nav class="global-header-nav" id="site-nav" aria-label="全站主导航">
+
+      <a
+        class:list={["global-header-link", {"is-active": page === "notes"}]}
+        href="./notes.html"
+        data-nav-id="notes"
+        aria-current={page === "notes" ? "page" : undefined}
+      >
+        <span class="global-header-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path d="M7 4.75h10A1.75 1.75 0 0 1 18.75 6.5v11A1.75 1.75 0 0 1 17 19.25H7A1.75 1.75 0 0 1 5.25 17.5v-11A1.75 1.75 0 0 1 7 4.75Z"></path>
+            <path d="M8.5 9.25h7"></path>
+            <path d="M8.5 12h7"></path>
+            <path d="M8.5 14.75H13"></path>
+          </svg>
+        </span>
+        <span class="global-header-copy">
+          <span class="global-header-label">碎碎念</span>
+          <small>Notes</small>
+        </span>
+        <span class="global-header-tooltip" role="tooltip">最近的片段、念头与记录</span>
+      </a>
+
+      <a
+        class:list={["global-header-link", {"is-active": page === "writing"}]}
+        data-astro-reload href="./writing.html"
+        data-nav-id="writing"
+        aria-current={page === "writing" ? "page" : undefined}
+      >
+        <span class="global-header-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <g transform="translate(12 12) scale(1.06) translate(-12.5 -12)">
+              <path d="M6.75 4.75h8.5l3 3v11.5H6.75z"></path>
+              <path d="M15.25 4.75v3.5h3"></path>
+              <path d="M9 12.25h6"></path>
+              <path d="M9 15h6"></path>
+            </g>
+          </svg>
+        </span>
+        <span class="global-header-copy">
+          <span class="global-header-label">文章</span>
+          <small>Writing</small>
+        </span>
+        <span class="global-header-tooltip" role="tooltip">较完整的文字与思考</span>
+      </a>
+
+      <a
+        class:list={["global-header-link", {"is-active": page === "music"}]}
+        data-astro-reload href="./music.html"
+        data-nav-id="music"
+        aria-current={page === "music" ? "page" : undefined}
+      >
+        <span class="global-header-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <g transform="translate(12 12) scale(1.16) translate(-12.5 -12)">
+              <path d="M9 18.25a2.25 2.25 0 1 1 0-4.5"></path>
+              <path d="M16 16.75a2.25 2.25 0 1 1 0-4.5"></path>
+              <path d="M11.25 18V7.25l7-1.5v8.75"></path>
+            </g>
+          </svg>
+        </span>
+        <span class="global-header-copy">
+          <span class="global-header-label">音乐</span>
+          <small>Music</small>
+        </span>
+        <span class="global-header-tooltip" role="tooltip">封面、旋律与声音档案</span>
+      </a>
+
+      <a
+        class:list={["global-header-link", {"is-active": page === "gallery"}]}
+        href="./gallery.html"
+        data-nav-id="gallery"
+        aria-current={page === "gallery" ? "page" : undefined}
+      >
+        <span class="global-header-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <g transform="translate(12 12) scale(1.02) translate(-12 -12)">
+              <rect x="4.75" y="5.5" width="14.5" height="13" rx="2"></rect>
+              <circle cx="9" cy="10" r="1.6"></circle>
+              <path d="m6.75 16 3.5-3.5 2.5 2.5 2.75-2.75L19 16"></path>
+            </g>
+          </svg>
+        </span>
+        <span class="global-header-copy">
+          <span class="global-header-label">视觉</span>
+          <small>Visual</small>
+        </span>
+        <span class="global-header-tooltip" role="tooltip">摄影、画画与视觉片段</span>
+      </a>
+
+      <a
+        class:list={["global-header-link", {"is-active": page === "tools"}]}
+        data-astro-reload href="./tools.html"
+        data-nav-id="tools"
+        aria-current={page === "tools" ? "page" : undefined}
+      >
+        <span class="global-header-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <g transform="translate(12 12) scale(1.16) translate(-11.13 -10.82)">
+              <path d="M14.5 5.5a3.25 3.25 0 0 0-4.8 4.35l-4.2 4.2a1.7 1.7 0 1 0 2.4 2.4l4.2-4.2a3.25 3.25 0 0 0 4.35-4.8l-2.15 2.15-2.15-2.15Z"></path>
+            </g>
+          </svg>
+        </span>
+        <span class="global-header-copy">
+          <span class="global-header-label">工具箱</span>
+          <small>Tools</small>
+        </span>
+        <span class="global-header-tooltip" role="tooltip">一些慢慢长出来的小工具</span>
+      </a>
+
+      </nav>
+    </div>
+    </header>

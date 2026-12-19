@@ -1,86 +1,26 @@
 html body[data-page="notes"] {
-  --notes-page-bg: #f8f7f3;
-  --notes-panel-bg: #fcfbf7;
-  --notes-panel-bg-soft: #f6f4ee;
-  --notes-border: rgba(24, 34, 56, 0.1);
-  --notes-border-strong: rgba(24, 34, 56, 0.16);
-  --notes-border-warm: rgba(240, 193, 59, 0.38);
-  --notes-blue: #0b43d9;
-  --notes-blue-soft: #edf3ff;
-  --notes-blue-deep: #16294a;
-  --notes-yellow: #f0c13b;
-  --notes-yellow-soft: #fff3c9;
-  --notes-text: #1f2d4a;
-  --notes-text-body: #49566f;
-  --notes-text-muted: #7d8798;
+  --notes-page-bg: var(--subpage-page-bg);
+  --notes-panel-bg: var(--subpage-panel-bg);
+  --notes-panel-bg-soft: var(--subpage-panel-bg-soft);
+  --notes-border: var(--subpage-border);
+  --notes-border-strong: var(--subpage-border-strong);
+  --notes-border-warm: var(--subpage-border-warm);
+  --notes-blue: var(--subpage-blue);
+  --notes-blue-soft: var(--subpage-blue-soft);
+  --notes-blue-deep: var(--subpage-blue-deep);
+  --notes-yellow: var(--subpage-yellow);
+  --notes-yellow-soft: var(--subpage-yellow-soft);
+  --notes-text: var(--subpage-text);
+  --notes-text-body: var(--subpage-text-body);
+  --notes-text-muted: var(--subpage-text-muted);
   --notes-text-soft: #9aa3b1;
   --notes-line: rgba(24, 34, 56, 0.1);
-  --notes-shadow: 0 14px 34px rgba(20, 30, 48, 0.05);
-  --notes-shadow-soft: 0 8px 20px rgba(20, 30, 48, 0.04);
+  --notes-shadow: var(--subpage-shadow);
+  --notes-shadow-soft: var(--subpage-shadow-soft);
   --notes-shadow-hover: 0 18px 42px rgba(20, 30, 48, 0.08);
-  --notes-radius: 18px;
-  color: var(--notes-text);
-  background-color: var(--notes-page-bg);
-  background-image:
-    radial-gradient(circle at 18% 8%, rgba(11, 67, 217, 0.035), transparent 24%),
-    radial-gradient(circle at 82% 18%, rgba(240, 193, 59, 0.06), transparent 18%),
-    linear-gradient(180deg, #fbfaf6 0%, var(--notes-page-bg) 58%, #f3f1eb 100%);
+  --notes-radius: var(--site-card-radius);
 }
 
-html body[data-page="notes"] .notes-page {
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  padding-bottom: 20px;
-}
-
-html body[data-page="notes"] .subpage-sidebar-left {
-  background:
-    radial-gradient(circle at 12% 10%, rgba(11, 67, 217, 0.03), transparent 26%),
-    linear-gradient(180deg, rgba(252, 251, 247, 0.98), rgba(246, 244, 238, 0.94));
-  border-right-color: var(--notes-border);
-}
-
-html body[data-page="notes"] .subpage-sidebar-right {
-  background:
-    radial-gradient(circle at 82% 8%, rgba(240, 193, 59, 0.05), transparent 20%),
-    linear-gradient(180deg, rgba(252, 251, 247, 0.78), rgba(246, 244, 238, 0.66));
-  border-left-color: var(--notes-border);
-}
-
-html body[data-page="notes"] .subpage-rail-card {
-  gap: 18px;
-  padding: 26px 22px 28px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-html body[data-page="notes"] .subpage-rail-head {
-  gap: 0;
-  padding-bottom: 14px;
-  border-bottom-color: var(--notes-border);
-}
-
-html body[data-page="notes"] .subpage-rail-head h1 {
-  color: var(--notes-blue-deep);
-  font-family: var(--font-zh);
-  font-size: clamp(2.25rem, 3vw, 3.1rem);
-  letter-spacing: 0.02em;
-}
-
-html body[data-page="notes"] .subpage-rail-head p:last-child {
-  max-width: 18em;
-  color: var(--notes-text-body);
-  line-height: 1.72;
-}
-
-html body[data-page="notes"] .section-label {
-  color: var(--notes-blue);
-}
-
-html body[data-page="notes"] .subpage-rail-head .section-label,
 html body[data-page="notes"] .notes-view-head .section-label,
 html body[data-page="notes"] .notes-rail-section__head .section-label,
 html body[data-page="notes"] .notes-detail-panel .section-label {
@@ -459,8 +399,8 @@ html body[data-page="notes"] .notes-panel.is-active-panel {
 
 .notes-timeline-copy span {
   color: var(--notes-text-body);
-  font-size: 0.92rem;
-  line-height: 1.72;
+  font-size: var(--site-body-size);
+  line-height: var(--site-body-leading);
 }
 
 .notes-timeline-tags {
@@ -832,7 +772,7 @@ html body[data-page="notes"] .notes-detail-panel strong {
 html body[data-page="notes"] .notes-detail-panel h3 {
   color: var(--notes-blue-deep);
   font-family: var(--font-zh);
-  font-size: clamp(1.35rem, 1.8vw, 1.7rem);
+  font-size: var(--site-section-title);
   line-height: 1.35;
 }
 
@@ -1305,7 +1245,7 @@ html body[data-page="notes"].notes-modal-open {
 
 .notes-modal__body {
   display: grid;
-  gap: 16px;
+  gap: 22px;
   min-height: 0;
   overflow: auto;
   overscroll-behavior: contain;
@@ -1424,10 +1364,13 @@ html body[data-page="notes"].notes-modal-open {
 }
 
 html body[data-page="notes"] .notes-modal__body p {
+  margin: 0;
   color: var(--notes-text-body);
   font-family: var(--font-zh);
   font-size: clamp(1rem, 1.5vw, 1.08rem);
-  line-height: 2;
+  line-height: 2.08;
+  letter-spacing: 0.035em;
+  text-indent: 2em;
 }
 
 html body[data-page="notes"] .notes-month-button,
@@ -1463,10 +1406,6 @@ html body[data-page="notes"] .notes-empty {
 }
 
 @media (max-width: 1280px) {
-  html body[data-page="notes"] .subpage-sidebar-right {
-    padding: 0 clamp(20px, 2.8vw, 38px) 28px;
-  }
-
   html body[data-page="notes"] .subpage-sidebar-right .notes-detail-panel {
     max-width: none;
   }
@@ -1493,20 +1432,6 @@ html body[data-page="notes"] .notes-empty {
 }
 
 @media (max-width: 980px) {
-  html body[data-page="notes"] .subpage-sidebar-left,
-  html body[data-page="notes"] .subpage-sidebar-right {
-    background: transparent;
-    border: 0;
-  }
-
-  html body[data-page="notes"] .subpage-rail-card {
-    padding: 20px clamp(18px, 4vw, 28px) 0;
-  }
-
-  html body[data-page="notes"] .subpage-content-main {
-    padding: 22px clamp(18px, 4vw, 28px);
-  }
-
   html body[data-page="notes"] .notes-panel {
     padding: 22px 18px;
   }
@@ -1582,7 +1507,9 @@ html body[data-page="notes"] .notes-empty {
 
   html body[data-page="notes"] .notes-modal__body p {
     font-size: 0.98rem;
-    line-height: 1.92;
+    line-height: 2;
+    letter-spacing: 0.028em;
+    text-indent: 2em;
   }
 
   .notes-modal--scrolled .notes-modal__header {
@@ -1645,9 +1572,5 @@ html body[data-page="notes"] .notes-empty {
 
   .notes-timeline-copy span {
     font-size: 0.88rem;
-  }
-
-  html body[data-page="notes"] .subpage-sidebar-right {
-    padding-inline: 18px;
   }
 }

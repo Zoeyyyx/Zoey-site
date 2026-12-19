@@ -1,0 +1,108 @@
+@font-face { font-family: NavBrand; font-weight: 400; src: url("/nav-fonts/brand.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: NavZh; font-weight: 400; src: url("/nav-fonts/zh.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: NavEn; font-weight: 400; src: url("/nav-fonts/en.woff2") format("woff2"); font-display: block; }
+
+/* Keep header typography and alignment independent of the page's text styles. */
+html body .zoey-header.topbar {
+  --nav-ink: #111;
+  --nav-muted: #666;
+  --nav-blue: #0027bb;
+  --nav-gold: #f2b705;
+  --nav-icon-size: 20px;
+  --nav-icon-gap: 12px;
+  background: #fbf5e8;
+  font-synthesis: none;
+  backdrop-filter: none;
+  transition: none;
+}
+
+html body .zoey-header .global-header-brand-mark {
+  color: #fff;
+  background: var(--nav-blue);
+  font: 400 24px/1 NavBrand, "Times New Roman", serif;
+  letter-spacing: normal;
+}
+
+html body .zoey-header .global-header-brand {
+  gap: 12px;
+}
+
+html body .zoey-header .global-header-brand-name {
+  color: var(--nav-blue);
+  font: 400 19px/1 NavBrand, "Times New Roman", serif;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+html body .zoey-header .global-header-copy {
+  align-self: center;
+  display: grid;
+  gap: 0;
+}
+
+html body .zoey-header .global-header-label {
+  color: var(--nav-ink);
+  font: 400 16px/1.1 NavZh, "Songti SC", serif;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+html body .zoey-header.topbar .global-header-copy small {
+  display: block;
+  color: var(--nav-muted);
+  font: 400 11px/1.75 NavEn, Arial, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+html body .zoey-header .global-header-link {
+  grid-template-columns: var(--nav-icon-size) minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--nav-icon-gap);
+  transform: none;
+  transition: none;
+}
+
+html body .zoey-header .global-header-link.is-active::after {
+  bottom: -1px;
+}
+
+html body .zoey-header .global-header-icon {
+  display: grid;
+  place-items: center;
+  width: var(--nav-icon-size);
+  height: var(--nav-icon-size);
+  margin: 0;
+  color: var(--nav-blue);
+}
+
+html body .zoey-header .global-header-link:is(:hover, :focus-visible, .is-active) .global-header-icon {
+  color: var(--nav-gold);
+}
+
+html body .zoey-header .global-header-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Keep the stroke constant when a glyph is scaled to match its neighbours. */
+.zoey-header .global-header-icon :is(path, rect, circle) {
+  vector-effect: non-scaling-stroke;
+}
+
+@media (max-width: 640px) {
+  html body .zoey-header .global-header-nav {
+    background: #fff7e8;
+  }
+}
+
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+  animation: none !important;
+}
+::view-transition-old(*) { display: none; }

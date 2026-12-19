@@ -3,6 +3,7 @@ import { slugify } from "../lib/utils.js";
 
 const TABLE = "music_items";
 const REVIEWS_TABLE = "music_reviews";
+const BACKGROUND_TABLE = "background_music_tracks";
 
 function orderedQuery(query) {
   return query.order("sort_order", { ascending: true, nullsFirst: false }).order("publish_date", { ascending: false });
@@ -17,6 +18,19 @@ function normalizeMusicPayload(payload) {
     cover_image_url: payload.cover_image_url || null,
     audio_url: payload.audio_url || "",
     description: payload.description || "",
+    lyrics_or_notes: payload.lyrics_or_notes || "",
+    is_published: Boolean(payload.is_published),
+    sort_order: payload.sort_order === "" || payload.sort_order == null ? null : Number(payload.sort_order)
+  };
+}
+
+function normalizeBackgroundMusicPayload(payload) {
+  return {
+    id: payload.id || undefined,
+    publish_date: payload.publish_date || new Date().toISOString(),
+    title: payload.title || "",
+    artist: payload.artist || "",
+    audio_url: payload.audio_url || "",
     lyrics_or_notes: payload.lyrics_or_notes || "",
     is_published: Boolean(payload.is_published),
     sort_order: payload.sort_order === "" || payload.sort_order == null ? null : Number(payload.sort_order)
@@ -89,6 +103,19 @@ export async function listPublishedMusicItems() {
   return data || [];
 }
 
+export async function listPublishedBackgroundMusicTracks() {
+  const supabase = getSupabaseClient();
+  const { data, error } = await orderedQuery(
+    supabase.from(BACKGROUND_TABLE).select("*").eq("is_published", true)
+  );
+
+  if (error) {
+    throw error;
+  }
+
+  return data || [];
+}
+
 export async function listPublishedMusicReviews() {
   const supabase = getSupabaseClient();
   const { data, error } = await orderedReviewsQuery(
@@ -132,6 +159,17 @@ export async function listAdminMusicItems() {
 export async function listAdminMusicReviews() {
   const supabase = getSupabaseClient();
   const { data, error } = await orderedReviewsQuery(supabase.from(REVIEWS_TABLE).select("*"));
+
+  if (error) {
+    throw error;
+  }
+
+  return data || [];
+}
+
+export async function listAdminBackgroundMusicTracks() {
+  const supabase = getSupabaseClient();
+  const { data, error } = await orderedQuery(supabase.from(BACKGROUND_TABLE).select("*"));
 
   if (error) {
     throw error;
@@ -194,6 +232,33 @@ export async function saveMusicReview(payload) {
   return data;
 }
 
+export async function saveBackgroundMusicTrack(payload) {
+  const supabase = getSupabaseClient();
+  const normalized = normalizeBackgroundMusicPayload(payload);
+
+  if (normalized.id) {
+    const { data, error } = await supabase
+      .from(BACKGROUND_TABLE)
+      .update(normalized)
+      .eq("id", normalized.id)
+      .select("*")
+      .single();
+
+    if (error) {
+      throw error;
+    }
+
+    return data;
+  }
+
+  delete normalized.id;
+  const { data, error } = await supabase.from(BACKGROUND_TABLE).insert(normalized).select("*").single();
+  if (error) {
+    throw error;
+  }
+  return data;
+}
+
 export async function deleteMusicItem(id) {
   const supabase = getSupabaseClient();
   const { error } = await supabase.from(TABLE).delete().eq("id", id);
@@ -205,6 +270,14 @@ export async function deleteMusicItem(id) {
 export async function deleteMusicReview(id) {
   const supabase = getSupabaseClient();
   const { error } = await supabase.from(REVIEWS_TABLE).delete().eq("id", id);
+  if (error) {
+    throw error;
+  }
+}
+
+export async function deleteBackgroundMusicTrack(id) {
+  const supabase = getSupabaseClient();
+  const { error } = await supabase.from(BACKGROUND_TABLE).delete().eq("id", id);
   if (error) {
     throw error;
   }
