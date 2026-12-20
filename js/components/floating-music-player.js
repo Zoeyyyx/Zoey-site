@@ -15,10 +15,6 @@ const LOCAL_FALLBACK_TRACK = {
   ].join("\n"),
 };
 
-function getPlayableTrack(items) {
-  return (items || []).find((item) => String(item.audio_url || "").trim());
-}
-
 function getLyricLines(track) {
   const lines = String(track.lyrics_or_notes || track.description || "")
     .split(/\n+/)
@@ -71,22 +67,6 @@ function sameTrack(left, right) {
   return Boolean(left && right && left === right);
 }
 
-function getRestorableTrack() {
-  const state = readPlayerState();
-  const isFresh = Date.now() - Number(state.updatedAt || 0) < PLAYER_RESTORE_GRACE_MS;
-
-  if (!state.playing || !state.audioUrl || !isFresh) {
-    return null;
-  }
-
-  return {
-    title: state.title || "背景音乐",
-    artist: state.artist || "Zoey",
-    audio_url: state.audioUrl,
-    lyrics_or_notes: state.lyric || "把耳朵借给这一刻。",
-  };
-}
-
 function renderPlayer(track, lyrics) {
   const title = track.title || "未命名歌曲";
   const artist = track.artist || "Zoey";
@@ -120,8 +100,8 @@ function getLyricIndex(audio, lyrics) {
   return Math.min(lyrics.length - 1, Math.floor(ratio * lyrics.length));
 }
 
-function bindPlayer(root, track, lyrics) {
-  const audio = root.querySelector("audio");
+function bindPlayer(root, track, lyrics, queue, audio) {
+
   const button = root.querySelector(".floating-music-player__button");
   const lyricText = root.querySelector(".floating-music-player__lyric span");
 
@@ -129,11 +109,12 @@ function bindPlayer(root, track, lyrics) {
     return;
   }
 
-  const trackUrl = audio.currentSrc || audio.src;
+  let trackUrl = audio.src;
   let wantsPlayback = false;
   let restoredPlayback = false;
   let saveTimer = 0;
   const savePlaybackSnapshot = (shouldPlay = wantsPlayback) => {
+    if (window !== window.top) return;
     writePlayerState({
       audioUrl: trackUrl,
       title: track.title || "",
@@ -141,6 +122,8 @@ function bindPlayer(root, track, lyrics) {
       currentTime: Number.isFinite(audio.currentTime) ? audio.currentTime : 0,
       duration: Number.isFinite(audio.duration) ? audio.duration : 0,
       playing: Boolean(shouldPlay),
+      volume: audio.volume,
+      muted: audio.muted,
       lyric: lyricText.textContent || lyrics[0] || "",
     });
   };
@@ -168,13 +151,13 @@ function bindPlayer(root, track, lyrics) {
     }
 
     if (Number.isFinite(Number(previousState.currentTime)) && Number(previousState.currentTime) > 0) {
-      const targetTime = Math.max(0, Number(previousState.currentTime) - 0.35);
+      const targetTime = Math.max(0, Number(previousState.currentTime));
       const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : Infinity;
       audio.currentTime = Math.min(targetTime, Math.max(0, duration - 0.5));
       syncProgress();
     }
 
-    wantsPlayback = Boolean(previousState.playing && isFresh);
+    wantsPlayback = Boolean(previousState.playing && isFresh && window === window.top);
     if (!wantsPlayback) {
       return;
     }
@@ -200,6 +183,22 @@ function bindPlayer(root, track, lyrics) {
     lyricText.parentElement?.setAttribute("title", lyric);
   };
 
+  const step = (direction) => {
+    if (!queue.length) return;
+    const index = queue.indexOf(track);
+    const playing = !audio.paused;
+    track = queue[(index + direction + queue.length) % queue.length];
+    lyrics = getLyricLines(track);
+    restoredPlayback = true;
+    trackUrl = resolveAudioUrl(track.audio_url);
+    audio.src = trackUrl;
+    button.querySelector("strong").textContent = plainTextExcerpt(track.title || "未命名歌曲", 8);
+    button.querySelector("small").textContent = plainTextExcerpt(track.artist || "", 10);
+    syncPlaybackState();
+    syncProgress();
+    savePlaybackSnapshot(playing);
+    if (playing) audio.play().catch(() => root.classList.add("has-play-error"));
+  };
   button.addEventListener("click", async () => {
     if (audio.paused) {
       try {
@@ -232,6 +231,7 @@ function bindPlayer(root, track, lyrics) {
     syncPlaybackState();
     savePlaybackSnapshot(false);
   });
+  audio.addEventListener("volumechange", () => savePlaybackSnapshot(!audio.paused));
   audio.addEventListener("timeupdate", () => {
     syncProgress();
     scheduleSave();
@@ -251,31 +251,45 @@ function bindPlayer(root, track, lyrics) {
   if (audio.readyState >= 1) {
     restorePlayback();
   }
+  return { audio, step, button, get track() { return track; } };
 }
 
-export async function initFloatingMusicPlayer() {
-  if (document.getElementById(PLAYER_ID)) {
-    return;
+let player;
+
+export function resumeBackgroundMusic() {
+  const state = readPlayerState();
+  if (state.playing && Date.now() - state.updatedAt < PLAYER_RESTORE_GRACE_MS) {
+    return initFloatingMusicPlayer();
   }
+}
+export function initFloatingMusicPlayer() {
+  return player ??= createPlayer();
+}
 
-  let track = getRestorableTrack();
-
-  if (!track) {
-    track = LOCAL_FALLBACK_TRACK;
-
-    try {
-      const items = await listPublishedBackgroundMusicTracks();
-      track = getPlayableTrack(items) || LOCAL_FALLBACK_TRACK;
-    } catch (_error) {
-      // Temporary local fallback keeps the player testable before background music RLS is settled.
-      track = LOCAL_FALLBACK_TRACK;
-    }
+async function createPlayer() {
+  let queue = [];
+  try {
+    queue = (await listPublishedBackgroundMusicTracks()).filter(item => item.audio_url?.trim());
+  } catch {
+    // The original site includes a bundled background track for offline use.
   }
-
+  if (!queue.length) queue = [LOCAL_FALLBACK_TRACK];
+  const last = readPlayerState();
+  const track = queue.find(item => resolveAudioUrl(item.audio_url) === last.audioUrl) || queue[0];
   const lyrics = getLyricLines(track);
-  document.body.insertAdjacentHTML("beforeend", renderPlayer(track, lyrics));
+  const host = document.getElementById("soundHost") || document.body;
+  host.insertAdjacentHTML("beforeend", renderPlayer(track, lyrics));
   const root = document.getElementById(PLAYER_ID);
-  if (root) {
-    bindPlayer(root, track, lyrics);
+  const audio = root.querySelector("audio");
+  if (Number.isFinite(last.volume)) audio.volume = Math.min(1, Math.max(0, last.volume));
+  audio.muted = last.muted === true;
+  // Keep the media element outside the DOM during Astro's body swaps.
+  if (host !== document.body) audio.remove();
+  const controller = bindPlayer(root, track, lyrics, queue, audio);
+  if (host !== document.body) {
+    const reveal = () => { host.hidden = false; };
+    host.hidden = audio.paused;
+    audio.addEventListener("play", reveal, {once:true});
   }
+  return controller;
 }

@@ -83,6 +83,19 @@ create table if not exists public.music_items (
   sort_order integer
 );
 
+create table if not exists public.background_music_tracks (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default timezone('utc', now()),
+  updated_at timestamptz not null default timezone('utc', now()),
+  publish_date timestamptz not null default timezone('utc', now()),
+  title text not null,
+  artist text not null default '',
+  audio_url text not null default '',
+  lyrics_or_notes text not null default '',
+  is_published boolean not null default false,
+  sort_order integer
+);
+
 create table if not exists public.music_reviews (
   id uuid primary key default gen_random_uuid(),
   title text not null,
@@ -156,6 +169,11 @@ create trigger set_music_items_updated_at
 before update on public.music_items
 for each row execute function public.set_updated_at();
 
+drop trigger if exists set_background_music_tracks_updated_at on public.background_music_tracks;
+create trigger set_background_music_tracks_updated_at
+before update on public.background_music_tracks
+for each row execute function public.set_updated_at();
+
 drop trigger if exists set_music_reviews_updated_at on public.music_reviews;
 create trigger set_music_reviews_updated_at
 before update on public.music_reviews
@@ -200,6 +218,9 @@ create index if not exists gallery_publish_date_idx on public.gallery_items (pub
 create index if not exists gallery_sort_order_idx on public.gallery_items (sort_order);
 create index if not exists music_publish_date_idx on public.music_items (publish_date desc);
 create index if not exists music_sort_order_idx on public.music_items (sort_order);
+create index if not exists background_music_publish_date_idx on public.background_music_tracks (publish_date desc);
+create index if not exists background_music_sort_order_idx on public.background_music_tracks (sort_order);
+create index if not exists background_music_published_idx on public.background_music_tracks (is_published);
 create index if not exists music_reviews_published_at_idx on public.music_reviews (published_at desc);
 create index if not exists music_reviews_slug_idx on public.music_reviews (slug);
 create index if not exists music_reviews_published_idx on public.music_reviews (is_published);

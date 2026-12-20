@@ -1,0 +1,31 @@
+---
+import artwork from '../assets/cat/zoey-cat.svg?raw';
+---
+<div class="cat-slot">
+  <h2><span>此刻</span></h2>
+  <div class="cat-perch">
+    <zoey-cat data-design-id="cat"><Fragment set:html={artwork}/></zoey-cat>
+  </div>
+</div>
+
+<script>
+  import { mountZoeyCat } from '../assets/cat/cat.js';
+  class ZoeyCat extends HTMLElement {
+    cleanup?: () => void;
+    connectedCallback() {
+      const svg = this.querySelector('svg');
+      if (svg) this.cleanup = mountZoeyCat(svg);
+    }
+    disconnectedCallback() { this.cleanup?.(); }
+  }
+  if (!customElements.get('zoey-cat')) customElements.define('zoey-cat', ZoeyCat);
+</script>
+
+<style>
+  .cat-slot { position:relative; align-self:stretch; min-width:0; }
+  .cat-slot h2 {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+  .cat-perch {position:absolute;bottom:0;width:100%;height:0;display:flex;justify-content:center;align-items:flex-start;border-top:1px solid var(--color-line)}
+  zoey-cat {display:block;position:relative;z-index:1;flex:none;width:176px;max-width:100%;translate:0 -81%}
+  zoey-cat :global(svg) {display:block;width:100%;height:auto}
+  @media(max-width:760px){.cat-slot{height:38.4px} zoey-cat{width:132px}}
+</style>

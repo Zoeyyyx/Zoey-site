@@ -3,6 +3,7 @@ alter table public.notes enable row level security;
 alter table public.posts enable row level security;
 alter table public.gallery_items enable row level security;
 alter table public.music_items enable row level security;
+alter table public.background_music_tracks enable row level security;
 alter table public.music_reviews enable row level security;
 alter table public.site_settings enable row level security;
 
@@ -160,6 +161,42 @@ with check (public.is_admin());
 drop policy if exists "Admins can delete music items" on public.music_items;
 create policy "Admins can delete music items"
 on public.music_items
+for delete
+to authenticated
+using (public.is_admin());
+
+drop policy if exists "Public can read published background music tracks" on public.background_music_tracks;
+create policy "Public can read published background music tracks"
+on public.background_music_tracks
+for select
+to anon, authenticated
+using (is_published = true);
+
+drop policy if exists "Admins can read all background music tracks" on public.background_music_tracks;
+create policy "Admins can read all background music tracks"
+on public.background_music_tracks
+for select
+to authenticated
+using (public.is_admin());
+
+drop policy if exists "Admins can insert background music tracks" on public.background_music_tracks;
+create policy "Admins can insert background music tracks"
+on public.background_music_tracks
+for insert
+to authenticated
+with check (public.is_admin());
+
+drop policy if exists "Admins can update background music tracks" on public.background_music_tracks;
+create policy "Admins can update background music tracks"
+on public.background_music_tracks
+for update
+to authenticated
+using (public.is_admin())
+with check (public.is_admin());
+
+drop policy if exists "Admins can delete background music tracks" on public.background_music_tracks;
+create policy "Admins can delete background music tracks"
+on public.background_music_tracks
 for delete
 to authenticated
 using (public.is_admin());

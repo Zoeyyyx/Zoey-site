@@ -5,3 +5,7 @@ public/*
 !public/app/
 !public/nav-fonts/
 !public/.nojekyll
+
+# Local design snapshots
+src/design/home-layout.previous.json
+src/design/home-layout.tmp

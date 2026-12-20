@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8" />
+    <title>Zoey · 设计模式</title>
+    <link rel="stylesheet" href="__design/editor.css" />
+  </head>
+  <body>
+    <header>
+      <strong>Zoey <small>设计模式</small></strong>
+      <button id="select" class="on">选择</button
+      ><button id="move">拖动</button> <button id="undo">↶ 撤销</button
+      ><button id="redo">↷ 重做</button> <button id="grid">网格</button
+      ><select id="cols">
+        <option>24</option>
+        <option>12</option>
+      </select>
+      <select id="device">
+        <option>1440 桌面</option>
+        <option>1920 桌面</option>
+        <option>1280 桌面</option>
+        <option>1024 平板</option>
+        <option>768 平板</option>
+        <option>390 手机</option>
+        <option>自定义</option>
+      </select>
+      <input id="width" type="number" min="320" max="3840" value="1440" />
+      <button id="minus">−</button><button id="fit">适应</button
+      ><button id="plus">＋</button> <button id="preview">纯净预览</button
+      ><i></i> <button id="reset">恢复原始布局</button
+      ><button id="save">保存方案</button
+      ><button id="apply" class="primary">应用到网站</button
+      ><button id="exit">退出</button>
+    </header>
+    <main>
+      <aside id="left">
+        <h3>布局方案</h3>
+        <select id="plans"></select>
+        <div class="buttons">
+          <button id="copy">复制</button><button id="rename">改名</button
+          ><button id="remove">删除</button><button id="import">导入</button
+          ><button id="export">导出</button>
+        </div>
+        <h3>模块树</h3>
+        <div class="muted">　▣　公共导航栏　·　已锁定</div>
+        <div id="tree"></div>
+      </aside>
+      <section>
+        <div id="stage">
+          <iframe title="真实首页" src="./"></iframe>
+          <div id="mesh"></div>
+          <div id="hover"></div>
+          <div id="box"><b></b></div>
+          <div id="line"></div>
+        </div>
+      </section>
+      <aside id="right">
+        <h3>
+          属性
+          <select id="scope">
+            <option value="device">当前断点</option>
+            <option value="base">基础 · 全部</option>
+          </select>
+        </h3>
+        <div id="props"></div>
+      </aside>
+    </main>
+    <footer>
+      <button id="toggleLeft">☰ 模块</button><span id="status"></span><i></i
+      ><span id="info"></span><button id="toggleRight">属性 ☷</button>
+    </footer>
+    <script type="module" src="__design/editor.js"></script>
+  </body>
+</html>

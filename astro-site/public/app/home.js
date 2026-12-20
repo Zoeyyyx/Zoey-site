@@ -1,3 +1,5 @@
+import { mountDeck, deckMarkup } from './deck.js';
+import { layoutController } from './home-layout.js';
 import { listPublishedNotes } from "../js/services/notes-service.js";
 import { listPublishedPosts } from "../js/services/posts-service.js";
 import { listPublishedGalleryItems } from "../js/services/gallery-service.js";
@@ -134,7 +136,6 @@ export function mountHome(signal) {
               ${renderStatDoodle(item.type)}
               <strong>${escapeHtml(String(item.value))}</strong>
             </span>
-            <span class="home-recent-stat__label">${escapeHtml(item.label)}</span>
             <span class="home-recent-stat__zh">${escapeHtml(item.zh)}</span>
           </article>
         `
@@ -207,12 +208,14 @@ export function mountHome(signal) {
     return next;
   }
 
+  const calendarWeeks = 9;
+
   function buildActivityHeatmap({ notes, posts, galleryItems, musicItems }) {
     const counts = new Map();
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-    const dayCount = 90;
-    const start = addDays(today, -(dayCount - 1));
+    const dayCount = calendarWeeks * 7;
+    const start = addDays(today, -(calendarWeeks - 1) * 7 - (today.getDay() + 6) % 7);
 
     [...notes, ...posts, ...galleryItems, ...musicItems].forEach((item) => {
       const date = new Date(getContentDate(item));
@@ -233,9 +236,10 @@ export function mountHome(signal) {
 
     return Array.from({ length: dayCount }, (_, index) => {
       const date = addDays(start, index);
+      if (date > today) return null;
       const dateKey = getDateKey(date);
       const count = counts.get(dateKey) || 0;
-      const level = count === 0 ? 0 : count === 1 ? 1 : count <= 3 ? 2 : count <= 5 ? 3 : 4;
+      const level = count === 0 ? 0 : count <= 2 ? 1 : count <= 4 ? 2 : count <= 8 ? 3 : 4;
 
       return {
         date: dateKey,
@@ -249,190 +253,46 @@ export function mountHome(signal) {
     return count > 0 ? `${count} 条记录` : "暂无记录";
   }
 
-  function renderActivityHeatmap(data) {
-    const weekdayLabels = ["M", "T", "W", "T", "F", "S", "S"];
-    const legendLevels = [0, 1, 2, 3, 4];
-    const heatmapData = buildActivityHeatmap(data);
-    const cellCount = Math.ceil(heatmapData.length / 7) * 7;
-    const cells = Array.from({ length: cellCount }, (_, index) => heatmapData[index] || null);
-
-    return `
-      <section class="activity-heatmap-card" aria-label="最近 90 天记录热力图">
-        <div class="activity-heatmap-card__head">
-          <p class="section-label">ACTIVITY HEATMAP</p>
-          <h3>最近 90 天的记录热力图</h3>
-        </div>
-
-        <div class="activity-heatmap__body">
-          <div class="activity-heatmap__plot">
-            <div class="activity-heatmap__weekday-labels" aria-hidden="true">
-              ${weekdayLabels.map((label) => `<span>${escapeHtml(label)}</span>`).join("")}
-            </div>
-            <div class="activity-heatmap__grid" aria-label="最近 90 天记录热力图">
-              ${cells
-                .map((cell) => {
-                  if (!cell) {
-                    return '<span class="activity-heatmap__cell activity-heatmap__cell--empty" aria-hidden="true"></span>';
-                  }
-
-                  const countLabel = formatActivityCount(cell.count);
-                  const tooltip = `${cell.date} · ${countLabel}`;
-
-                  return `
-                    <button
-                      type="button"
-                      class="activity-heatmap__cell activity-heatmap__cell--level-${cell.level}"
-                      data-date="${escapeHtml(cell.date)}"
-                      data-count="${cell.count}"
-                      data-label="${escapeHtml(countLabel)}"
-                      data-tooltip="${escapeHtml(tooltip)}"
-                      aria-label="${escapeHtml(tooltip)}"
-                    ></button>
-                  `;
-                })
-                .join("")}
-            </div>
-          </div>
-          <div class="activity-heatmap__selection" aria-live="polite" hidden></div>
-          <div class="activity-heatmap__footer">
-            <span>More active days, more stories.</span>
-            <span class="activity-heatmap__legend" aria-label="活跃程度图例">
-              <span>Less</span>
-              ${legendLevels.map((level) => `<i class="activity-heatmap__cell activity-heatmap__cell--level-${level}" aria-hidden="true"></i>`).join("")}
-              <span>More</span>
-            </span>
-          </div>
-        </div>
-      </section>
-    `;
-  }
-
-  function initActivityHeatmap(root = document) {
-    const heatmap = root.querySelector(".activity-heatmap-card");
-
-    if (!heatmap) {
-      return;
-    }
-
-    const selection = heatmap.querySelector(".activity-heatmap__selection");
-
-    heatmap.addEventListener("click", (event) => {
-      const cell = event.target.closest(".activity-heatmap__grid .activity-heatmap__cell:not(.activity-heatmap__cell--empty)");
-
-      if (!cell) {
-        return;
-      }
-
-      heatmap.querySelectorAll(".activity-heatmap__cell--selected").forEach((selectedCell) => {
-        selectedCell.classList.remove("activity-heatmap__cell--selected");
+function renderActivityHeatmap(data) {
+    const days = buildActivityHeatmap(data);
+    let lastMonth;
+    const weeks = Array.from({length: calendarWeeks}, (_, week) => {
+      const row = days.slice(week * 7, week * 7 + 7);
+      const month = Number(row[0].date.slice(5, 7));
+      const label = month === lastMonth ? "" : month + "月";
+      lastMonth = month;
+      const cells = row.map(day => {
+        if (!day) return '<span aria-hidden="true"></span>';
+        const tip = day.date + " · " + formatActivityCount(day.count);
+        return `<button type="button" data-level="${day.level}" data-date="${day.date}" data-count="${day.count}" aria-label="${tip}" title="${tip}"></button>`;
       });
-
-      cell.classList.add("activity-heatmap__cell--selected");
-
-      if (selection) {
-        selection.textContent = `${cell.dataset.date}：${cell.dataset.label}`;
-        selection.hidden = false;
-      }
+      return `<span>${label}</span>${cells.join("")}`;
     });
+    return `<section class="record-calendar" data-design-id="heat" aria-label="更新热力图">
+      <h3>更新热力图</h3>
+      <div class="week-matrix"><span></span>${Array.from("一二三四五六日", d => "<span>"+d+"</span>").join("")}${weeks.join("")}</div>
+      <div class="calendar-key" aria-label="记录由少到多">少 ${[0,1,2,3,4].map(n=>'<i data-level="'+n+'"></i>').join("")} 多</div>
+      <output hidden></output>
+    </section>`;
   }
 
-  function estimateReadingMinutes(value = "") {
-    return Math.max(1, Math.ceil(estimateTextUnits(value) / 420));
-  }
-
-  function resolveRecentHighlights({ notes, posts, galleryItems }) {
-    return [
-      ...posts.map((item) => ({
-        type: "post",
-        label: `${item.category || "文章"} · POST`,
-        title: item.title || "未命名文章",
-        date: getContentDate(item),
-        meta: `${estimateReadingMinutes(`${item.content_html || ""} ${item.summary || ""}`)} min read`,
-        href: item.slug ? `post.html?slug=${encodeURIComponent(item.slug)}` : "writing.html",
-        imageUrl: item.cover_image_url || "",
-        imageAlt: item.title || "文章封面"
-      })),
-      ...galleryItems.map((item) => ({
-        type: "visual",
-        label: "影像 · VISUAL",
-        title: item.title || "未命名影像",
-        date: getContentDate(item),
-        meta: item.category || "Visual",
-        href: "gallery.html",
-        imageUrl: getGalleryImageUrl(item),
-        imageAlt: item.title || "视觉作品"
-      })),
-      ...notes.map((item) => ({
-        type: "note",
-        label: "碎碎念 · NOTE",
-        title: item.title || plainTextExcerpt(item.content, 20) || "一些突然的想法",
-        date: getContentDate(item),
-        meta: `${estimateTextUnits(item.content)} words`,
-        href: "notes.html",
-        imageUrl: "",
-        imageAlt: "碎碎念"
-      }))
-    ]
-      .filter((item) => item.date)
-      .sort((left, right) => new Date(right.date).getTime() - new Date(left.date).getTime())
-      .slice(0, 3);
-  }
-
-  function renderHighlightThumb(item) {
-    if (item.imageUrl) {
-      return `<img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.imageAlt)}" loading="lazy">`;
+  function initActivityHeatmap(root) {
+    const card = root.querySelector(".record-calendar");
+    const key = card.querySelector(".calendar-key");
+    const output = card.querySelector("output");
+    function show(event) {
+      if (!event.target.dataset.date) return;
+      output.textContent = event.target.getAttribute("aria-label");
+      key.hidden = true;
+      output.hidden = false;
     }
-
-    return `
-      <span class="recent-highlight__thumb-doodle" aria-hidden="true">
-        <svg viewBox="0 0 96 96">
-          <path d="M22 60c12-20 24 16 35-9 8-18 15 6 24-14"></path>
-          <path d="M26 28c14 7 28 7 43-2"></path>
-          <circle cx="29" cy="70" r="4"></circle>
-          <circle cx="68" cy="58" r="5"></circle>
-        </svg>
-      </span>
-    `;
-  }
-
-  function renderRecentHighlights(data) {
-    const highlights = resolveRecentHighlights(data);
-
-    return `
-      <section class="recent-highlights-card" aria-label="最新精选">
-        <div class="recent-highlights-card__head">
-          <div>
-            <p class="section-label">Recent Highlights</p>
-            <h3>最新精选</h3>
-          </div>
-          <a class="recent-highlights-card__view-all" href="#homeBrowseGrid">View all →</a>
-        </div>
-
-        <div class="recent-highlights-card__list">
-          ${
-            highlights.length
-              ? highlights
-                  .map(
-                    (item) => `
-                      <a class="recent-highlight-item recent-highlight-item--${escapeHtml(item.type)}" href="${escapeHtml(item.href)}">
-                        <span class="recent-highlight__thumb recent-highlight__thumb--${escapeHtml(item.type)}">
-                          ${renderHighlightThumb(item)}
-                        </span>
-                        <span class="recent-highlight__copy">
-                          <span class="recent-highlight__type">${escapeHtml(item.label)}</span>
-                          <strong>${escapeHtml(item.title)}</strong>
-                          <span>${escapeHtml(formatDate(item.date))} <em></em> ${escapeHtml(item.meta)}</span>
-                        </span>
-                        <i class="recent-highlight__dot" aria-hidden="true"></i>
-                      </a>
-                    `
-                  )
-                  .join("")
-              : '<p class="home-empty-note">内容发布后会自动形成最新精选。</p>'
-          }
-        </div>
-      </section>
-    `;
+    function clear() {
+      output.hidden = true;
+      key.hidden = false;
+    }
+    for (const type of ["pointerover", "focusin", "click"]) card.addEventListener(type, show);
+    card.addEventListener("pointerleave", clear);
+    card.addEventListener("focusout", clear);
   }
 
   function renderHomeHeroCopy() {
@@ -441,13 +301,13 @@ export function mountHome(signal) {
     }
 
     heroCopy.innerHTML = `
-      <p class="hero-copy__kicker">${escapeHtml(HOME_HERO_COPY.kicker)}</p>
-      <h1 class="hero-copy__title">
+      <p class="hero-copy__kicker" data-design-id="kicker">${escapeHtml(HOME_HERO_COPY.kicker)}</p>
+      <h1 class="hero-copy__title" data-design-id="title">
         ${HOME_HERO_COPY.titleLines.map((line) => `<span>${escapeHtml(line)}</span>`).join("")}
       </h1>
-      <p class="hero-copy__desc">${escapeHtml(HOME_HERO_COPY.description)}</p>
-      <p class="hero-copy__lead">${escapeHtml(HOME_HERO_COPY.lead)}</p>
-      <div class="hero-copy__actions">
+      <p class="hero-copy__desc" data-design-id="desc">${escapeHtml(HOME_HERO_COPY.description)}</p>
+      <p class="hero-copy__lead" data-design-id="lead">${escapeHtml(HOME_HERO_COPY.lead)}</p>
+      <div class="hero-copy__actions" data-design-id="actions">
         ${HOME_HERO_COPY.actions
           .map(
             (action) => `
@@ -601,7 +461,7 @@ export function mountHome(signal) {
     }
   }
 
-  function renderHomePreview({ notes, posts, galleryItems, musicItems }) {
+  function renderHomePreview() {
     if (!recentGrid) {
       return;
     }
@@ -609,18 +469,18 @@ export function mountHome(signal) {
     const quickLinks = [
       { type: "notes", label: "碎碎念", meta: "Notes", href: "notes.html", icon: "notes" },
       { type: "writing", label: "文章", meta: "Writing", href: "writing.html", icon: "writing" },
-      { type: "visual", label: "视觉", meta: "Visual", href: "gallery.html", icon: "visual" },
       { type: "music", label: "音乐", meta: "Music", href: "music.html", icon: "music" },
+      { type: "visual", label: "视觉", meta: "Visual", href: "gallery.html", icon: "visual" },
       { type: "tools", label: "工具箱", meta: "Tools", href: "tools.html", icon: "tools" }
     ];
 
     recentGrid.innerHTML = `
-      <div class="recent-main-grid">
-        ${renderActivityHeatmap({ notes, posts, galleryItems, musicItems })}
-        ${renderRecentHighlights({ notes, posts, galleryItems })}
+      <div class="recent-main-grid" data-design-id="activity">
+        <section class="record-calendar" data-design-id="heat" aria-busy="true">正在加载更新热力图</section>
+        ${deckMarkup}
 
-        <aside class="home-quick-access" aria-label="快速入口">
-          <p class="home-quick-access__title">快速入口</p>
+        <aside class="home-quick-access" data-design-id="quick" aria-label="快速入口">
+
           <div class="home-quick-access__list">
             ${quickLinks
               .map(
@@ -640,7 +500,7 @@ export function mountHome(signal) {
       </div>
     `;
 
-    initActivityHeatmap(recentGrid);
+    mountDeck(recentGrid.querySelector(".record-deck"), signal);
   }
 
   function renderBrowseGrid({ notes, posts, galleryItems, musicItems }) {
@@ -654,10 +514,9 @@ export function mountHome(signal) {
     const latestMusic = musicItems[0] || null;
 
     browseGrid.innerHTML = `
-      <div class="section-grid">
-        <section class="section-grid__column section-grid__column--notes">
+      <div class="section-grid" data-design-id="browse">
+        <section class="section-grid__column section-grid__column--notes" data-design-id="notes">
           <div class="section-grid__head">
-            <p class="section-label">Notes</p>
             <h3>碎碎念精选</h3>
           </div>
           <div class="section-grid__list">
@@ -679,9 +538,8 @@ export function mountHome(signal) {
           <a class="section-grid__more" href="notes.html">查看全部</a>
         </section>
 
-        <section class="section-grid__column section-grid__column--writing">
+        <section class="section-grid__column section-grid__column--writing" data-design-id="writing">
           <div class="section-grid__head">
-            <p class="section-label">Writing</p>
             <h3>文章精选</h3>
           </div>
           <div class="section-grid__list">
@@ -703,9 +561,8 @@ export function mountHome(signal) {
           <a class="section-grid__more" href="writing.html">查看全部</a>
         </section>
 
-        <section class="section-grid__column section-grid__column--visual">
+        <section class="section-grid__column section-grid__column--visual" data-design-id="visual">
           <div class="section-grid__head">
-            <p class="section-label">Visual</p>
             <h3>视觉精选</h3>
           </div>
           <div class="section-grid__visuals">
@@ -731,9 +588,8 @@ export function mountHome(signal) {
           <a class="section-grid__more" href="gallery.html">查看全部</a>
         </section>
 
-        <section class="section-grid__column section-grid__column--music">
+        <section class="section-grid__column section-grid__column--music" data-design-id="music">
           <div class="section-grid__head">
-            <p class="section-label">Music</p>
             <h3>音乐精选</h3>
           </div>
           <article class="home-music-feature">
@@ -823,6 +679,7 @@ export function mountHome(signal) {
 
   async function initHomePage() {
     renderHomeHeroCopy();
+    renderHomePreview();
     bindHomeHeroScrollEffect();
     applyHomeHeroSetting();
 
@@ -836,7 +693,9 @@ export function mountHome(signal) {
       if (signal.aborted) return;
 
       renderRecentStats({ notes, posts, galleryItems, musicItems });
-      renderHomePreview({ notes, posts, galleryItems, musicItems });
+      const calendar = document.querySelector(".record-calendar");
+      if (calendar) calendar.outerHTML = renderActivityHeatmap({ notes, posts, galleryItems, musicItems });
+      initActivityHeatmap(document);
       renderBrowseGrid({ notes, posts, galleryItems, musicItems });
       document.querySelectorAll('main a[href], footer a[href]').forEach(link => {
         if (/\/(post|writing|gallery|tools|music)\.html$/.test(link.pathname)) {
@@ -850,13 +709,8 @@ export function mountHome(signal) {
       }
 
       if (recentGrid) {
-        recentGrid.innerHTML = `
-          <article class="home-empty-state">
-            <p class="section-label">Supabase</p>
-            <h3>等待接入</h3>
-            <p>首页预览区暂时无法读取数据。请先完成 Supabase 配置，然后刷新页面。</p>
-          </article>
-        `;
+        recentGrid.querySelector(".record-calendar").removeAttribute("aria-busy");
+        recentGrid.querySelector(".record-calendar").textContent = "更新热力图暂时无法加载";
       }
 
       if (browseGrid) {
@@ -881,5 +735,5 @@ export function mountHome(signal) {
     }
   }
 
-  initHomePage();
+  initHomePage().then(layoutController(signal));
 }

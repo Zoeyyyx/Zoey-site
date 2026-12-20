@@ -10,6 +10,32 @@ Zoey Site 是 Zoey 的个人内容站，收纳碎碎念、文章、视觉记录�
 https://zoeyyyx.github.io/Zoey-site/
 ```
 
+本地预览：
+
+```powershell
+python -m http.server 8080
+```
+
+前台：
+
+```text
+http://localhost:8080/
+```
+
+后台：
+
+```text
+http://localhost:8080/admin/
+```
+
+如果 `8080` 被占用，可以换成：
+
+```powershell
+python -m http.server 8081
+```
+
+对应访问 `http://localhost:8081/` 和 `http://localhost:8081/admin/`。
+
 ## 信息流框架
 
 - `Home`：首页入口，展示封面、最近更新、站点概览和快速入口。

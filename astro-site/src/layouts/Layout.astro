@@ -31,7 +31,7 @@ const isSubpage = page === 'notes' || page === 'gallery';
     <Header page={page} />
     <slot />
   </div>
-  <!-- Future persistent player belongs here, outside the page shell. -->
+  <div id="soundHost" transition:persist="soundHost"></div>
   <script is:inline src={base + 'js/lib/runtime-config.js'}></script>
   <script is:inline src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script is:inline type="module" src={base + 'app/site.js'}></script>

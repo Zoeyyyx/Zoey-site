@@ -1,32 +1,34 @@
 ---
+import applied from '../design/home-layout.json?raw';
+
+import '../styles/home-record.css';
+import ZoeyCat from '../components/ZoeyCat.astro';
 import Layout from '../layouts/Layout.astro';
 ---
 <Layout page="home" title="Zoey | 个人网站" description="Zoey 的个人网站首页，收纳碎碎念、文章、音乐、视觉与工具。">
 
-  <main class="home-page">
-    <section class="home-hero hero" aria-label="Zoey 世界入口">
-      <img class="hero-cover hero-visual__image" id="homeHeroImage" alt="">
+  <link rel="stylesheet" href={import.meta.env.BASE_URL.replace(/\/?$/, "/") + "app/turntable.css"} />
+  <main data-layout={applied} class="home-page">
+    <section class="home-hero hero" data-design-id="hero" aria-label="Zoey 世界入口">
+      <img class="hero-cover hero-visual__image" data-design-id="cover" id="homeHeroImage" alt="">
       <div class="hero-overlay" aria-hidden="true"></div>
-      <div class="hero-content hero-copy" id="homeHeroCopy"></div>
+      <div class="hero-content hero-copy" data-design-id="copy" id="homeHeroCopy"></div>
     </section>
 
-    <div class="home-scroll-layer">
-      <section class="home-section recent">
-        <div class="home-section-heading">
-          <div>
-            <p class="section-label">Recent Activity</p>
-            <h2>最近更新。</h2>
-          </div>
-          <div class="home-recent-stats" id="homeRecentStats" aria-label="站点内容统计"></div>
+    <div class="home-scroll-layer" data-design-id="content">
+      <section class="home-section recent" data-design-id="recent">
+        <div class="home-section-heading" data-design-id="heading">
+          <ZoeyCat />
+          <div class="home-recent-stats" data-design-id="stats" id="homeRecentStats" aria-label="站点内容统计"></div>
         </div>
         <div class="home-recent-grid" id="homeRecentGrid" aria-live="polite"></div>
       </section>
 
-      <section class="home-section sections">
+      <section class="home-section sections" data-design-id="sections">
         <div class="home-section-heading">
           <div>
             <p class="section-label">Sections</p>
-            <h2>栏目精选</h2>
+            <h2 data-design-id="sectionTitle">栏目精选</h2>
           </div>
           <p>按栏目继续浏览。</p>
         </div>
@@ -36,14 +38,14 @@ import Layout from '../layouts/Layout.astro';
     </div>
   </main>
 
-  <footer class="home-footer" aria-label="页脚">
-    <div class="home-footer__inner">
-      <div class="home-footer__brand">
+  <footer class="home-footer" data-design-id="footer" aria-label="页脚">
+    <div class="home-footer__inner" data-design-id="footer__inner">
+      <div class="home-footer__brand" data-design-id="footer__brand">
         <strong>Zoey Site</strong>
         <p>Notes, Works, Fragments</p>
       </div>
 
-      <nav class="home-footer__nav" aria-label="Footer Navigation">
+      <nav class="home-footer__nav" data-design-id="footer__nav" aria-label="Footer Navigation">
         <p>Navigation</p>
         <a href="notes.html">Notes</a>
         <a data-astro-reload href="writing.html">Writing</a>
@@ -52,10 +54,11 @@ import Layout from '../layouts/Layout.astro';
         <a data-astro-reload href="tools.html">Tools</a>
       </nav>
 
-      <div class="home-footer__meta">
+      <div class="home-footer__meta" data-design-id="footer__meta">
         <p>Updated from Shanghai / Tokyo</p>
         <p>© 2026 Zoey</p>
       </div>
     </div>
   </footer>
+  {import.meta.env.DEV && <script is:inline data-astro-rerun>if(window===top && new URLSearchParams(location.search).get("design")==="1") location.reload()</script>}
 </Layout>

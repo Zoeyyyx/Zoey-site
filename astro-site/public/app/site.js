@@ -1,3 +1,4 @@
+import { resumeBackgroundMusic } from '../js/components/floating-music-player.js?v=20260609-flow';
 import { initGlobalHeader } from '../js/components/global-header.js';
 import { initSidebarSystem } from '../js/components/sidebar.js';
 import { initCreativeContentProtection } from '../js/components/content-protection.js';
@@ -35,6 +36,7 @@ function mount() {
   syncHeader();
   initSidebarSystem();
   initCreativeContentProtection();
+  if (document.body.dataset.page !== 'home') resumeBackgroundMusic();
   pages[document.body.dataset.page]?.(scope.signal);
 }
 document.addEventListener('astro:page-load', mount);

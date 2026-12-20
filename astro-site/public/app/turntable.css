@@ -1,0 +1,86 @@
+.record-deck.record-turntable {
+  display:grid;
+  place-items:center;
+  padding:0;
+  min-width:0;
+  container-type:inline-size;
+}
+.deck-panel {
+  position:relative;
+  width:100%;
+  aspect-ratio:900/556;
+  background:url("./turntable/chassis.svg") center/100% 100%;
+  color:#272422;
+  user-select:none;
+  font-family:Inter, sans-serif;
+}
+.deck-layer {position:absolute;left:var(--x);top:var(--y);width:var(--w);margin:0}
+.deck-machine img,.deck-volume img,.deck-key img {display:block;width:100%;pointer-events:none}
+.deck-machine img.deck-layer {width:var(--w)}
+.deck-disc,.deck-knob {cursor:grab;touch-action:none;border-radius:50%}
+.deck-disc:active,.deck-knob:active {cursor:grabbing}
+.deck-disc .deck-label {position:absolute;width:41%;top:29.5%;left:29.5%;border-radius:50%}
+.deck-arm {transform-origin:58.111111% 13.669065%}
+.deck-mark {height:2.75cqw;background:#ffba00}
+.deck-info {text-align:left;border-bottom:1px solid #463e3930;padding-bottom:1cqw}
+.deck-info span {color:#1039b6;font-size:2cqw;font-weight:700}
+.record-turntable .deck-info h3 {
+  font:700 4.9cqw/1.08 "Playfair Display", Georgia, serif;
+  margin:.8cqw 0 .5cqw;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.deck-info p {margin:0;font-size:1.95cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deck-panel button {border:0;background:transparent;color:inherit;padding:0;cursor:pointer}
+.deck-panel button:disabled {opacity:.55;cursor:default}
+.deck-knob {position:absolute;inset:22.222% auto auto 22.222%;width:55.556%;aspect-ratio:1}
+.deck-tick {position:absolute;inset:0;pointer-events:none}
+.deck-tick::before {content:"";position:absolute;left:48%;top:4%;width:4%;height:17%;background:#312f2c;border-radius:1px}
+.deck-volume button {position:absolute;width:20%;min-width:22px;aspect-ratio:1;font-size:2.5cqw;line-height:1}
+.deck-minus {top:71%;left:5%}
+.deck-plus {top:71%;right:5%}
+.deck-mute {left:-26%;top:40%}
+.deck-mute svg {width:85%}
+.deck-panel .deck-key {
+  aspect-ratio:100/56;
+  background:url("./turntable/key-white.svg") center/100% 100%;
+  filter:drop-shadow(.1cqw .45cqw .3cqw #28150559);
+  transition:translate .12s,filter .12s;
+}
+.deck-panel .deck-play {background-image:url("./turntable/key-yellow.svg")}
+.deck-key img {width:32%;margin:auto}
+.deck-key:hover {filter:brightness(1.045) drop-shadow(.1cqw .45cqw .3cqw #28150559)}
+.deck-panel .deck-key:active {translate:0 1.5px;filter:drop-shadow(0 1px 1px #28150540)}
+.deck-seek {display:flex;gap:1.5cqw;align-items:center;font-size:max(10px,2cqw);font-variant-numeric:tabular-nums}
+.deck-seek input {appearance:none;flex:1;min-width:0;margin:0;height:18px;cursor:pointer;background:transparent}
+.deck-seek input::-webkit-slider-runnable-track {height:3px;border-radius:3px;background:linear-gradient(to right,#1039b6 var(--progress,0%),#a7a39e var(--progress,0%))}
+.deck-seek input::-webkit-slider-thumb {appearance:none;width:10px;height:10px;margin-top:-3.5px;background:#1039b6;border-radius:50%}
+.deck-seek input::-moz-range-track {height:3px;background:#a7a39e}
+.deck-seek input::-moz-range-progress {height:3px;background:#1039b6}
+.deck-seek input::-moz-range-thumb {width:10px;height:10px;background:#1039b6;border:0;border-radius:50%}
+@container (max-width:450px) {
+  .deck-panel {aspect-ratio:auto;min-height:74cqw;padding:3cqw 4cqw;display:grid;grid-template-columns:53% 47%;align-items:center}
+  .deck-machine {position:relative;width:88%;aspect-ratio:900/556;grid-area:1/1/3/-1;pointer-events:none}
+  .deck-disc {pointer-events:auto}
+  .deck-machine .deck-arm {z-index:0}
+  .deck-info {position:relative;inset:auto;width:auto;grid-area:1/2;align-self:end;z-index:1;padding-left:2cqw}
+  .deck-info span {font-size:9px}
+  .record-turntable .deck-info h3 {font-size:6cqw}
+  .deck-info p {font-size:10px}
+  .deck-volume {position:relative;inset:auto;width:70%;margin:2cqw 0 0 auto;grid-area:2/2;z-index:1}
+  .deck-volume button {font-size:14px}
+  .deck-controls {grid-column:1/-1;display:flex;gap:4cqw;justify-content:center;margin:1cqw 0 3cqw}
+  .deck-panel .deck-key {position:relative;inset:auto;width:20%;min-height:36px}
+  .deck-panel .deck-play {width:25%}
+  .deck-seek {position:relative;inset:auto;width:100%;grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){.deck-panel .deck-key{transition:none}}
+
+/* Decorative artwork spans the chassis and must leave the controls reachable. */
+.record-turntable .deck-machine img,
+.record-turntable .deck-mark { pointer-events:none !important; }
+
+
+body[data-page=home] .home-page .record-turntable { background:#ede8de; }
+
