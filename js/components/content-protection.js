@@ -42,7 +42,7 @@ function preventProtectedInteraction(event) {
   event.preventDefault();
 }
 
-export function initCreativeContentProtection() {
+export function initCreativeContentProtection(signal) {
   const page = document.body?.dataset.page;
 
   if (!PROTECTED_PAGES.has(page)) {
@@ -51,9 +51,9 @@ export function initCreativeContentProtection() {
 
   document.body.classList.add("creative-content-protected");
 
-  document.addEventListener("dragstart", preventProtectedInteraction, true);
-  document.addEventListener("selectstart", preventProtectedInteraction, true);
-  document.addEventListener("copy", preventProtectedInteraction, true);
+  document.addEventListener("dragstart", preventProtectedInteraction, {capture:true, signal});
+  document.addEventListener("selectstart", preventProtectedInteraction, {capture:true, signal});
+  document.addEventListener("copy", preventProtectedInteraction, {capture:true, signal});
 
   document.querySelectorAll(`${PROTECTED_SELECTOR} img`).forEach((image) => {
     image.setAttribute("draggable", "false");

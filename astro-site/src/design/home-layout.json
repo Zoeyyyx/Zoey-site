@@ -3,10 +3,6 @@
     "cover": {
       "object-position-y": "44%"
     },
-    "heat": {
-      "background-color": "#f7f7f7",
-      "border-color": "#f0e2c3"
-    },
     "footer__nav": {
       "display": "none"
     }
@@ -20,7 +16,7 @@
       "font-weight": "500"
     },
     "activity": {
-      "grid-template-columns": "26fr 51fr 23fr",
+      "grid-template-columns": "23fr 51fr 26fr",
       "gap": "24px"
     }
   },

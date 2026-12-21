@@ -268,7 +268,7 @@ export function createAlbumViewer(root, { signal, images, onBack, onPhotoChange 
     setNotice();
   }
 
-  function open(album, focusToolbar) {
+  function open(album, focusToolbar, photoIndex = 0) {
     reset();
     works = album.works.filter(work => work.image_url || work.thumbnail_url);
     root.hidden = false;
@@ -276,7 +276,7 @@ export function createAlbumViewer(root, { signal, images, onBack, onPhotoChange 
     if (works.length) {
       createFilmstrip();
       resizeDock();
-      showPhoto(0);
+      showPhoto(Math.min(photoIndex, works.length - 1));
     } else {
       setNotice('这本画册暂无可浏览的作品。');
     }

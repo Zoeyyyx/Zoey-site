@@ -1253,6 +1253,8 @@ export function mountNotes(signal) {
       if (signal.aborted) return;
       state.notes = normalizeNotes(notes);
       renderAll();
+      const linkedNote = new URLSearchParams(location.search).get("note");
+      if (linkedNote && state.notes.some(note => note.id === linkedNote)) openNoteModal(linkedNote);
     } catch (error) {
       if (signal.aborted) return;
       state.notes = [];

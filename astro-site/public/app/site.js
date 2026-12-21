@@ -1,4 +1,4 @@
-import { resumeBackgroundMusic } from '../js/components/floating-music-player.js?v=20260609-flow';
+import { initMusic } from '../js/components/background-music.js';
 import { initGlobalHeader } from '../js/components/global-header.js';
 import { initSidebarSystem } from '../js/components/sidebar.js';
 import { initCreativeContentProtection } from '../js/components/content-protection.js';
@@ -12,13 +12,13 @@ let scope;
 function syncHeader() {
   const header = document.querySelector('.global-header');
   for (const link of header.querySelectorAll('[data-nav-id]')) {
-    const active = link.dataset.navId === document.body.dataset.page;
+    const active = link.dataset.navId === document.body.dataset.navActive;
     link.classList.toggle('is-active', active);
     if (active) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
   header.querySelectorAll('.is-open').forEach(el => el.classList.remove('is-open'));
-  header.querySelector('button').setAttribute('aria-expanded', 'false');
+  header.querySelector('.global-header-menu').setAttribute('aria-expanded', 'false');
 }
 
 document.addEventListener('astro:before-swap', () => {
@@ -35,9 +35,17 @@ function mount() {
   initGlobalHeader();
   syncHeader();
   initSidebarSystem();
-  initCreativeContentProtection();
-  if (document.body.dataset.page !== 'home') resumeBackgroundMusic();
+  initCreativeContentProtection(scope.signal);
+  initMusic();
+  mountSection(document.body.dataset.page, scope.signal).catch(console.error);
   pages[document.body.dataset.page]?.(scope.signal);
 }
 document.addEventListener('astro:page-load', mount);
 mount();
+
+async function mountSection(page, signal) {
+  const name = {music:'music', writing:'writing', 'writing-article':'post'}[page];
+  if (!name) return;
+  const section = await import('../js/pages/' + name + '.js');
+  if (!signal.aborted) section.mountPage(signal);
+}

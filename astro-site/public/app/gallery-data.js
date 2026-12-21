@@ -30,9 +30,9 @@ function asAlbum(row, works, preview) {
   };
 }
 
-export async function loadAlbums(signal) {
+export async function loadAlbums(signal, { publishedOnly = false } = {}) {
   const params = new URLSearchParams(location.search);
-  const preview = params.get('preview') === '1' && await isCurrentUserAdmin();
+  const preview = !publishedOnly && params.get('preview') === '1' && await isCurrentUserAdmin();
   const db = getSupabaseClient();
   const albums = db.from('gallery_albums').select('*')
     .order('sort_order', { nullsFirst: false })

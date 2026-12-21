@@ -5,7 +5,7 @@ This project is a static front-end site that can run on GitHub Pages today. Supa
 ## Directory Map
 
 - `/`
-  Public page entries. Main pages such as `index.html`, `notes.html`, `writing.html`, `gallery.html`, `music.html`, `tools.html`, `doremi.html`, `doremi-app.html`, and `post.html` live here so GitHub Pages can serve them directly.
+  Public page entries. Main pages such as `index.html`, `notes.html`, `writing.html`, `gallery.html`, `music.html`, `tools.html`, and `post.html` live here so GitHub Pages can serve them directly.
 - `/admin`
   Browser-based admin pages. Each page calls a matching module under `js/admin/`.
 - `/articles`
@@ -44,8 +44,6 @@ This project is a static front-end site that can run on GitHub Pages today. Supa
 - `gallery.html` -> visual gallery page.
 - `music.html` -> music archive page.
 - `tools.html` -> tools landing page.
-- `doremi.html` -> Doremi tool hub.
-- `doremi-app.html` -> Doremi React app shell.
 - `admin/index.html` -> admin dashboard and home hero upload.
 - `admin/login.html` -> admin login.
 - `admin/posts.html`, `admin/notes.html`, `admin/gallery.html`, `admin/music.html` -> content editors.
@@ -59,8 +57,6 @@ This project is a static front-end site that can run on GitHub Pages today. Supa
 - `gallery.html` loads `js/main.js` and `js/pages/gallery.js`.
 - `music.html` loads `js/main.js` and `js/pages/music.js`.
 - `tools.html` loads `js/main.js`.
-- `doremi.html` loads `js/main.js`.
-- `doremi-app.html` loads `js/main.js` plus its embedded React/Babel app.
 - Admin pages load one matching `js/admin/*.js` controller.
 
 ## CSS Dependency
@@ -76,7 +72,7 @@ All HTML files should link only `css/style.css`. That file is the stylesheet man
 7. `home.css` - home page and home hero only.
 8. `pages/notes.css` - notes page only.
 9. `pages/writing.css` - writing archive and article styling.
-10. `pages/tools.css` - tools and Doremi styling.
+10. `pages/tools.css` - tools styling.
 11. `pages/gallery.css` - gallery/lightbox styling and shared late responsive rules from the old split.
 12. `admin.css` - admin UI.
 13. `theme.css` - final visual theme layer for the Midnight Radio palette, typography, paper texture, navigation, cards, buttons, and cross-page color overrides.

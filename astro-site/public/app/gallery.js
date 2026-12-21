@@ -198,6 +198,7 @@ export async function mountGallery(signal) {
   }
   function route(id) {
     const url = new URL(location.href);
+    url.searchParams.delete('photo');
     if (id) url.searchParams.set('album', id);
     else url.searchParams.delete('album');
     const snapshot = { ...history.state, galleryKey: routeKey, category: state.category,
@@ -211,7 +212,7 @@ export async function mountGallery(signal) {
     onPhotoChange: (index) => { state.photoIndex = index; },
   });
 
-  function openViewer(album, focusToolbar, navigate = true) {
+  function openViewer(album, focusToolbar, navigate = true, photoId) {
     clearTimeout(previewTimer);
     status.hidden = true;
     const inViewer = page.hasAttribute('data-viewer');
@@ -225,8 +226,8 @@ export async function mountGallery(signal) {
       stage.setAttribute('aria-label', '画册作品浏览');
     }
     if (navigate) route(album.id);
-    state.photoIndex = 0;
-    viewer.open(album, focusToolbar);
+    state.photoIndex = Math.max(0, album.works.findIndex(work => work.id === photoId));
+    viewer.open(album, focusToolbar, state.photoIndex);
     if (fixedColumns.matches) {
       stage.scrollTop = 0;
     } else {
@@ -332,7 +333,7 @@ export async function mountGallery(signal) {
     }
     state.gridScrollTop = history.state?.gridTop ?? 0;
     if (album) {
-      openViewer(album, false, false);
+      openViewer(album, false, false, new URLSearchParams(location.search).get("photo"));
     } else {
       const selected = albums.find(entry => entry.id === history.state?.selectedAlbum);
       if (selected && covers.has(selected.id)) select(selected);

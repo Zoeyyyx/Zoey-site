@@ -14,7 +14,7 @@ export const labels = {
   recentTitle: "更新标题",
   stats: "数据统计",
   activity: "更新卡片组",
-  heat: "更新热力图",
+  heat: "创作日历",
   latest: "音乐播放器",
   quick: "快速入口",
   sections: "栏目精选",

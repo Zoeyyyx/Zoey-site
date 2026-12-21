@@ -17,17 +17,16 @@ const PUBLIC_NAV_ITEMS = [
     `
   },
   {
-    id: "writing",
-    href: "writing.html",
-    title: "文章",
-    subtitle: "Writing",
-    tooltip: "较完整的文字与思考",
+    id: "gallery",
+    href: "gallery.html",
+    title: "视觉",
+    subtitle: "Visual",
+    tooltip: "摄影、画画与视觉片段",
     icon: `
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M6.75 4.75h8.5l3 3v11.5H6.75z"></path>
-        <path d="M15.25 4.75v3.5h3"></path>
-        <path d="M9 12.25h6"></path>
-        <path d="M9 15h6"></path>
+        <rect x="4.75" y="5.5" width="14.5" height="13" rx="2"></rect>
+        <circle cx="9" cy="10" r="1.6"></circle>
+        <path d="m6.75 16 3.5-3.5 2.5 2.5 2.75-2.75L19 16"></path>
       </svg>
     `
   },
@@ -46,24 +45,25 @@ const PUBLIC_NAV_ITEMS = [
     `
   },
   {
-    id: "gallery",
-    href: "gallery.html",
-    title: "视觉",
-    subtitle: "Visual",
-    tooltip: "摄影、画画与视觉片段",
+    id: "writing",
+    href: "writing.html",
+    title: "文章",
+    subtitle: "Writing",
+    tooltip: "较完整的文字与思考",
     icon: `
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="4.75" y="5.5" width="14.5" height="13" rx="2"></rect>
-        <circle cx="9" cy="10" r="1.6"></circle>
-        <path d="m6.75 16 3.5-3.5 2.5 2.5 2.75-2.75L19 16"></path>
+        <path d="M6.75 4.75h8.5l3 3v11.5H6.75z"></path>
+        <path d="M15.25 4.75v3.5h3"></path>
+        <path d="M9 12.25h6"></path>
+        <path d="M9 15h6"></path>
       </svg>
     `
   },
   {
     id: "tools",
     href: "tools.html",
-    title: "工具箱",
-    subtitle: "Tools",
+    title: "探索",
+    subtitle: "Explore",
     tooltip: "一些慢慢长出来的小工具",
     icon: `
       <svg viewBox="0 0 24 24" aria-hidden="true">

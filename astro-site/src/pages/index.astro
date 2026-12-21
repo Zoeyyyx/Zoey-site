@@ -2,12 +2,13 @@
 import applied from '../design/home-layout.json?raw';
 
 import '../styles/home-record.css';
+import '../styles/creation-calendar.css';
+import '../styles/photo-music.css';
 import ZoeyCat from '../components/ZoeyCat.astro';
 import Layout from '../layouts/Layout.astro';
 ---
 <Layout page="home" title="Zoey | 个人网站" description="Zoey 的个人网站首页，收纳碎碎念、文章、音乐、视觉与工具。">
 
-  <link rel="stylesheet" href={import.meta.env.BASE_URL.replace(/\/?$/, "/") + "app/turntable.css"} />
   <main data-layout={applied} class="home-page">
     <section class="home-hero hero" data-design-id="hero" aria-label="Zoey 世界入口">
       <img class="hero-cover hero-visual__image" data-design-id="cover" id="homeHeroImage" alt="">
@@ -24,17 +25,6 @@ import Layout from '../layouts/Layout.astro';
         <div class="home-recent-grid" id="homeRecentGrid" aria-live="polite"></div>
       </section>
 
-      <section class="home-section sections" data-design-id="sections">
-        <div class="home-section-heading">
-          <div>
-            <p class="section-label">Sections</p>
-            <h2 data-design-id="sectionTitle">栏目精选</h2>
-          </div>
-          <p>按栏目继续浏览。</p>
-        </div>
-        <div class="home-browse-grid" id="homeBrowseGrid" aria-live="polite"></div>
-      </section>
-
     </div>
   </main>
 
@@ -48,10 +38,10 @@ import Layout from '../layouts/Layout.astro';
       <nav class="home-footer__nav" data-design-id="footer__nav" aria-label="Footer Navigation">
         <p>Navigation</p>
         <a href="notes.html">Notes</a>
-        <a data-astro-reload href="writing.html">Writing</a>
-        <a data-astro-reload href="music.html">Music</a>
-        <a data-astro-reload href="gallery.html">Visual</a>
-        <a data-astro-reload href="tools.html">Tools</a>
+        <a href="writing.html">Writing</a>
+        <a href="music.html">Music</a>
+        <a href="gallery.html">Visual</a>
+        <a href="tools.html">Explore</a>
       </nav>
 
       <div class="home-footer__meta" data-design-id="footer__meta">

@@ -1,4 +1,4 @@
-import { initFloatingMusicPlayer } from "../js/components/floating-music-player.js?v=20260609-flow";
+import { initMusic } from "../js/components/background-music.js";
 
 const asset = name => new URL("./turntable/" + name, import.meta.url).href;
 const position = (x,y,w) => `style="--x:${x/9}%;--y:${y/5.56}%;--w:${w/9}%"`;
@@ -74,7 +74,7 @@ function bindRotation(element, signal, { start, delta, end }) {
 }
 
 export async function mountDeck(deck, signal) {
-  const player=await initFloatingMusicPlayer();
+  const player=await initMusic();
   if (signal.aborted) return;
   const {audio, step, button}=player;
   const find = selector => deck.querySelector(selector);

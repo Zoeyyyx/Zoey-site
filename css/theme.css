@@ -179,13 +179,11 @@ body:not([data-page="admin"]) .global-header.topbar {
     linear-gradient(180deg, rgba(247, 243, 233, 0.98), rgba(247, 243, 233, 0.88));
   border-color: var(--midnight-line);
 }
-
 .subpage-rail-card,
 .subpage-side-card,
 .writing-panel,
 .content-card,
 .tool-card,
-.doremi-hub-card,
 .writing-card,
 .visual-work,
 .music-card,
@@ -266,14 +264,10 @@ body:not([data-page="admin"]) .global-header.topbar {
   background: rgba(247, 243, 233, 0.78);
   color: var(--midnight-blue);
 }
-
 .writing-search-input,
 .message-form input,
 .message-form textarea,
-.analysis-input,
-body[data-page="tools-doremi"] input,
-body[data-page="tools-doremi"] textarea,
-body[data-page="tools-doremi"] select {
+.analysis-input {
   border-color: var(--midnight-line);
   border-radius: var(--radius-md);
   background: rgba(255, 250, 240, 0.9);
@@ -3281,7 +3275,6 @@ body[data-page="writing-article"] {
 }
 
 body.site-section {
-  --site-player-clearance: 92px;
   background-size: auto;
   background-repeat: no-repeat;
 }
@@ -3300,9 +3293,6 @@ body.site-section .subpage-sidebar-left {
     linear-gradient(180deg, rgba(252, 251, 247, 0.98), rgba(246, 244, 238, 0.94));
 }
 
-body.site-section:has(.floating-music-player) .subpage-sidebar-left {
-  padding-bottom: var(--site-player-clearance);
-}
 
 body.site-section .subpage-sidebar-right {
   max-height: calc(100dvh - var(--global-header-height));
@@ -4727,9 +4717,6 @@ body[data-page="gallery"] .visual-lightbox-close {
       "right right";
   }
 
-  body.site-section:has(.floating-music-player) .subpage-main {
-    padding-bottom: var(--site-player-clearance);
-  }
 
   body.site-section .subpage-sidebar-right {
     max-height: none;
@@ -4753,9 +4740,6 @@ body[data-page="gallery"] .visual-lightbox-close {
     background: transparent;
   }
 
-  body.site-section:has(.floating-music-player) .subpage-sidebar-left {
-    padding-bottom: 0;
-  }
 
   body.site-section .subpage-rail-card {
     padding: 20px clamp(18px, 4vw, 28px) 0;
@@ -4780,10 +4764,6 @@ body[data-page="gallery"] .visual-lightbox-close {
 }
 
 @media (max-width: 640px) {
-  body.site-section {
-    --site-player-clearance: 68px;
-  }
-
   body.site-section .subpage-sidebar-right {
     padding-inline: 18px;
   }
@@ -5512,10 +5492,6 @@ body.gallery-reader-open {
   overflow: hidden;
 }
 
-body[data-page="gallery"].gallery-reader-open .floating-music-player {
-  opacity: 0;
-  pointer-events: none;
-}
 
 body[data-page="gallery"] .visual-lightbox {
   position: fixed;

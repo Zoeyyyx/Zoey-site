@@ -33,8 +33,7 @@ export function legacySync() {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   validateConfig();
   for (const path of [
-    'admin', 'articles', 'assets', 'audio', 'images', 'css', 'js',
-    'post.html', 'doremi.html', 'doremi-app.html'
+    'admin', 'articles', 'assets', 'audio', 'images', 'css', 'js'
   ]) {
     cpSync(resolve(root, path), resolve(root, 'astro-site/public', path), { recursive: true, filter: safeResource });
   }

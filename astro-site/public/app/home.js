@@ -1,4 +1,7 @@
-import { mountDeck, deckMarkup } from './deck.js';
+import { mountPreviews } from "./home-previews.js";
+import { calendarMarkup, mountCreationCalendar } from "./creation-calendar.js";
+import { bindHomeNav, homeNavMarkup } from "./home-nav.js";
+import { mountMiniDeck, miniDeckMarkup } from './mini-deck.js';
 import { layoutController } from './home-layout.js';
 import { listPublishedNotes } from "../js/services/notes-service.js";
 import { listPublishedPosts } from "../js/services/posts-service.js";
@@ -10,7 +13,6 @@ import { escapeHtml, formatDate, plainTextExcerpt } from "../js/lib/utils.js";
 export function mountHome(signal) {
   const recentGrid = document.querySelector("#homeRecentGrid");
   const recentStats = document.querySelector("#homeRecentStats");
-  const browseGrid = document.querySelector("#homeBrowseGrid");
   const signalsGrid = document.querySelector("#homeSignalsGrid");
   const heroCopy = document.querySelector("#homeHeroCopy");
   const heroImage = document.querySelector("#homeHeroImage");
@@ -33,14 +35,6 @@ export function mountHome(signal) {
       }
     ]
   };
-
-  function getGalleryImageUrl(item) {
-    return item?.thumbnail_url || item?.image_url || "";
-  }
-
-  function buildMeta(parts) {
-    return parts.filter(Boolean).map((part) => `<span>${escapeHtml(part)}</span>`).join("");
-  }
 
   function stripHtml(value = "") {
     return String(value).replace(/<[^>]*>/g, " ");
@@ -141,158 +135,6 @@ export function mountHome(signal) {
         `
       )
       .join("");
-  }
-
-  function renderQuickIcon(type) {
-    const icons = {
-      notes: `
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M7 4.75h10A1.75 1.75 0 0 1 18.75 6.5v11A1.75 1.75 0 0 1 17 19.25H7A1.75 1.75 0 0 1 5.25 17.5v-11A1.75 1.75 0 0 1 7 4.75Z"></path>
-          <path d="M8.5 9.25h7"></path>
-          <path d="M8.5 12h7"></path>
-          <path d="M8.5 14.75H13"></path>
-        </svg>
-      `,
-      writing: `
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M6.75 4.75h8.5l3 3v11.5H6.75z"></path>
-          <path d="M15.25 4.75v3.5h3"></path>
-          <path d="M9 12.25h6"></path>
-          <path d="M9 15h6"></path>
-        </svg>
-      `,
-      visual: `
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="4.75" y="5.5" width="14.5" height="13" rx="2"></rect>
-          <circle cx="9" cy="10" r="1.6"></circle>
-          <path d="m6.75 16 3.5-3.5 2.5 2.5 2.75-2.75L19 16"></path>
-        </svg>
-      `,
-      music: `
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M9 18.25a2.25 2.25 0 1 1 0-4.5"></path>
-          <path d="M16 16.75a2.25 2.25 0 1 1 0-4.5"></path>
-          <path d="M11.25 18V7.25l7-1.5v8.75"></path>
-        </svg>
-      `,
-      tools: `
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M14.5 5.5a3.25 3.25 0 0 0-4.8 4.35l-4.2 4.2a1.7 1.7 0 1 0 2.4 2.4l4.2-4.2a3.25 3.25 0 0 0 4.35-4.8l-2.15 2.15-2.15-2.15Z"></path>
-        </svg>
-      `
-    };
-
-    return icons[type] || icons.notes;
-  }
-
-  function getContentDate(item) {
-    return item?.publish_date || item?.created_at || item?.updated_at || "";
-  }
-
-  function getDateKey(value) {
-    const date = value instanceof Date ? value : new Date(value);
-
-    if (Number.isNaN(date.getTime())) {
-      return "";
-    }
-
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    const day = String(date.getDate()).padStart(2, "0");
-    return `${year}-${month}-${day}`;
-  }
-
-  function addDays(date, amount) {
-    const next = new Date(date);
-    next.setDate(next.getDate() + amount);
-    return next;
-  }
-
-  const calendarWeeks = 9;
-
-  function buildActivityHeatmap({ notes, posts, galleryItems, musicItems }) {
-    const counts = new Map();
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const dayCount = calendarWeeks * 7;
-    const start = addDays(today, -(calendarWeeks - 1) * 7 - (today.getDay() + 6) % 7);
-
-    [...notes, ...posts, ...galleryItems, ...musicItems].forEach((item) => {
-      const date = new Date(getContentDate(item));
-
-      if (Number.isNaN(date.getTime())) {
-        return;
-      }
-
-      date.setHours(0, 0, 0, 0);
-
-      if (date < start || date > today) {
-        return;
-      }
-
-      const key = getDateKey(date);
-      counts.set(key, (counts.get(key) || 0) + 1);
-    });
-
-    return Array.from({ length: dayCount }, (_, index) => {
-      const date = addDays(start, index);
-      if (date > today) return null;
-      const dateKey = getDateKey(date);
-      const count = counts.get(dateKey) || 0;
-      const level = count === 0 ? 0 : count <= 2 ? 1 : count <= 4 ? 2 : count <= 8 ? 3 : 4;
-
-      return {
-        date: dateKey,
-        count,
-        level
-      };
-    });
-  }
-
-  function formatActivityCount(count) {
-    return count > 0 ? `${count} 条记录` : "暂无记录";
-  }
-
-function renderActivityHeatmap(data) {
-    const days = buildActivityHeatmap(data);
-    let lastMonth;
-    const weeks = Array.from({length: calendarWeeks}, (_, week) => {
-      const row = days.slice(week * 7, week * 7 + 7);
-      const month = Number(row[0].date.slice(5, 7));
-      const label = month === lastMonth ? "" : month + "月";
-      lastMonth = month;
-      const cells = row.map(day => {
-        if (!day) return '<span aria-hidden="true"></span>';
-        const tip = day.date + " · " + formatActivityCount(day.count);
-        return `<button type="button" data-level="${day.level}" data-date="${day.date}" data-count="${day.count}" aria-label="${tip}" title="${tip}"></button>`;
-      });
-      return `<span>${label}</span>${cells.join("")}`;
-    });
-    return `<section class="record-calendar" data-design-id="heat" aria-label="更新热力图">
-      <h3>更新热力图</h3>
-      <div class="week-matrix"><span></span>${Array.from("一二三四五六日", d => "<span>"+d+"</span>").join("")}${weeks.join("")}</div>
-      <div class="calendar-key" aria-label="记录由少到多">少 ${[0,1,2,3,4].map(n=>'<i data-level="'+n+'"></i>').join("")} 多</div>
-      <output hidden></output>
-    </section>`;
-  }
-
-  function initActivityHeatmap(root) {
-    const card = root.querySelector(".record-calendar");
-    const key = card.querySelector(".calendar-key");
-    const output = card.querySelector("output");
-    function show(event) {
-      if (!event.target.dataset.date) return;
-      output.textContent = event.target.getAttribute("aria-label");
-      key.hidden = true;
-      output.hidden = false;
-    }
-    function clear() {
-      output.hidden = true;
-      key.hidden = false;
-    }
-    for (const type of ["pointerover", "focusin", "click"]) card.addEventListener(type, show);
-    card.addEventListener("pointerleave", clear);
-    card.addEventListener("focusout", clear);
   }
 
   function renderHomeHeroCopy() {
@@ -466,146 +308,17 @@ function renderActivityHeatmap(data) {
       return;
     }
 
-    const quickLinks = [
-      { type: "notes", label: "碎碎念", meta: "Notes", href: "notes.html", icon: "notes" },
-      { type: "writing", label: "文章", meta: "Writing", href: "writing.html", icon: "writing" },
-      { type: "music", label: "音乐", meta: "Music", href: "music.html", icon: "music" },
-      { type: "visual", label: "视觉", meta: "Visual", href: "gallery.html", icon: "visual" },
-      { type: "tools", label: "工具箱", meta: "Tools", href: "tools.html", icon: "tools" }
-    ];
-
     recentGrid.innerHTML = `
       <div class="recent-main-grid" data-design-id="activity">
-        <section class="record-calendar" data-design-id="heat" aria-busy="true">正在加载更新热力图</section>
-        ${deckMarkup}
+        ${calendarMarkup}
+        ${miniDeckMarkup}
 
-        <aside class="home-quick-access" data-design-id="quick" aria-label="快速入口">
-
-          <div class="home-quick-access__list">
-            ${quickLinks
-              .map(
-                (item) => `
-                  <a class="home-quick-access__button home-quick-access__button--${escapeHtml(item.type)}" href="${escapeHtml(item.href)}">
-                    <span class="home-quick-access__icon">${renderQuickIcon(item.icon)}</span>
-                    <span class="home-quick-access__copy">
-                      <strong>${escapeHtml(item.label)}</strong>
-                      <span>${escapeHtml(item.meta)}</span>
-                    </span>
-                  </a>
-                `
-              )
-              .join("")}
-          </div>
-        </aside>
+        ${homeNavMarkup}
       </div>
     `;
 
-    mountDeck(recentGrid.querySelector(".record-deck"), signal);
-  }
-
-  function renderBrowseGrid({ notes, posts, galleryItems, musicItems }) {
-    if (!browseGrid) {
-      return;
-    }
-
-    const noteItems = notes.slice(0, 3);
-    const postItems = posts.slice(0, 3);
-    const visualItems = galleryItems.slice(0, 4);
-    const latestMusic = musicItems[0] || null;
-
-    browseGrid.innerHTML = `
-      <div class="section-grid" data-design-id="browse">
-        <section class="section-grid__column section-grid__column--notes" data-design-id="notes">
-          <div class="section-grid__head">
-            <h3>碎碎念精选</h3>
-          </div>
-          <div class="section-grid__list">
-            ${
-              noteItems.length
-                ? noteItems
-                    .map(
-                      (item) => `
-                        <a class="section-grid__list-row" href="notes.html">
-                          <strong>${escapeHtml(plainTextExcerpt(item.content, 34) || "一条碎碎念")}</strong>
-                          <span>${escapeHtml(formatDate(item.publish_date || item.created_at))}</span>
-                        </a>
-                      `
-                    )
-                    .join("")
-                : '<p class="home-empty-note">发布后会自动显示在这里。</p>'
-            }
-          </div>
-          <a class="section-grid__more" href="notes.html">查看全部</a>
-        </section>
-
-        <section class="section-grid__column section-grid__column--writing" data-design-id="writing">
-          <div class="section-grid__head">
-            <h3>文章精选</h3>
-          </div>
-          <div class="section-grid__list">
-            ${
-              postItems.length
-                ? postItems
-                    .map(
-                      (item) => `
-                        <a class="section-grid__list-row" href="${item ? `post.html?slug=${encodeURIComponent(item.slug)}` : "writing.html"}">
-                          <strong>${escapeHtml(item.title || "文章")}</strong>
-                          <span>${escapeHtml(formatDate(item.publish_date))}</span>
-                        </a>
-                      `
-                    )
-                    .join("")
-                : '<p class="home-empty-note">发布后会自动显示在这里。</p>'
-            }
-          </div>
-          <a class="section-grid__more" href="writing.html">查看全部</a>
-        </section>
-
-        <section class="section-grid__column section-grid__column--visual" data-design-id="visual">
-          <div class="section-grid__head">
-            <h3>视觉精选</h3>
-          </div>
-          <div class="section-grid__visuals">
-            ${
-              visualItems.length
-                ? visualItems
-                    .map(
-                      (item) => `
-                        <a class="home-visual-card" href="gallery.html">
-                          ${
-                            getGalleryImageUrl(item)
-                              ? `<img src="${escapeHtml(getGalleryImageUrl(item))}" alt="${escapeHtml(item.title || "视觉作品")}" loading="lazy">`
-                              : '<div class="home-visual-card__placeholder">Visual</div>'
-                          }
-                          <span>${escapeHtml(item.title || "视觉作品")}</span>
-                        </a>
-                      `
-                    )
-                    .join("")
-                : '<p class="home-empty-note">视觉作品发布后会在这里出现。</p>'
-            }
-          </div>
-          <a class="section-grid__more" href="gallery.html">查看全部</a>
-        </section>
-
-        <section class="section-grid__column section-grid__column--music" data-design-id="music">
-          <div class="section-grid__head">
-            <h3>音乐精选</h3>
-          </div>
-          <article class="home-music-feature">
-            <div class="home-music-feature__copy">
-              <p class="section-label">${escapeHtml(latestMusic?.artist || "最新曲目")}</p>
-              <h4>${escapeHtml(latestMusic?.title || "最近音乐")}</h4>
-              <p>${escapeHtml(latestMusic?.description || "这里会显示最新发布的音乐条目与简短介绍。")}</p>
-              <div class="home-meta-line">
-                ${buildMeta([latestMusic ? formatDate(latestMusic.publish_date) : "--"])}
-              </div>
-            </div>
-          </article>
-          <a class="section-grid__more" href="music.html">进入音乐页</a>
-        </section>
-      </div>
-    `;
+    bindHomeNav(recentGrid.querySelector(".home-v3-nav"), signal);
+    mountMiniDeck(recentGrid.querySelector(".home-photo-music"), signal);
   }
 
   function renderSignalsGrid({ notes, posts, galleryItems, musicItems }) {
@@ -680,6 +393,9 @@ function renderActivityHeatmap(data) {
   async function initHomePage() {
     renderHomeHeroCopy();
     renderHomePreview();
+    const populatePreviews = recentGrid && mountPreviews(recentGrid, signal);
+    const calendar = recentGrid?.querySelector(".creation-calendar");
+    const fillCalendar = calendar && mountCreationCalendar(calendar, signal);
     bindHomeHeroScrollEffect();
     applyHomeHeroSetting();
 
@@ -693,35 +409,15 @@ function renderActivityHeatmap(data) {
       if (signal.aborted) return;
 
       renderRecentStats({ notes, posts, galleryItems, musicItems });
-      const calendar = document.querySelector(".record-calendar");
-      if (calendar) calendar.outerHTML = renderActivityHeatmap({ notes, posts, galleryItems, musicItems });
-      initActivityHeatmap(document);
-      renderBrowseGrid({ notes, posts, galleryItems, musicItems });
-      document.querySelectorAll('main a[href], footer a[href]').forEach(link => {
-        if (/\/(post|writing|gallery|tools|music)\.html$/.test(link.pathname)) {
-          link.setAttribute('data-astro-reload', '');
-        }
-      });
+      populatePreviews?.({ notes, posts, musicItems });
+      fillCalendar?.({ notes, posts, galleryItems, musicItems });
+
     } catch (error) {
       if (signal.aborted) return;
       if (recentStats) {
         recentStats.innerHTML = "";
       }
 
-      if (recentGrid) {
-        recentGrid.querySelector(".record-calendar").removeAttribute("aria-busy");
-        recentGrid.querySelector(".record-calendar").textContent = "更新热力图暂时无法加载";
-      }
-
-      if (browseGrid) {
-        browseGrid.innerHTML = `
-          <article class="home-empty-state">
-            <p class="section-label">Browse</p>
-            <h3>等待内容</h3>
-            <p class="home-empty-note">数据接通后，这里会按栏目自动填充首页内容。</p>
-          </article>
-        `;
-      }
 
       if (signalsGrid) {
         signalsGrid.innerHTML = `

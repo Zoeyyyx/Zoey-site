@@ -1,34 +1,21 @@
 ---
-import Header from '../components/Header.astro';
-import HeaderFonts from '../components/HeaderFonts.astro';
-import '../styles/navigation.css';
+import Layout from '../layouts/Layout.astro';
 
 export function getStaticPaths() {
-  return ['writing', 'music', 'tools'].map(section => ({ params: { section } }));
+  return ['writing','music','tools','post'].map(section => ({ params: { section } }));
 }
-
-const originals = import.meta.glob('../../../{writing,music,tools}.html', {
+const originals = import.meta.glob('../../../{writing,music,tools,post}.html', {
   query: '?raw', import: 'default', eager: true,
 });
 const { section } = Astro.params;
-const original = originals[`../../../${section}.html`];
-
-// Keep the original head, page content, and scripts. Replace only the site header.
-const match = original.match(
-  /<head>([\s\S]*?)<\/head>\s*<body class="site-section" data-page="([^"]+)">([\s\S]*?)<header class="topbar global-header"[^>]*>[\s\S]*?<\/header>([\s\S]*?)<\/body>/i,
-);
-if (!match || match[2] !== section) throw new Error(`Unexpected legacy page markup: ${section}`);
-const [, head, page, beforeHeader, afterHeader] = match;
+const html = originals['../../../' + section + '.html'];
+const page = html.match(/<body[^>]*data-page="([^"]+)"/)[1];
+const active = html.match(/data-nav-active="([^"]+)"/)?.[1] || page;
+const shell = html.match(/class="(page-shell[^"]*)"/)[1];
+const content = html.match(/<main\b[\s\S]*?<\/main>/)[0];
+const title = html.match(/<title>(.*?)<\/title>/)[1];
+const description = html.match(/name="description" content="([^"]+)"/)[1];
 ---
-<!doctype html>
-<html lang="zh-CN">
-  <head>
-    <Fragment set:html={head} />
-    <HeaderFonts />
-  </head>
-  <body class="site-section" data-page={page}>
-    <Fragment set:html={beforeHeader} />
-    <Header page={page} />
-    <Fragment set:html={afterHeader} />
-  </body>
-</html>
+<Layout {title} {description} {page} {active} {shell} legacy>
+  <Fragment set:html={content} />
+</Layout>
