@@ -2,7 +2,7 @@ import {setupLibrary,filtered,fillTrack,syncTrack} from './discography.js';
 import {meta} from './catalog.js';
 import {iconize} from '../components/admin-nav.js';
 let library;
-import { bootstrapAdminPage, defaultMeta, renderAdminList, setAdminNotice } from "./shared.js";
+import { guardSave, bootstrapAdminPage, defaultMeta, renderAdminList, setAdminNotice } from "./shared.js";
 import { normalizeTagsInput, slugify, tagsToInput } from "../lib/utils.js";
 import {
   normalizeCandidates,
@@ -23,7 +23,7 @@ import {
   saveMusicItem,
   saveMusicReview
 } from "../services/music-service.js";
-import { STORAGE_BUCKETS, uploadPublicAsset } from "../services/storage.js";
+import { STORAGE_BUCKETS, uploadPublicAsset, validateAsset } from "../services/storage.js";
 
 const listRoot = document.querySelector("#adminRecordList");
 const itemForm = document.querySelector("#adminEditorForm");
@@ -117,7 +117,7 @@ function resetReviewForm() {
   reviewForm?.reset();
   reviewForm.elements.id.value = "";
   reviewForm.elements.is_playable.checked = true;
-  reviewForm.elements.quick_is_published.checked = true;
+  reviewForm.elements.quick_is_published.checked = reviewForm.elements.is_published.checked = true;
   reviewForm.elements.player_type.value = "netease_song";
   activeReviewId = null;
   activeParsedMusicInput = null;
@@ -507,12 +507,14 @@ function bindItemForm() {
     locked.forEach(el=>el.disabled=true);
     try {
       const inputs=itemForm.elements;
+      if(!inputs.title.value.trim())throw Error("请输入曲名。");
       if(inputs.background.checked&&!inputs.audio_url.value&&!inputs.audio_file.files.length)throw Error("请先上传音频。");
       let coverImageUrl = itemForm.elements.cover_image_url.value.trim();
       let audioUrl = itemForm.elements.audio_url.value.trim();
       const coverFile = itemForm.elements.cover_file.files?.[0];
       const audioFile = itemForm.elements.audio_file.files?.[0];
 
+      if (audioFile) validateAsset("audio", audioFile);
       if (coverFile) {
         const uploadedCover = await uploadPublicAsset({
           bucket: STORAGE_BUCKETS.covers,
@@ -552,14 +554,17 @@ function bindItemForm() {
       if(f.background.checked&&!audioUrl)throw Error("请先上传音频。");
       const previous=f.audio_url.value;
       const record = await saveMusicItem(payload);
+      activeItemId=record.id;
       f.id.value=record.id;f.audio_url.value=audioUrl;f.cover_image_url.value=coverImageUrl;
       f.audio_file.value=f.cover_file.value="";
+      for(const input of [f.audio_file,f.cover_file])input.dispatchEvent(new Event("studio:reset"));
       try{
         await syncTrack(record,previous,{album:f.album.value.trim(),original:f.original.checked,source:f.source.value.trim()},f.background.checked);
         await loadBackgroundRecords();
       }catch(err){throw Error("曲目已保存，请核对本机分组及背景队列。"+err.message)}
       setAdminNotice("音乐条目已保存。", "success");
-      await loadItemRecords(record.id);
+      try { await loadItemRecords(record.id); }
+      catch { setAdminNotice("已保存，列表刷新失败。请刷新页面核对。", "error"); }
       refreshList();
     } catch (error) {
       setAdminNotice(error.message || "保存失败，请检查权限配置。", "error");
@@ -585,10 +590,11 @@ function bindBackgroundForm() {
     }
   });
 
-  backgroundForm?.addEventListener("submit", async (event) => {
+  guardSave(backgroundForm, async (event) => {
     event.preventDefault();
 
     try {
+      if(!backgroundForm.elements.title.value.trim())throw Error("请输入背景音乐名称。");
       let audioUrl = backgroundForm.elements.audio_url.value.trim();
       const audioFile = backgroundForm.elements.audio_file.files?.[0];
 
@@ -620,8 +626,11 @@ function bindBackgroundForm() {
       };
 
       const record = await saveBackgroundMusicTrack(payload);
-      setAdminNotice("背景音乐已保存，前台浮窗会只读取这个队列。", "success");
-      await loadBackgroundRecords(record.id);
+      activeBackgroundId = record.id;
+      backgroundForm.elements.id.value = record.id;
+      setAdminNotice("背景音乐已保存。", "success");
+      try { await loadBackgroundRecords(record.id); }
+      catch { setAdminNotice("已保存，列表刷新失败。请刷新页面核对。", "error"); }
       refreshList();
     } catch (error) {
       const message = error.message || "保存失败，请检查背景音乐表和权限配置。";
@@ -635,6 +644,14 @@ function bindBackgroundForm() {
 }
 
 function bindReviewForm() {
+  // Keep both editors consistent, including unchecking publication or clearing a field.
+  for(const name of ["is_published","tags","rating","review_short"]){
+    const full=reviewForm.elements[name], quick=reviewForm.elements["quick_"+name];
+    const key=name==="is_published"?"checked":"value";
+    full[key]=quick[key];
+    full.addEventListener("input",()=>{quick[key]=full[key]});
+    quick.addEventListener("input",()=>{full[key]=quick[key]});
+  }
   reviewForm?.elements.netease_url.addEventListener("change", syncNeteaseIdsFromUrl);
   reviewForm?.elements.netease_url.addEventListener("blur", syncNeteaseIdsFromUrl);
   reviewForm?.elements.quick_music_input.addEventListener("input", () => {
@@ -671,7 +688,7 @@ function bindReviewForm() {
     }
   });
 
-  reviewForm?.addEventListener("submit", async (event) => {
+  guardSave(reviewForm, async (event) => {
     event.preventDefault();
     syncNeteaseIdsFromUrl();
 
@@ -713,7 +730,7 @@ function bindReviewForm() {
         review_short: reviewForm.elements.quick_review_short.value.trim() || reviewForm.elements.review_short.value.trim(),
         review_body: reviewForm.elements.review_body.value.trim(),
         is_playable: reviewForm.elements.is_playable.checked,
-        is_published: reviewForm.elements.quick_is_published.checked || reviewForm.elements.is_published.checked,
+        is_published: reviewForm.elements.quick_is_published.checked,
         metadata_source: reviewForm.elements.metadata_source.value.trim() || selectedCandidate?.metadata_source || "manual",
         metadata_raw: selectedCandidate?.metadata_raw || parsed,
         alternate_title: reviewForm.elements.alternate_title.value.trim() || parsed.alternate_title,
@@ -733,8 +750,11 @@ function bindReviewForm() {
       });
 
       const record = await saveMusicReview(payload);
+      activeReviewId = record.id;
+      reviewForm.elements.id.value = record.id;
       setAdminNotice("乐评已保存。", "success");
-      await loadReviewRecords(record.id);
+      try { await loadReviewRecords(record.id); }
+      catch { setAdminNotice("已保存，列表刷新失败。请刷新页面核对。", "error"); }
       refreshList();
     } catch (error) {
       console.error(error);

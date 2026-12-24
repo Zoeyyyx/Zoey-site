@@ -2,7 +2,7 @@ import {iconize} from '../components/admin-nav.js';
 import {setAdminNotice} from './shared.js';
 
 // The existing site_settings table is public. Keep private labels on this workstation.
-let key,cache;
+let key,cache,invalid=false;
 window.addEventListener('storage',event=>{if(event.key===key||event.key===null)cache=undefined});
 export function catalog(user){
  key='zoey.studio.v1:'+location.pathname.split('/admin/')[0]+':'+user.id;
@@ -36,11 +36,16 @@ export function catalog(user){
  actions.append(file);
 }
 export function meta(id,value){
- const data=cache??=JSON.parse(localStorage.getItem(key)||'{}');
+ if(!cache){
+  try{cache=JSON.parse(localStorage.getItem(key)||'{}');if(!cache||typeof cache!=='object'||Array.isArray(cache))throw Error()}
+  catch{invalid=true;cache={};setAdminNotice('无法读取本机分类，请检查浏览器存储或导入备份。','error')}
+ }
+ const data=cache;
  if(value!==undefined){
+  if(invalid)throw Error("本机分类文件异常，未覆盖，请先恢复备份。");
   const next={...data};
   if(value===null)delete next[id];else next[id]=value;
-  localStorage.setItem(key,JSON.stringify(next));
+  try{localStorage.setItem(key,JSON.stringify(next))}catch{throw Error("本机分类未保存，请检查浏览器存储空间。")}
   cache=next;
  }
  return cache[id]||{};

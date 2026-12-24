@@ -38,7 +38,7 @@ async function redirectIfAlreadyAuthed() {
 }
 
 async function initLoginPage() {
-  await redirectIfAlreadyAuthed();
+
 
   if (!form) {
     return;
@@ -46,6 +46,8 @@ async function initLoginPage() {
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if(form.dataset.busy)return;
+    form.dataset.busy="1";
     setNotice("");
 
     const formData = new FormData(form);
@@ -64,8 +66,9 @@ async function initLoginPage() {
       window.location.href = getNextPath();
     } catch (error) {
       setNotice(error.message || "登录失败，请检查邮箱和密码。");
-    }
+    } finally { delete form.dataset.busy; }
   });
+  try { await redirectIfAlreadyAuthed(); } catch { setNotice("登录核验失败，请检查网络后重试。"); }
 }
 
 initLoginPage();

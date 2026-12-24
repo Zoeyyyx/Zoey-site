@@ -1,5 +1,5 @@
 import {localTime,tags,tidy} from './writing.js';
-import { bootstrapAdminPage, defaultMeta, renderAdminList, setAdminNotice } from "./shared.js";
+import { guardSave, bootstrapAdminPage, defaultMeta, renderAdminList, setAdminNotice } from "./shared.js";
 import { deleteNote, listAdminNotes, saveNote } from "../services/notes-service.js";
 import { getSupabaseClient } from "../lib/supabase-client.js";
 import { normalizeTagsInput, tagsToInput } from "../lib/utils.js";
@@ -173,10 +173,11 @@ async function initNotesAdminPage() {
     }
   });
 
-  form?.addEventListener("submit", async (event) => {
+  guardSave(form, async (event) => {
     event.preventDefault();
 
     try {
+      if(!form.elements.content.value.trim()) throw Error("请填写正文。");
       const payload = {
         id: form.elements.id.value || undefined,
         title: form.elements.title.value.trim(),
@@ -189,8 +190,11 @@ async function initNotesAdminPage() {
       };
 
       const record = await saveNote(payload);
+      activeId = record.id;
+      form.elements.id.value = record.id;
       setAdminNotice("碎碎念已保存。", "success");
-      await loadRecords(record.id);
+      try { await loadRecords(record.id); }
+      catch { setAdminNotice("已保存，列表刷新失败。请刷新页面核对。", "error"); }
     } catch (error) {
       setAdminNotice(error.message || "保存失败，请检查权限配置。", "error");
     }

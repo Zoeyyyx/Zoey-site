@@ -113,12 +113,10 @@ function renderHeroPreview(url, source = "default") {
   }
 
   const previewUrl = url || DEFAULT_HERO_PATH;
-  heroCoverPreview.innerHTML = `
-    <figure class="admin-hero-preview-media">
-      <img src="${previewUrl}" alt="首页封面预览">
-
-    </figure>
-  `;
+  const image = new Image();
+  image.alt = "首页封面预览";
+  image.src = previewUrl;
+  heroCoverPreview.replaceChildren(image);
 }
 
 function renderStatusItems(items) {
@@ -126,16 +124,15 @@ function renderStatusItems(items) {
     return;
   }
 
-  heroCoverStatusList.innerHTML = items
-    .map(
-      (item) => `
-        <article class="admin-status-item is-${item.type}">
-          <strong>${item.title}</strong>
-          <small>${item.message}</small>
-        </article>
-      `
-    )
-    .join("");
+  heroCoverStatusList.replaceChildren(...items.map(item => {
+    const row = document.createElement("article");
+    row.className = "admin-status-item is-" + item.type;
+    const title = document.createElement("strong"), message = document.createElement("small");
+    title.textContent = item.title;
+    message.textContent = item.message;
+    row.append(title, message);
+    return row;
+  }));
 }
 
 function setHeroCoverFormEnabled(enabled) {
@@ -405,6 +402,7 @@ async function initDashboard() {
     return;
   }
   initHomeAlbums();
+  loadHeroSetting();
   isHeroCoverReady = true;
   setHeroCoverFormEnabled(true);
 
@@ -417,7 +415,6 @@ async function initDashboard() {
     ]);
 
     renderStats({ notes, posts, gallery, music });
-    await loadHeroSetting();
   } catch (error) {
     setAdminNotice("后台概览暂时无法读取，请确认 Supabase 配置和 RLS 已完成。", "error");
   }

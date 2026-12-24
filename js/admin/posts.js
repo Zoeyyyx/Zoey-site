@@ -1,5 +1,5 @@
 import {localTime,article,illustrations,editArticle} from './writing.js';
-import { bootstrapAdminPage, defaultMeta, renderAdminList, setAdminNotice } from "./shared.js";
+import { guardSave, bootstrapAdminPage, defaultMeta, renderAdminList, setAdminNotice } from "./shared.js";
 import { deletePost, listAdminPosts, savePost } from "../services/posts-service.js";
 import { STORAGE_BUCKETS, uploadPublicAsset } from "../services/storage.js";
 import { slugify } from "../lib/utils.js";
@@ -110,10 +110,11 @@ async function initPostsAdminPage() {
     }
   });
 
-  form?.addEventListener("submit", async (event) => {
+  guardSave(form, async (event) => {
     event.preventDefault();
 
     try {
+      if(!form.elements.title.value.trim() || !form.elements.content_html.value.trim()) throw Error("请填写文章标题和正文。");
       let coverImageUrl = form.elements.cover_image_url.value.trim();
       const coverFile = form.elements.cover_file.files?.[0];
 
@@ -142,8 +143,11 @@ async function initPostsAdminPage() {
       };
 
       const record = await savePost(payload);
+      activeId = record.id;
+      form.elements.id.value = record.id;
       setAdminNotice("文章已保存。", "success");
-      await loadRecords(record.id);
+      try { await loadRecords(record.id); }
+      catch { setAdminNotice("已保存，列表刷新失败。请刷新页面核对。", "error"); }
     } catch (error) {
       setAdminNotice(error.message || "保存失败，请检查权限配置和 slug 唯一性。", "error");
     }

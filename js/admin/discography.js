@@ -3,7 +3,7 @@ import {iconize} from '../components/admin-nav.js';
 import {setAdminNotice} from './shared.js';
 import {localTime} from './writing.js';
 import {saveMusicItem,saveBackgroundMusicTrack,listAdminBackgroundMusicTracks} from '../services/music-service.js';
-import {STORAGE_BUCKETS,uploadPublicAsset} from '../services/storage.js';
+import {STORAGE_BUCKETS,uploadPublicAsset,validateAsset} from '../services/storage.js';
 import {parseMusicInput} from './music-review-autofill.js';
 
 const byId=id=>document.getElementById(id);
@@ -156,6 +156,8 @@ export function setupLibrary({records,refresh,mode,reload,review}){
   const locked=[...document.querySelectorAll('button,input,select,textarea')].filter(el=>!el.disabled);
   locked.forEach(el=>el.disabled=true);
   try{
+   if(coverFile)validateAsset("covers",coverFile);
+   for(const t of tracks)if(t.file&&!t.audio_url)validateAsset("audio",t.file);
    if(!cover&&coverFile)cover=(await uploadPublicAsset({bucket:STORAGE_BUCKETS.covers,file:coverFile,folder:'music-covers',baseName:album})).url;
    for(const [i,t] of tracks.entries()){
     setAdminNotice('保存 '+(i+1)+' / '+tracks.length);

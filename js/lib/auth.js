@@ -50,9 +50,7 @@ export async function isCurrentUserAdmin() {
     .eq("user_id", user.id)
     .maybeSingle();
 
-  if (error) {
-    return false;
-  }
+  if (error) throw error;
 
   return Boolean(data?.user_id);
 }
