@@ -176,7 +176,16 @@ function takenTime(photo) {
   return Number.isFinite(time) ? time : null;
 }
 
+// Use the workstation's local calendar date, not the UTC upload date.
+export function artworkTitle(file) {
+  const date = new Date(file.lastModified);
+  if (!Number.isFinite(date.getTime())) return file.name.replace(/\.[^.]+$/, "");
+  return [date.getFullYear() % 100, date.getMonth() + 1, date.getDate()]
+    .map(value => String(value).padStart(2, "0")).join("");
+}
+
 export function sortPhotos(photos, order) {
+  if (order === "manual") return photos.slice();
   return [...photos].sort((left, right) => {
     const nameOrder = () => photoNameOrder.compare(left.file.name, right.file.name) || left.index - right.index;
     if (order === "name") return nameOrder();

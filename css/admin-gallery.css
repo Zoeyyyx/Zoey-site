@@ -752,3 +752,20 @@ body[data-admin-page="gallery"] .admin-secondary-button {
     display: none;
   }
 }
+
+.gallery-admin .photo-grid li { position:relative; }
+.gallery-admin .photo-grid .photo-tile-preview { cursor:grab; user-select:none; }
+.gallery-admin .photo-grid .photo-grip {
+  position:absolute; top:4px; left:4px; min-height:30px; padding:0 8px;
+  color:var(--ink); background:#ffffffeb; border-radius:6px;
+  font-size:13px; font-variant-numeric:tabular-nums;
+  touch-action:none; cursor:grab; user-select:none;
+}
+.gallery-admin .photo-grid .order-source { opacity:.45; }
+.gallery-admin .photo-grid .order-target .photo-tile-preview {
+  outline:2px solid var(--blue); outline-offset:2px;
+}
+.gallery-admin .photo-grid .order-target .photo-grip { background:var(--blue); color:white; }
+@media(pointer:coarse) {
+  .gallery-admin .photo-grid .photo-grip { min-width:40px; min-height:40px; }
+}

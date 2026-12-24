@@ -1,6 +1,7 @@
+import { bindPhotoOrder } from "./photo-order.js";
 import {bindFolders} from './folders.js';
 import {
-  folderAlbumFields, isPhotoName, loadExifParser, photoHash, photoThumbnail,
+  artworkTitle, folderAlbumFields, isPhotoName, loadExifParser, photoHash, photoThumbnail,
   readFolderSelection, readPhotoDirectory, sortPhotos, summarizePhotoMetadata
 } from "../lib/photo-import.js";
 
@@ -136,9 +137,14 @@ export function createPhotoImporter({ form, isSaving, onAlbumFieldsChange, onSel
 
   function makeTile(photo) {
     const item = document.createElement("li");
+    item.dataset.hash = photo.hash;
+    const grip = makeButton("move", photo, "", "photo-grip");
+    grip.title = "拖动排序，或按左右方向键调整";
+    grip.setAttribute("aria-label", "调整顺序 " + photo.file.name);
     const preview = makeButton("preview", photo, "", "photo-tile-preview");
     preview.setAttribute("aria-label", "查看 " + photo.file.name);
     const img = document.createElement("img");
+    img.draggable = false;
     img.src = photo.thumbnailUrl;
     img.alt = "";
     img.loading = "lazy";
@@ -146,7 +152,7 @@ export function createPhotoImporter({ form, isSaving, onAlbumFieldsChange, onSel
 
     const name = document.createElement("p");
     name.className = "photo-file-name";
-    name.textContent = photo.file.name;
+    name.textContent = form.elements.category.value === "photo" ? photo.file.name : artworkTitle(photo.file);
     name.title = photo.file.name;
 
     const controls = document.createElement("div");
@@ -160,9 +166,32 @@ export function createPhotoImporter({ form, isSaving, onAlbumFieldsChange, onSel
     status.className = "photo-job-status";
     status.textContent = "等待上传";
     status.dataset.job = photo.hash;
-    item.append(preview, name, controls, status);
+    item.append(preview, grip, name, controls, status);
     return item;
   }
+
+  function numberTiles() {
+    grid.querySelectorAll(".photo-grip").forEach((button, index) => {
+      button.textContent = String(index + 1).padStart(2, "0");
+    });
+  }
+
+  bindPhotoOrder(grid, () => photos.length > 1 && !locked && !isSaving() && !isBusy(), (from, to) => {
+    const tiles = Array.from(grid.children);
+    const start = tiles.indexOf(from);
+    const end = tiles.indexOf(to);
+    if (start < 0 || end < 0 || start === end) return;
+    const ordered = sortPhotos(photos, sort.value);
+    const [photo] = ordered.splice(start, 1);
+    ordered.splice(end, 0, photo);
+    photos.splice(0, photos.length, ...ordered);
+    sort.value = "manual";
+    const focused = from.contains(document.activeElement) && document.activeElement;
+    grid.insertBefore(from, start < end ? to.nextElementSibling : to);
+    numberTiles();
+    if (focused) focused.focus({preventScroll:true});
+    onSelectionChange();
+  });
 
   function render() {
     const hasPhotos = photos.length > 0;
@@ -172,6 +201,7 @@ export function createPhotoImporter({ form, isSaving, onAlbumFieldsChange, onSel
     node("photoBatchDetails").textContent = "已选 " + photos.length + " 张 · 原始文件 " + formatBytes(bytes);
     note.hidden = !hasPhotos;
     grid.replaceChildren(...sortPhotos(photos, sort.value).map(makeTile));
+    numberTiles();
     updateCover();
     onSelectionChange();
   }
@@ -320,7 +350,7 @@ export function createPhotoImporter({ form, isSaving, onAlbumFieldsChange, onSel
     setMessage();
   }
 
-  form.elements.category.addEventListener("change",updateCameraFields);
+  form.elements.category.addEventListener("change", () => { updateCameraFields(); render(); });
   directoryButton.addEventListener("click", chooseDirectory);
   filesButton.addEventListener("click", () => filesInput.click());
   for (const input of [directoryInput, filesInput]) {
@@ -337,7 +367,14 @@ export function createPhotoImporter({ form, isSaving, onAlbumFieldsChange, onSel
       progressLabel.textContent = "正在停止读取…";
     }
   });
-  sort.addEventListener("change", render);
+  sort.addEventListener("change", () => {
+    if (sort.value === "manual") {
+      const byHash = new Map(photos.map(photo => [photo.hash, photo]));
+      const ordered = Array.from(grid.children, tile => byHash.get(tile.dataset.hash));
+      photos.splice(0, photos.length, ...ordered);
+    }
+    render();
+  });
   form.addEventListener("input", (event) => {
     if (event.target.name) touched.add(event.target.name);
   });

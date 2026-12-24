@@ -1,3 +1,4 @@
+import { artworkTitle } from "../lib/photo-import.js";
 import {meta} from './catalog.js';
 import {iconize} from '../components/admin-nav.js';
 import {getSupabaseClient} from '../lib/supabase-client.js';
@@ -561,6 +562,7 @@ async function submitItem(context, values) {
   }
   context.record = saved;
   context.upload = null; context.thumbnail = null;
+  context.suggestion = null;
   itemForm.elements.image_file.value = "";
   itemForm.elements.image_file.dispatchEvent(new Event("studio:reset"));
   itemForm.elements.publish_date.value = localDateTime(saved.publish_date);
@@ -711,7 +713,20 @@ albumForm.elements.category.addEventListener("change", () => {
 });
 albumForm.elements.title.addEventListener("input", checkDuplicateAlbum);
 albumForm.elements.creation_date.addEventListener("input", checkDuplicateAlbum);
-itemForm.elements.image_file.addEventListener("change", () => { editor.upload = null; editor.thumbnail = null; });
+function suggestItemTitle() {
+  const {title, image_file, category} = itemForm.elements;
+  if (title.value.trim() && title.value !== editor.suggestion) return;
+  const file = image_file.files[0];
+  editor.suggestion = file && category.value !== "photo" ? artworkTitle(file) : "";
+  title.value = editor.suggestion;
+}
+itemForm.elements.category.addEventListener("change", suggestItemTitle);
+itemForm.elements.title.addEventListener("input", () => { editor.suggestion = null; });
+itemForm.elements.image_file.addEventListener("change", () => {
+  editor.upload = null;
+  editor.thumbnail = null;
+  suggestItemTitle();
+});
 albumForm.addEventListener("submit", submit);
 itemForm.addEventListener("submit", submit);
 byId("deleteItem").addEventListener("click", removeItem);

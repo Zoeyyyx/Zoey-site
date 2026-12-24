@@ -1,3 +1,4 @@
+import { artworkTitle } from "../lib/photo-import.js";
 import { prepareImages } from "../lib/gallery-image.js";
 import { putMedia, cleanupMedia, recoverPair } from "../services/gallery-media.js";
 import { getAlbum, listAlbumWorks, insertPhoto, savePhotoOrder } from "../services/gallery-album-service.js";
@@ -107,7 +108,8 @@ async function saveOne(batch, job, album, report) {
     }
     await insertPhoto({
       id, album_id: album.id, album_position: position, category: album.category,
-      title: photo.file.name.replace(/\.[^.]+$/, ""), description: "",
+      title: album.category === "photo" ? photo.file.name.replace(/\.[^.]+$/, "") : artworkTitle(photo.file),
+      description: "",
       creation_date: captureDate(photo, album.creation_date), is_published: false,
       image_url: job.display, thumbnail_url: job.thumb
     });
