@@ -1,3 +1,4 @@
+import { initHomeAlbums } from "./home-albums.js";
 import { listAdminNotes } from "../services/notes-service.js";
 import { listAdminPosts } from "../services/posts-service.js";
 import { listAdminGalleryItems } from "../services/gallery-service.js";
@@ -403,6 +404,7 @@ async function initDashboard() {
   if (!session) {
     return;
   }
+  initHomeAlbums();
   isHeroCoverReady = true;
   setHeroCoverFormEnabled(true);
 

@@ -1,7 +1,9 @@
 import { loadAlbums } from "./gallery-data.js";
 import { createImages } from "./gallery-images.js";
 
-const maxPhotos = 18;
+import { getSiteSetting } from "../js/services/site-settings-service.js";
+import { wallEntries, wallKey } from "../js/lib/home-albums.js";
+
 const wheelMaxSpeed = 240;
 const wheelDecay = 420;
 
@@ -142,10 +144,11 @@ export async function mountPhotoWall(wall, signal) {
   }, { once: true });
 
   try {
-    const albums = await loadAlbums(signal, { publishedOnly: true });
-    const works = albums.flatMap(album => album.works
-      .filter(work => ["photo", "摄影"].includes(work.category || album.category))
-      .map(work => ({ album, work }))).slice(0, maxPhotos);
+    const [albums, setting] = await Promise.all([
+      loadAlbums(signal, { publishedOnly: true }),
+      getSiteSetting(wallKey).catch(() => null)
+    ]);
+    const works = wallEntries(albums, setting);
     if (signal.aborted) return;
     const requested = new Set();
     thumbnails = new IntersectionObserver(entries => {

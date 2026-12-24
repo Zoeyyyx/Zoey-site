@@ -49,6 +49,19 @@
           <a class="admin-primary-button" id="openMusicReviewsPage" href="music.html?view=reviews">写入乐评</a>
         </div>
       </section>
+      <form id="homeAlbums" class="admin-form admin-view" data-admin-panel="dashboard">
+        <div class="wall-heading">
+          <h2>首页预览画册</h2>
+          <div class="admin-mode-switch" aria-label="照片墙展示方式">
+            <button type="button" data-mode="auto" disabled>自动展示</button>
+            <button type="button" data-mode="manual" disabled>指定画册</button>
+          </div>
+          <span role="status" aria-live="polite">读取中…</span>
+          <button type="submit" class="admin-primary-button" disabled>应用到首页</button>
+          <a href="../index.html#homeRecentGrid" target="_blank" rel="noopener">查看首页 ↗</a>
+        </div>
+        <div class="wall-choices" hidden></div>
+      </form>
       <section class="paper content-card admin-settings-card admin-view" data-admin-panel="dashboard">
         <div class="admin-settings-head">
           <div>

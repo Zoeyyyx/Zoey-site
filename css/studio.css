@@ -182,3 +182,14 @@ body[data-page=admin] .admin-main .icon-button:has(.action-label):is(#createNewR
  #galleryActions .admin-mode-switch button{flex:1}
  #galleryActions{width:100%;justify-content:space-between}
 }
+
+#homeAlbums{padding:24px 0;margin-bottom:28px;border-block:1px solid var(--line)}
+.wall-heading{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.wall-heading [role=status]{color:var(--muted);margin-right:auto}
+.wall-choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,225px),1fr));gap:12px;max-height:360px;overflow:auto;padding:3px}
+.wall-choices button{padding:8px;justify-content:flex-start;min-width:0;text-align:left}
+.wall-choices img{width:60px;height:48px;object-fit:cover;border-radius:5px;flex:none;background:var(--soft)}
+.wall-choices span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.wall-choices b{margin-left:auto;padding-right:6px}
+.wall-choices button[aria-pressed=true]{border-color:var(--blue)}
+@media(max-width:600px){.wall-heading h2{width:100%}.wall-heading [role=status]{font-size:13px}}
