@@ -1,11 +1,11 @@
 import { listPublishedBackgroundMusicTracks } from "../services/music-service.js";
 
 const spectrum = {
-  bars: 20, width: 4, gap: 3, min: 3, max: 26, radius: 1, color: "#91A9E3",
+  bars: 12, width: 8, gap: 2, min: 3, radius: 0, color: "#91A9E3",
   fft: 4096, low: 45, high: 13000, attack: 32, release: 160, gain: 1.12,
 };
 const fallback = {
-  title: "Deixar", artist: "Pedro Mizutani / Skinshape",
+  duration: 151, title: "Deixar", artist: "Pedro Mizutani / Skinshape",
   audio_url: "assets/audio/deixar-instrumental-pedro-mizutani-skinshape.mp3"
 };
 const urlFor = track => new URL(track.audio_url.trim(), new URL("../../", import.meta.url));
@@ -14,35 +14,21 @@ export function initMusic() {
   return player ??= createPlayer();
 }
 
-// A media element routed through Web Audio cannot revert to native output.
-// Confirm every remote origin before attaching the source, including later tracks.
-async function readable(track) {
-  const url = urlFor(track);
-  if (url.origin === location.origin) return true;
-  try {
-    const response = await fetch(url, {
-      headers: {Range:"bytes=0-1"}, signal: AbortSignal.timeout(5000)
-    });
-    await response.body?.cancel();
-    return response.ok;
-  } catch {
-    return false;
-  }
-}
-
 function meter(audio, canvas) {
   const cfg = spectrum;
-  canvas.style.height = cfg.max + "px";
   const pen = canvas.getContext("2d");
   if (!pen?.roundRect) return async () => {};
-  let context, analyser, bins, bands, frame, last;
+  let context, analyser, bins, bands, frame, last, barStep, inset, height;
   const heights = new Float32Array(cfg.bars).fill(cfg.min);
   function resize() {
     const width = canvas.clientWidth;
+    height = canvas.clientHeight;
     const count = Math.min(cfg.bars, Math.floor((width + cfg.gap) / (cfg.width + cfg.gap)));
+    barStep = cfg.width + cfg.gap;
+    inset = count ? (width - ((count - 1) * barStep + cfg.width)) / 2 : 0;
     const ratio = devicePixelRatio || 1;
     canvas.width = width * ratio;
-    canvas.height = cfg.max * ratio;
+    canvas.height = height * ratio;
     pen.setTransform(ratio, 0, 0, ratio, 0, 0);
     bands = Array.from({length:count}, (_, i) => {
       const edge = n => Math.round(cfg.low * (cfg.high / cfg.low) ** (n / count) * cfg.fft / (context?.sampleRate || 48000));
@@ -62,22 +48,23 @@ function meter(audio, canvas) {
     pen.clearRect(0,0,canvas.width,canvas.height);
     pen.fillStyle = cfg.color;
     let settling = false;
+    const active = playing || heights.some(height => height > cfg.min);
     bands.forEach(([lo,hi], i) => {
       let energy = 0;
       if (playing) {
         for (let bin = lo; bin < hi && bin < bins.length; bin++) energy += bins[bin] ** 2;
       }
       const level = Math.sqrt(energy / (hi-lo)) / 255;
-      const target = cfg.min + (cfg.max-cfg.min) * Math.min(1, level ** 1.6 * cfg.gain * (i < 5 ? 1.13 : 1));
+      const target = cfg.min + (height-cfg.min) * Math.min(1, level ** 1.6 * cfg.gain * (i < 5 ? 1.13 : 1));
       const tau = target > heights[i] ? cfg.attack : cfg.release;
       heights[i] += (target-heights[i]) * (1-Math.exp(-dt/tau));
       if (heights[i] < cfg.min + .04) heights[i] = cfg.min;
       settling ||= heights[i] > cfg.min;
       pen.beginPath();
-      pen.roundRect(i*(cfg.width+cfg.gap), cfg.max-heights[i], cfg.width, heights[i], cfg.radius);
+      pen.roundRect(inset + i * barStep, height - heights[i], cfg.width, heights[i], cfg.radius);
       pen.fill();
     });
-    if (playing || settling) schedule();
+    if (active || settling) schedule();
   }
   new ResizeObserver(resize).observe(canvas);
   document.addEventListener("visibilitychange", () => {
@@ -111,9 +98,10 @@ function meter(audio, canvas) {
 
 async function createPlayer() {
   const audio = new Audio();
-  audio.preload = "metadata";
+  audio.preload = "none";
   const root = document.querySelector(".nav-sound");
-  const [prev, toggle, next] = root.querySelectorAll("button");
+  const toggle = root.querySelector("button");
+  const tip = root.querySelector(".nav-sound-tip");
   const enable = meter(audio, root.querySelector("canvas"));
   let queue = [];
   try {
@@ -124,7 +112,12 @@ async function createPlayer() {
     });
   } catch { /* Local track also works offline. */ }
   if (!queue.length) queue = [fallback];
-  const safe = (await Promise.all(queue.map(readable))).every(Boolean);
+  // Keep unknown third-party streams on native output. Never probe audio on page load.
+  const storageOrigin = window.__ZOEY_SITE_CONFIG__?.SUPABASE_URL;
+  const safe = queue.every(track => {
+    const url = urlFor(track);
+    return url.origin === location.origin || (url.origin === storageOrigin && url.pathname.startsWith("/storage/v1/object/public/"));
+  });
   if (safe) audio.crossOrigin = "anonymous";
   let index = 0;
   const key = "zoey:background-music";
@@ -136,32 +129,85 @@ async function createPlayer() {
   } catch { /* Private browsing. */ }
   function save() {
     try {
-      localStorage.setItem(key, JSON.stringify({audioUrl:audio.src, volume:audio.volume, muted:audio.muted}));
+      localStorage.setItem(key, JSON.stringify({audioUrl:urlFor(queue[index]).href, volume:audio.volume, muted:audio.muted}));
     } catch { /* Playback stays in memory. */ }
   }
   function paint() {
     const playing = !audio.paused && !audio.ended;
-    toggle.classList.toggle("playing", playing);
+    tip.querySelector("strong").textContent = queue[index].title || "未命名曲目";
     toggle.setAttribute("aria-label", playing ? "暂停背景音乐" : "播放背景音乐");
   }
+  let pendingSeek;
+  function seek(fraction) {
+    if (Number.isFinite(audio.duration)) {
+      audio.currentTime = fraction * audio.duration;
+      return;
+    }
+    pendingSeek = fraction;
+    if (!audio.hasAttribute("src")) audio.src = urlFor(queue[index]).href;
+    audio.preload = "metadata";
+  }
+  audio.addEventListener("loadedmetadata", () => {
+    if (pendingSeek != null && Number.isFinite(audio.duration)) audio.currentTime = pendingSeek * audio.duration;
+    pendingSeek = undefined;
+  });
   function play() {
+    if (!audio.hasAttribute("src")) audio.src = urlFor(queue[index]).href;
     if (safe) enable().catch(() => {});
     audio.play().catch(paint);
   }
   function step(direction) {
     const running = !audio.paused || audio.ended;
+    pendingSeek = undefined;
+    audio.preload = "none";
     index = (index + direction + queue.length) % queue.length;
-    audio.src = urlFor(queue[index]).href;
+    if (audio.hasAttribute("src")) audio.src = urlFor(queue[index]).href;
+    audio.dispatchEvent(new Event("trackchange"));
     save();
+    paint();
     if (running) play();
   }
-  audio.src = urlFor(queue[index]).href;
   audio.addEventListener("volumechange", save);
   for (const event of ["play","pause","error","ended"]) audio.addEventListener(event, paint);
   audio.addEventListener("ended", () => step(1));
-  toggle.onclick = () => audio.paused ? play() : audio.pause();
-  prev.onclick = () => step(-1);
-  next.onclick = () => step(1);
-  prev.disabled = toggle.disabled = next.disabled = false;
-  return {audio, step, button:toggle, get track() { return queue[index]; }};
+  let tipTimer, gesture, swipeAt = -Infinity;
+  toggle.addEventListener("pointerenter", event => {
+    if (event.pointerType === "mouse") tipTimer = setTimeout(() => { tip.hidden = false; }, 800);
+  });
+  toggle.addEventListener("pointerleave", () => {
+    clearTimeout(tipTimer);
+    tip.hidden = true;
+  });
+  toggle.onclick = event => {
+    if (event.detail && performance.now() - swipeAt < 400) return;
+    if (audio.paused) play();
+    else audio.pause();
+  };
+  toggle.addEventListener("pointerdown", event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    swipeAt = -Infinity;
+    gesture = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    toggle.setPointerCapture(event.pointerId);
+  });
+  function cancelGesture(event) {
+    if (gesture?.id === event.pointerId) gesture = null;
+  }
+  toggle.addEventListener("pointercancel", cancelGesture);
+  toggle.addEventListener("lostpointercapture", cancelGesture);
+  toggle.addEventListener("pointerup", event => {
+    if (gesture?.id !== event.pointerId) return;
+    const dx = event.clientX - gesture.x, dy = event.clientY - gesture.y;
+    gesture = null;
+    if (Math.abs(dx) < 35 || Math.abs(dx) < Math.abs(dy) * 1.35) return;
+    swipeAt = performance.now();
+    if (queue.length > 1) step(dx < 0 ? 1 : -1);
+  });
+  toggle.addEventListener("keydown", event => {
+    if (queue.length < 2 || event.repeat || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    step(event.key === "ArrowLeft" ? -1 : 1);
+  });
+  toggle.disabled = false;
+  paint();
+  return {audio, step, seek, button:toggle, get track() { return queue[index]; }};
 }

@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import hero from '../assets-home-cover.jpg';
 import applied from '../design/home-layout.json?raw';
 
 import '../styles/home-record.css';
@@ -11,7 +13,7 @@ import Layout from '../layouts/Layout.astro';
 
   <main data-layout={applied} class="home-page">
     <section class="home-hero hero" data-design-id="hero" aria-label="Zoey 世界入口">
-      <img class="hero-cover hero-visual__image" data-design-id="cover" id="homeHeroImage" alt="">
+      <Image src={hero} widths={[960, 1600, 1920, 2400]} sizes="(max-width: 760px) 1100px, 100vw" format="webp" quality={88} loading="eager" fetchpriority="high" data-original="1777042374229-home-hero.jpg" class="hero-cover hero-visual__image" data-design-id="cover" id="homeHeroImage" alt="" />
       <div class="hero-overlay" aria-hidden="true"></div>
       <div class="hero-content hero-copy" data-design-id="copy" id="homeHeroCopy"></div>
     </section>

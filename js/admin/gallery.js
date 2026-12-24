@@ -1,3 +1,7 @@
+import {meta} from './catalog.js';
+import {iconize} from '../components/admin-nav.js';
+import {getSupabaseClient} from '../lib/supabase-client.js';
+import { prepareImages } from "../lib/gallery-image.js";
 import { bootstrapAdminPage, setAdminNotice } from "./shared.js";
 import { signOutCurrentUser } from "../lib/auth.js";
 import { escapeHtml, formatDate } from "../lib/utils.js";
@@ -16,7 +20,7 @@ const main = document.querySelector(".gallery-admin");
 const albumForm = byId("albumForm");
 const itemForm = byId("itemForm");
 const heading = byId("galleryHeading");
-const back = byId("galleryBack");
+
 const albumsList = byId("albumList");
 const itemsList = byId("itemList");
 const photoFields = byId("photoFields");
@@ -26,7 +30,8 @@ const memberList = byId("albumMembers");
 const categoryAliases = new Map([
   ["摄影", "photo"], ["画画", "drawing"], ["绘画", "drawing"], ["杂项", "misc"]
 ]);
-const categoryLabels = { photo: "摄影", drawing: "绘画", misc: "杂项" };
+const artKind = row => row && (meta("art:"+row.id).kind || normalizeCategory(row.category));
+const categoryLabels = { design:"设计", sketch:"手稿", photo: "摄影", drawing: "绘画", misc: "杂项" };
 const normalizeCategory = (value) => categoryAliases.get(value) || value;
 const categoryLabel = (value) => categoryLabels[normalizeCategory(value)] || value || "—";
 const stateLabel = (record) => record?.is_published ? "已发布" : "草稿";
@@ -128,85 +133,72 @@ function renderRows(root, rows, template) {
   return list.children;
 }
 
-async function renderAlbums() {
-  const category = byId("albumCategory").value;
-  const status = byId("albumStatus").value;
-  const search = byId("albumSearch").value.trim().toLocaleLowerCase();
-
-  if (!albums) return;
-  if (!albums.length) {
-    albumsList.innerHTML = '<div class="gallery-empty"><p>还没有画册</p><button type="button" data-action="new-album" class="admin-secondary-button">新建画册</button></div>';
+function renderLibrary(root, records, kind) {
+  if (!records.length) {
+    root.innerHTML = '<p class="admin-empty">暂无内容</p>';
     return;
   }
-
-  const visible = albums.filter((album) =>
-    (!category || album.category === category)
-    && (!status || album.is_published === (status === "published"))
-    && album.title.toLocaleLowerCase().includes(search));
-
-  if (!visible.length) {
-    albumsList.innerHTML = '<p class="gallery-empty">没有符合条件的画册</p>';
-    return;
-  }
-
-  const rows = renderRows(albumsList, visible, (album) => {
-    const series = [album.series_name, album.series_number].filter(Boolean).join(" · ");
-    return `
-      <div data-thumb></div>
-      <div class="gallery-row-name"><strong>${escapeHtml(album.title)}</strong><span>${escapeHtml(series || "无系列")}</span></div>
-      <span>${escapeHtml(categoryLabel(album.category))}</span>
-      <span>${escapeHtml(album.creation_date || "—")}</span>
-      <span>${workCount(album)} 件作品</span>
-      <span class="gallery-state ${album.is_published ? "is-published" : ""}">${stateLabel(album)}</span>
-      <div class="album-links">
-        <button type="button" data-action="edit-album" data-id="${escapeHtml(album.id)}">编辑</button>
-        <a target="_blank" rel="noopener" href="${escapeHtml(galleryUrl(album.id, true))}">预览画册</a>
-      </div>`;
+  const rows = records.map(record => {
+    const row = document.createElement("button");
+    row.type = "button";
+    row.className = "admin-record-item";
+    row.dataset.action = "edit-" + kind;
+    row.dataset.id = record.id;
+    const details = [categoryLabel(artKind(record)), kind === "album"
+      ? workCount(record) + " 件" : itemDate(record)];
+    if (kind === "item" && missingImage(record)) details.push("缺少图片");
+    row.innerHTML = '<strong>' + escapeHtml(record.title || "未命名作品") + '</strong><span>'
+      + escapeHtml(details.join(" · ")) + '</span><small class="' + (record.is_published ? "live" : "")
+      + '" title="' + stateLabel(record) + '">' + stateLabel(record) + '</small>';
+    if (kind === "item") {
+      row.prepend(preview(record, "", sources => {
+        unavailableImages.set(record.id, sources);
+        row.querySelector(":scope > span").textContent = categoryLabel(artKind(record)) + " · 缺少图片";
+      }));
+    }
+    return row;
   });
-  try {
-    const covers = await signThumbnails(visible.map((album) => album.cover));
-    covers.forEach((cover, index) => attachPreview(rows[index].querySelector("[data-thumb]"), cover, "无封面"));
-  } catch {
-    setAdminNotice("封面读取失败，请检查私有存储读取权限。", "error");
+  root.replaceChildren(...rows);
+  highlight();
+}
+
+function highlight() {
+  for (const row of main.querySelectorAll(".admin-record-item")) {
+    const active = editor?.record?.id === row.dataset.id;
+    row.classList.toggle("is-active", active);
+    row.setAttribute("aria-pressed", String(active));
   }
 }
 
+function renderAlbums() {
+  if (!albums) return;
+  const category = byId("albumCategory").value;
+  const status = byId("albumStatus").value;
+  const search = byId("albumSearch").value.trim().toLocaleLowerCase();
+  renderLibrary(albumsList, albums.filter(album =>
+    (!category || artKind(album) === category)
+    && (!status || album.is_published === (status === "published"))
+    && [album.title,album.series_name].join(" ").toLocaleLowerCase().includes(search)), "album");
+}
+
 function renderItems() {
-  const filter = byId("itemFilter").value;
   if (!items) return;
-  const visible = items.filter((item) => {
-    if (filter === "missing") return missingImage(item);
-    return !filter || normalizeCategory(item.category) === filter;
-  });
-
-  if (!visible.length) {
-    itemsList.innerHTML = '<p class="gallery-empty">没有符合条件的未归类作品</p>';
-    return;
-  }
-
-  const rows = renderRows(itemsList, visible, (item) => `
-    <div data-thumb></div>
-    <div class="gallery-row-name"><strong>${escapeHtml(item.title || "未命名作品")}</strong></div>
-    <span>${escapeHtml(categoryLabel(item.category))}</span>
-    <span>${escapeHtml(itemDate(item))}</span>
-    <span data-image-state>${missingImage(item) ? "缺少图片" : "有图片"}</span>
-    <span class="gallery-state ${item.is_published ? "is-published" : ""}">${stateLabel(item)}</span>
-    <button type="button" data-action="edit-item" data-id="${escapeHtml(item.id)}">编辑</button>`);
-
-  visible.forEach((item, index) => {
-    const row = rows[index];
-    attachPreview(row.querySelector("[data-thumb]"), item, "缺少图片", (sources) => {
-      unavailableImages.set(item.id, sources);
-      row.querySelector("[data-image-state]").textContent = "缺少图片";
-    });
-  });
+  const filter = byId("itemFilter").value;
+  const search = byId("itemSearch").value.trim().toLocaleLowerCase();
+  renderLibrary(itemsList, items.filter(item =>
+    (item.title || "").toLocaleLowerCase().includes(search)
+    && (!filter || (filter === "missing" ? missingImage(item) : artKind(item) === filter))), "item");
 }
 
 function selectTab(nextTab) {
   tab = nextTab;
+  main.querySelector('[data-action="new-album"]').hidden = tab !== "albums";
+  main.querySelector('[data-action="import-photos"]').hidden = tab !== "albums";
+  main.querySelector('[data-action="new-drawing"]').hidden = tab === "albums";
   byId("albumPanel").hidden = tab !== "albums";
   byId("itemPanel").hidden = tab !== "items";
   main.querySelectorAll("[data-tab]").forEach((button) => {
+    button.classList.toggle("is-active",button.dataset.tab === tab);
     button.setAttribute("aria-pressed", String(button.dataset.tab === tab));
   });
   if (tab === "albums") renderAlbums();
@@ -219,14 +211,11 @@ function setCounts() {
 }
 
 function showView(title, kind) {
-  heading.textContent = title;
-  byId("galleryIndex").hidden = Boolean(kind);
-  byId("galleryActions").hidden = Boolean(kind);
-  back.hidden = !kind;
-  back.textContent = kind === "album" ? "返回画册列表" : "返回列表";
+  heading.textContent = "视觉";
+  highlight();
   albumForm.hidden = kind !== "album";
   itemForm.hidden = kind !== "item";
-  heading.focus();
+  if (kind) heading.focus({preventScroll:true});
   window.scrollTo(0, 0);
 }
 
@@ -255,18 +244,10 @@ function abandonMessage(action) {
   return photoImport.hasWork() ? "本地照片列表不会保存，确定" + action + "吗？" : "有未保存的修改，确定" + action + "吗？";
 }
 
-function returnToIndex() {
-  if (saving || (hasUnsavedChanges() && !window.confirm(abandonMessage("返回列表")))) return;
-  discardEditor();
-  setAdminNotice("");
-  showView("视觉管理");
-  selectTab(tab);
-}
-
 function updatePhotoFields() {
   const isPhoto = albumForm.elements.category.value === "photo";
   photoFields.hidden = !isPhoto;
-  photoImport.setVisible(isPhoto);
+  photoImport.setVisible(true);
   checkDuplicateAlbum();
 }
 
@@ -296,12 +277,14 @@ async function openAlbum(album) {
     albumForm.elements[name].value = album?.[name] ?? (name === "category" ? "photo" : "");
   }
 
+  if(album)albumForm.elements.category.value=artKind(album);
+  photoImport.folders.open(album?.id);
   context.original = snapshot(albumForm);
   updatePhotoFields();
   updateAlbumSummary(album);
   feedback("album");
   setAdminNotice("");
-  showView(album ? "编辑画册" : "新建画册", "album");
+  showView(album ? "编辑画册" : "新建系列", "album");
   byId("memberCount").textContent = "已入册 " + workCount(album);
   memberList.classList.toggle("is-empty", !album);
   memberList.textContent = album ? "正在读取画册作品…" : "还没有作品";
@@ -333,6 +316,24 @@ async function renderMembers(context, members) {
     <span>${escapeHtml(itemDate(item))}</span>
     <span class="gallery-state ${item.is_published ? "is-published" : ""}">${stateLabel(item)}</span>`);
   members.forEach((item, index) => {
+    const edit=document.createElement("button");edit.type="button";
+    iconize(edit,"edit","编辑作品标题和说明");
+    const title=rows[index].querySelector("strong");
+    title.append(edit);
+    edit.onclick=async()=>{
+      if(saving||photoImport.isBusy())return;
+      const name=prompt("作品标题",item.title)?.trim();
+      if(!name)return;
+      const description=prompt("作品说明",item.description||"");
+      if(description===null)return;
+      edit.disabled=true;
+      try{
+        const {error}=await getSupabaseClient().from("gallery_items").update({title:name,description})
+          .eq("album_id",context.record.id).eq("id",item.id).select("id").single();
+        if(error)throw error;
+        item.title=name;item.description=description;title.replaceChildren(name,edit);
+      }catch(err){feedback("album",err.message,"error")}finally{edit.disabled=false}
+    };
     const thumb = rows[index].querySelector("[data-thumb]");
     const button = document.createElement("button");
     button.type = "button";
@@ -364,7 +365,7 @@ function openItem(record) {
   for (const name of ["title", "description", "sort_order"]) {
     itemForm.elements[name].value = record?.[name] ?? "";
   }
-  const category = normalizeCategory(record?.category);
+  const category = artKind(record);
   itemForm.elements.category.value = record ? (categoryLabels[category] ? category : "misc") : "drawing";
   itemForm.elements.publish_date.value = localDateTime(record?.publish_date);
   itemForm.elements.is_published.checked = Boolean(record?.is_published);
@@ -373,12 +374,12 @@ function openItem(record) {
   editor.original = snapshot(itemForm);
   feedback("item");
   setAdminNotice("");
-  showView(record ? "编辑作品" : "添加绘画", "item");
+  showView(record ? "编辑作品" : "单件作品", "item");
 }
 
 function setSaving(form, busy) {
   saving = busy;
-  back.disabled = busy;
+  for(const button of byId("galleryActions").querySelectorAll("button"))button.disabled=busy;
   byId("adminSignOut").disabled = busy;
   for (const control of form.elements) control.disabled = busy;
   form.setAttribute("aria-busy", String(busy));
@@ -399,7 +400,7 @@ function rememberAlbum(context, record) {
     || left.id.localeCompare(right.id));
   context.record = record;
   updateAlbumSummary(record);
-  heading.textContent = "编辑画册";
+  renderAlbums();
   setCounts();
 }
 
@@ -520,13 +521,23 @@ async function submitItem(context, values) {
   let imageUrl = record?.image_url || "";
   let thumbnailUrl = record?.thumbnail_url || null;
   if (file.size || file.name) {
+    const {display,thumb}=await prepareImages(file);
+    function imageFile(blob){
+      const suffix=blob.type.split("/")[1];
+      return new File([blob],"image."+suffix,{type:blob.type});
+    }
     context.upload ??= await uploadPublicAsset({
-      bucket: STORAGE_BUCKETS.images, file, folder: "gallery", baseName: values.title
+      bucket: STORAGE_BUCKETS.images, file:imageFile(display), folder: "gallery", baseName: values.title
     });
     imageUrl = context.upload.url;
-    thumbnailUrl = imageUrl;
+    const thumbnail = imageFile(thumb);
+    context.thumbnail ??= await uploadPublicAsset({
+      bucket: STORAGE_BUCKETS.images, file: thumbnail, folder: "gallery/thumbs", baseName: values.title
+    });
+    thumbnailUrl = context.thumbnail.url;
   }
 
+  if(!imageUrl && values.is_published==="on")throw Error("请选择作品图片。");
   const publishDate = values.publish_date;
   const saved = await saveGalleryItem({
     id: record?.id,
@@ -549,12 +560,13 @@ async function submitItem(context, values) {
     items = items?.filter((item) => item.id !== saved.id);
   }
   context.record = saved;
-  context.upload = null;
+  context.upload = null; context.thumbnail = null;
   itemForm.elements.image_file.value = "";
+  itemForm.elements.image_file.dispatchEvent(new Event("studio:reset"));
   itemForm.elements.publish_date.value = localDateTime(saved.publish_date);
   attachPreview(itemPreview, saved, "缺少图片");
   byId("deleteItem").hidden = false;
-  heading.textContent = "编辑作品";
+  renderItems();
   setCounts();
   feedback("item", "作品已保存。", "success");
 }
@@ -598,7 +610,8 @@ async function submit(event) {
   if (saving || photoImport.isBusy() || editor?.form !== event.currentTarget) return;
   const context = editor;
   const values = Object.fromEntries(new FormData(context.form));
-  if (context.batch) values.category = "photo";
+  const kind=context.form.elements.category.value;
+  values.category=["design","sketch"].includes(kind)?"drawing":kind;
   values.title = values.title.trim();
   if (!values.title) {
     feedback(context.kind, "请输入标题。", "error");
@@ -623,6 +636,10 @@ async function submit(event) {
   try {
     if (context.kind === "album") await submitAlbum(context, values, event.submitter?.dataset.retryId);
     else await submitItem(context, values);
+    if(context.record){
+      meta("art:"+context.record.id,{kind});
+      if(context.kind==="album")await photoImport.folders.save(context.record.id);
+    }
     saved = true;
   } catch (error) {
     feedback(context.kind, (context.batch?.finalizing ? "作品已入库，封面或排序核对失败。" : "保存失败。 ") + (error.message || "请稍后再试。"), "error");
@@ -651,8 +668,8 @@ async function removeItem() {
     items = items?.filter((item) => item.id !== context.record.id);
     setCounts();
     editor = null;
-    showView("视觉管理");
     selectTab("items");
+    openItem();
     setAdminNotice("视觉作品已删除。", "success");
   } catch (error) {
     feedback("item", "删除失败。 " + (error.message || "请稍后再试。"), "error");
@@ -664,9 +681,16 @@ async function removeItem() {
 main.addEventListener("click", (event) => {
   const button = event.target.closest("button");
   if (!button) return;
-  if (button.dataset.tab) selectTab(button.dataset.tab);
-  const { action, id } = button.dataset;
-  if (action === "back") returnToIndex();
+  const {action, id, tab:nextTab} = button.dataset;
+  if (!nextTab && !action) return;
+  if (saving || nextTab === tab || (id && id === editor?.record?.id)) return;
+  if (hasUnsavedChanges() && !window.confirm(abandonMessage("切换作品"))) return;
+  discardEditor();
+  if (nextTab) {
+    selectTab(nextTab);
+    if (tab === "albums") openAlbum(); else openItem();
+    return;
+  }
   if (action === "new-album") openAlbum();
   if (action === "import-photos") {
     openAlbum();
@@ -680,20 +704,14 @@ main.addEventListener("click", (event) => {
 for (const id of ["albumCategory", "albumStatus", "albumSearch"]) {
   byId(id).addEventListener("input", renderAlbums);
 }
+byId("itemSearch").addEventListener("input", renderItems);
 byId("itemFilter").addEventListener("change", renderItems);
 albumForm.elements.category.addEventListener("change", () => {
-  if (albumForm.elements.category.value !== "photo" && photoImport.hasWork()) {
-    if (!window.confirm("切换到绘画会清空本地照片列表，确定切换吗？")) {
-      albumForm.elements.category.value = "photo";
-      return;
-    }
-    photoImport.reset();
-  }
   updatePhotoFields();
 });
 albumForm.elements.title.addEventListener("input", checkDuplicateAlbum);
 albumForm.elements.creation_date.addEventListener("input", checkDuplicateAlbum);
-itemForm.elements.image_file.addEventListener("change", () => { editor.upload = null; });
+itemForm.elements.image_file.addEventListener("change", () => { editor.upload = null; editor.thumbnail = null; });
 albumForm.addEventListener("submit", submit);
 itemForm.addEventListener("submit", submit);
 byId("deleteItem").addEventListener("click", removeItem);
@@ -740,7 +758,9 @@ async function init() {
   setAdminNotice("");
   byId("galleryActions").hidden = false;
   byId("galleryIndex").hidden = false;
+  for(const button of main.querySelectorAll('[data-action^="new-"]')) iconize(button,"plus");
   selectTab("albums");
+  openAlbum();
 }
 
 init();

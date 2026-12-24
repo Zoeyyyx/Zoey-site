@@ -3,17 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>文章管理 | Zoey</title>
-  <meta name="description" content="Zoey Site 文章管理。">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=20260531-admin-ux">
+  <title>文章 | Zoey</title>
+  <meta name="description" content="Zoey Site 文章。">
   <link rel="icon" sizes="any" href="../assets/brand/zoey-v2.2.ico" />
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/zoey-v2.2-32.png" />
   <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/brand/zoey-v2.2.svg" />
   <link rel="apple-touch-icon" sizes="192x192" href="../assets/brand/zoey-v2.2-192.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="../assets/brand/zoey-v2.2-512.png" />
+  <link rel="stylesheet" href="../css/studio.css">
 </head>
 <body data-page="admin" data-admin-page="posts">
   <div class="page-shell page-shell-wide">
@@ -31,27 +28,20 @@
         <button class="admin-secondary-button" id="adminSignOut" type="button">退出</button>
       </div>
     </header>
-
     <main class="subpage-main admin-main">
       <section class="page-titlebar">
         <div>
-          <p class="section-label">Admin / Posts</p>
-          <h1>文章管理</h1>
+          <h1>文章</h1>
         </div>
         <div class="admin-titlebar-actions">
-          <p class="lead">先写标题、Slug 与摘要，再上传封面并保存正文。封面 URL 仍走原 Storage 字段。</p>
           <button class="admin-primary-button" id="createNewRecord" type="button">新建文章</button>
         </div>
       </section>
-
       <p class="admin-notice" id="adminNotice" hidden></p>
-
       <section class="admin-crud-layout">
         <aside class="paper admin-list-panel">
-          <p class="section-label">文章列表</p>
           <div class="admin-record-list" id="adminRecordList" aria-live="polite"></div>
         </aside>
-
         <section class="paper admin-editor-panel">
           <form class="admin-form" id="adminEditorForm">
             <input type="hidden" name="id">
@@ -63,11 +53,11 @@
               </label>
               <label class="admin-field">
                 <span>Slug</span>
-                <input type="text" name="slug" required placeholder="自动生成或手动填写">
+                <input type="text" name="slug" placeholder="自动生成或手动填写">
               </label>
               <label class="admin-field">
                 <span>分类</span>
-                <input type="text" name="category" required placeholder="例如：essay / 阅读 / 评论">
+                <input type="text" name="category" value="essay">
               </label>
               <label class="admin-field">
                 <span>发布日期</span>
@@ -75,7 +65,7 @@
               </label>
               <label class="admin-field admin-field-wide">
                 <span>摘要</span>
-                <textarea name="summary" rows="4" required></textarea>
+                <textarea name="summary" rows="2" placeholder="默认提取正文"></textarea>
               </label>
               <label class="admin-field admin-field-wide">
                 <span>封面上传</span>
@@ -83,7 +73,7 @@
               </label>
               <label class="admin-field admin-field-wide">
                 <span>正文</span>
-                <textarea name="content_html" rows="16" required placeholder="当前先使用基础 textarea。可直接输入段落文本，或粘贴基础 HTML。"></textarea>
+                <textarea name="content_html" rows="16" required placeholder="输入或粘贴正文"></textarea>
               </label>
             </div>
             <div class="admin-checkbox-row">
@@ -105,7 +95,6 @@
       </section>
     </main>
   </div>
-
   <script src="../js/lib/runtime-config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script type="module" src="../js/admin/posts.js"></script>

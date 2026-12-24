@@ -22,7 +22,7 @@ const isSubpage = page === 'notes' || page === 'gallery' || ['writing','music','
   <HeaderFonts />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Playfair+Display:wght@600;700&display=optional" rel="stylesheet">
+  <link media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Playfair+Display:wght@600;700&display=optional" rel="stylesheet">
   <link rel="stylesheet" href={base + (legacy ? 'css/style.css' : 'app/site.css')} />
   <ClientRouter fallback="swap" />
 </head>
@@ -32,7 +32,7 @@ const isSubpage = page === 'notes' || page === 'gallery' || ['writing','music','
     <slot />
   </div>
   <script is:inline src={base + 'js/lib/runtime-config.js'}></script>
-  <script is:inline src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script is:inline defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script is:inline type="module" src={base + 'app/site.js'}></script>
 </body>
 </html>

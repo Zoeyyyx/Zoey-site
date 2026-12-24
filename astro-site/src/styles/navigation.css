@@ -109,29 +109,44 @@ html body .zoey-header .global-header-icon svg {
 
 .zoey-header .global-header-brand-wrap { flex-basis: auto; width: auto; }
 .nav-sound {
-  display: flex;
-  align-items: center;
+  position: relative;
+  width: 160px;
   margin-left: clamp(0px, 2vw, 36px);
-  width: clamp(122px, 100vw - 915px, 220px);
 }
-.nav-sound canvas { width: 0; flex: 1; min-width: 0; height: 26px; margin-right: 5px; }
 .nav-sound button {
   display: grid;
   place-items: center;
-  flex: 0 0 26px;
-  height: 32px;
-  padding: 0;
-  color: #163e97;
+  width: 100%;
+  height: 48px;
+  padding: 0 8px;
   background: transparent;
   border: 0;
   box-shadow: none;
   cursor: pointer;
+  touch-action: pan-y;
 }
-.nav-sound svg { width: 18px; height: 18px; fill: currentColor; transition: transform .18s, color .18s; }
-.nav-sound button:hover svg { transform: scale(1.1); color: #082666; }
-.nav-sound .playing .start, .nav-sound button:not(.playing) .pause { display: none; }
+.nav-sound canvas {
+  width: min(120px, 100%);
+  height: 35px;
+  transition: filter 180ms ease;
+}
+.nav-sound button:is(:hover, :focus-visible) canvas { filter: brightness(.78) saturate(1.25); }
+.nav-sound-tip {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 7px 10px;
+  background: #f9f4e9;
+  color: #253958;
+  text-align: center;
+  pointer-events: none;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.nav-sound-tip strong { display: block; }
 @media (641px <= width <= 1024px) {
-  .nav-sound { width: clamp(118px, 88vw - 695px, 220px); margin-left: 0; }
+  .nav-sound { width: clamp(102px, 88vw - 695px, 160px); margin-left: 0; }
   html body .zoey-header .global-header-brand-wrap { flex: none; gap: 8px; }
 }
 @media (641px <= width <= 850px) {
@@ -143,9 +158,16 @@ html body .zoey-header .global-header-icon svg {
   html body .zoey-header .global-header-icon { display: none; }
   html body .zoey-header .global-header-link { grid-template-columns: auto; }
 }
+@media (max-width: 760px) {
+  .nav-sound canvas { height: 28px; }
+}
 @media (max-width: 640px) {
-  .nav-sound { width: clamp(80px, 100vw - 224px, 220px); margin: 0 auto; }
+  .nav-sound { width: clamp(80px, 100vw - 224px, 160px); margin: 0 auto; }
 }
 @media (max-width: 390px) {
   .zoey-header .global-header-brand-wrap { gap: 6px; }
+}
+
+@media (min-width: 1200px) {
+  .nav-sound { width: 136px; }
 }

@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/legacy.mjs && astro dev",
-    "build": "node scripts/legacy.mjs && astro build",
+    "build": "node scripts/legacy.mjs && astro build && node scripts/version-assets.mjs",
     "preview": "astro preview"
   },
   "dependencies": {

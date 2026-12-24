@@ -54,3 +54,13 @@ export async function prepareImages(file) {
     bitmap.close();
   }
 }
+
+export async function makeThumbnail(file) {
+  const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+  try {
+    const blob = await resize(bitmap, imageSettings.thumb, "image/webp", true);
+    return new File([blob], blob.type === "image/webp" ? "thumb.webp" : "thumb.jpg", {type: blob.type});
+  } finally {
+    bitmap.close();
+  }
+}

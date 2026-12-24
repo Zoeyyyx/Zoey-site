@@ -1,3 +1,4 @@
+import {bindFolders} from './folders.js';
 import {
   folderAlbumFields, isPhotoName, loadExifParser, photoHash, photoThumbnail,
   readFolderSelection, readPhotoDirectory, sortPhotos, summarizePhotoMetadata
@@ -22,6 +23,7 @@ export function createPhotoImporter({ form, isSaving, onAlbumFieldsChange, onSel
   const dialog = node("photoPreviewDialog");
   const previewImage = node("photoPreviewImage");
 
+  const folders=bindFolders(node("syncDirectory"),handle=>startBatch(()=>readPhotoDirectory(handle)),setMessage);
   const photos = [];
   const automatic = new Map();
   const touched = new Set();
@@ -79,7 +81,15 @@ export function createPhotoImporter({ form, isSaving, onAlbumFieldsChange, onSel
   }
 
   function updateCameraFields() {
-    for (const [field, value] of Object.entries(summarizePhotoMetadata(photos))) {
+    if(form.elements.category.value!=="photo")return;
+    const fields=summarizePhotoMetadata(photos);
+    if(photos.length){
+      fields.camera_model ||= "Nikon Z 30";
+      if(/Z\s*30/i.test(fields.camera_model))fields.lens ||= "NIKKOR Z DX 16–50mm f/3.5–6.3 VR";
+      const date=photos.map(p=>p.metadata.DateTimeOriginal).filter(d=>d instanceof Date && Number.isFinite(+d)).sort((a,b)=>a-b)[0];
+      if(date)fields.creation_date=new Date(+date-date.getTimezoneOffset()*60000).toISOString().slice(0,10);
+    }
+    for (const [field, value] of Object.entries(fields)) {
       const input = form.elements[field];
       if (touched.has(field) || (input.value && input.value !== automatic.get(field))) continue;
       input.value = value;
@@ -156,7 +166,7 @@ export function createPhotoImporter({ form, isSaving, onAlbumFieldsChange, onSel
 
   function render() {
     const hasPhotos = photos.length > 0;
-    filesButton.textContent = hasPhotos ? "继续添加照片" : "选择多张照片";
+    filesButton.textContent = hasPhotos ? "继续添加" : "选择图片";
     const bytes = photos.reduce((sum, photo) => sum + photo.file.size, 0);
     node("photoImportSummary").hidden = !hasPhotos;
     node("photoBatchDetails").textContent = "已选 " + photos.length + " 张 · 原始文件 " + formatBytes(bytes);
@@ -182,7 +192,9 @@ export function createPhotoImporter({ form, isSaving, onAlbumFieldsChange, onSel
         nativeDirectory = false;
         throw new Error("无法使用系统文件夹选择。请重试选择文件夹，或选择多张照片。");
       }
-      return readPhotoDirectory(handle);
+      const selection=await readPhotoDirectory(handle);
+      if(selection.entries.length)folders.choose(handle);
+      return selection;
     });
   }
 
@@ -252,7 +264,7 @@ export function createPhotoImporter({ form, isSaving, onAlbumFieldsChange, onSel
       if (duplicate) stats.push("跳过 " + duplicate + " 张重复照片");
       if (failed) stats.push(failed + " 张无法读取");
       if (unsupported) stats.push("略过 " + unsupported + " 个不支持的文件");
-      if (noExif) stats.push(noExif + " 张未读到 EXIF");
+      if (noExif && form.elements.category.value==="photo") stats.push(noExif + " 张未读到 EXIF");
       if (!parseExif) stats.push("EXIF 组件未加载");
       setMessage(stats.join(" · "));
     } catch (error) {
@@ -308,6 +320,7 @@ export function createPhotoImporter({ form, isSaving, onAlbumFieldsChange, onSel
     setMessage();
   }
 
+  form.elements.category.addEventListener("change",updateCameraFields);
   directoryButton.addEventListener("click", chooseDirectory);
   filesButton.addEventListener("click", () => filesInput.click());
   for (const input of [directoryInput, filesInput]) {
@@ -361,6 +374,19 @@ export function createPhotoImporter({ form, isSaving, onAlbumFieldsChange, onSel
     if (!canDrop(event)) return;
     event.preventDefault();
     worksPanel.classList.remove("is-photo-dragging");
+    const item=event.dataTransfer.items[0];
+    if(item?.webkitGetAsEntry?.()?.isDirectory){
+      if(!item.getAsFileSystemHandle){setMessage("请用选择文件夹导入。");return}
+      if(event.dataTransfer.items.length!==1){setMessage("请每次拖入一个文件夹。");return}
+      const handle=item.getAsFileSystemHandle();
+      startBatch(async()=>{
+        const folder=await handle;
+        const selection=await readPhotoDirectory(folder);
+        if(selection.entries.length)folders.choose(folder);
+        return selection;
+      });
+      return;
+    }
     const files = Array.from(event.dataTransfer.files);
     if (files.length) startBatch(() => ({ entries: files, folderName: "" }));
   });
@@ -386,6 +412,6 @@ export function createPhotoImporter({ form, isSaving, onAlbumFieldsChange, onSel
     dialog.showModal();
   }
 
-  return { lockBatch, showCloudPreview, selection: () => ({ photos: sortPhotos(photos, sort.value), cover }),
+  return { folders, lockBatch, showCloudPreview, selection: () => ({ photos: sortPhotos(photos, sort.value), cover }),
     chooseDirectory, hasWork, isBusy, reset, setVisible(visible) { section.hidden = !visible; } };
 }

@@ -21,10 +21,10 @@ function normalizePostPayload(payload) {
   };
 }
 
-export async function listPublishedPosts() {
+export async function listPublishedPosts(fields = "*") {
   const supabase = getSupabaseClient();
   const { data, error } = await baseOrderedQuery(
-    supabase.from(TABLE).select("*").eq("is_published", true)
+    supabase.from(TABLE).select(fields).eq("is_published", true)
   );
 
   if (error) {

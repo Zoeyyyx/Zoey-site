@@ -1,4 +1,3 @@
-import { getSupabaseClient } from "../js/lib/supabase-client.js";
 import { escapeHtml, plainTextExcerpt } from "../js/lib/utils.js";
 
 export const calendarMarkup = `
@@ -120,7 +119,6 @@ export function mountCreationCalendar(root, signal) {
   signal.addEventListener("abort", () => animation?.cancel(), {once:true});
   render();
 
-  let currentLatest;
   return function populate({notes, posts, galleryItems, musicItems}) {
     const groups = [
       ["碎碎念", notes, item => "notes.html?" + new URLSearchParams({note: item.id})],
@@ -145,7 +143,6 @@ export function mountCreationCalendar(root, signal) {
         if (!newest || timestamp > newest.timestamp) newest = { ...entry, date, timestamp, item };
       }
     }
-    currentLatest = newest;
     latest.hidden = !newest;
     if (newest) {
       const {date, title, href} = newest;
@@ -160,22 +157,7 @@ export function mountCreationCalendar(root, signal) {
         const text = value?.trim();
         return text && !/^(?:untitled|未命名)(?:作品|画册)?$|\.(?:jpg|jpeg|png|webp|heic|nef|raw|dng|tiff?)$|^(?:(?:[a-z][a-z0-9]*[ _-]))?\d{3,}(?:[ _-](?:edit|copy|副本|\d+))?$/i.test(text) ? text : "";
       };
-      setTitle(photo ? validTitle(title) || "摄影作品" : title);
-      if (photo && newest.item.album_id) {
-        const selectedUpdate = newest;
-        void (async () => {
-          try {
-            const { data } = await getSupabaseClient().from("gallery_albums")
-              .select("title").eq("id", selectedUpdate.item.album_id)
-              .eq("is_published", true).abortSignal(signal).maybeSingle();
-            if (signal.aborted || currentLatest !== selectedUpdate) return;
-            const albumTitle = validTitle(data?.title);
-            if (albumTitle) setTitle(albumTitle);
-          } catch {
-            // The work title or category remains usable when album metadata is unavailable.
-          }
-        })();
-      }
+      setTitle(photo ? validTitle(newest.item.albumTitle) || validTitle(title) || "摄影作品" : title);
       latestTime.textContent = twoDigits(date.getMonth() + 1) + "." + twoDigits(date.getDate());
       latestTime.dateTime = [date.getFullYear(), twoDigits(date.getMonth() + 1), twoDigits(date.getDate())].join("-");
     }

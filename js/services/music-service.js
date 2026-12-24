@@ -106,7 +106,7 @@ export async function listPublishedMusicItems() {
 export async function listPublishedBackgroundMusicTracks() {
   const supabase = getSupabaseClient();
   const { data, error } = await orderedQuery(
-    supabase.from(BACKGROUND_TABLE).select("*").eq("is_published", true)
+    supabase.from(BACKGROUND_TABLE).select("title,artist,audio_url").eq("is_published", true)
   );
 
   if (error) {

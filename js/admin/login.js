@@ -11,7 +11,18 @@ function setNotice(message) {
 }
 
 function getNextPath() {
-  return new URL(window.location.href).searchParams.get("next") || "index.html";
+  const next = new URL(location.href).searchParams.get("next");
+  const root = new URL("./", location.href);
+  if (next) {
+    try {
+      const target = new URL(next, root);
+      if (target.origin === root.origin && target.pathname.startsWith(root.pathname)
+          && /^(index|notes|posts|music|gallery)?(\.html)?$/.test(target.pathname.slice(root.pathname.length))) {
+        return target.href;
+      }
+    } catch { /* Invalid deep link: use dashboard. */ }
+  }
+  return "index.html";
 }
 
 async function redirectIfAlreadyAuthed() {

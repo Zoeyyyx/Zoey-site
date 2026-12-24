@@ -1,0 +1,31 @@
+// Astro fingerprints bundled assets. Version the public ES modules and CSS imports too.
+import { createHash } from 'node:crypto';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+
+const files = ['app', 'js/admin', 'js/components', 'js/pages', 'js/lib', 'js/services', 'css'].flatMap(dir =>
+  readdirSync('dist/' + dir, {recursive:true})
+    .filter(name => /\.(js|css)$/.test(name))
+    .map(name => 'dist/' + dir + '/' + name)
+).sort();
+const hash = createHash('sha256');
+for (const file of files) hash.update(readFileSync(file));
+const version = '?v=' + hash.digest('hex').slice(0, 12);
+function rewrite(file, pattern) {
+  const original = readFileSync(file, 'utf8');
+  const updated = original.replace(pattern, '$1' + version);
+  if (updated !== original) writeFileSync(file, updated);
+}
+for (const file of files) {
+  if (file.endsWith('.css')) {
+    rewrite(file, /(@import\s+url\(["'][^"']+?\.css)(?:\?[^"']*)?/g);
+  } else {
+    rewrite(file, /((?:from\s+|import\()["']\.[^;\n]*?\.js)(?:\?[^"']*)?(?=["'])/g);
+  }
+}
+for (const name of readdirSync('dist').filter(name => name.endsWith('.html'))) {
+  rewrite('dist/' + name, /((?:src|href)="[^"]*?\/(?:app\/site\.(?:css|js)|css\/style\.css|js\/lib\/runtime-config\.js))(?=")/g);
+}
+
+for (const name of readdirSync('dist/admin').filter(name => name.endsWith('.html'))) {
+  rewrite('dist/admin/' + name, /((?:src|href)="\.\.\/(?:css|js)\/[^"]+?\.(?:css|js))(?=")/g);
+}

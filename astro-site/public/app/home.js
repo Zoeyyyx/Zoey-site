@@ -5,10 +5,14 @@ import { mountMiniDeck, miniDeckMarkup } from './mini-deck.js';
 import { layoutController } from './home-layout.js';
 import { listPublishedNotes } from "../js/services/notes-service.js";
 import { listPublishedPosts } from "../js/services/posts-service.js";
-import { listPublishedGalleryItems } from "../js/services/gallery-service.js";
+import { calendarPhotos } from "./gallery-data.js";
+import { published } from "./published.js";
 import { listPublishedMusicItems } from "../js/services/music-service.js";
 import { getSiteSetting } from "../js/services/site-settings-service.js";
 import { escapeHtml, formatDate, plainTextExcerpt } from "../js/lib/utils.js";
+
+const readPosts = () => listPublishedPosts("id,slug,title,summary,content_html,publish_date,updated_at,is_published");
+const readHero = () => getSiteSetting("home_hero");
 
 export function mountHome(signal) {
   const recentGrid = document.querySelector("#homeRecentGrid");
@@ -16,8 +20,7 @@ export function mountHome(signal) {
   const signalsGrid = document.querySelector("#homeSignalsGrid");
   const heroCopy = document.querySelector("#homeHeroCopy");
   const heroImage = document.querySelector("#homeHeroImage");
-  const HERO_SETTING_KEY = "home_hero";
-  const DEFAULT_HERO_IMAGE = "assets/images/home-hero.svg";
+  const DEFAULT_HERO_IMAGE = heroImage?.src;
   const HERO_PLACEHOLDER_SOURCE = "placeholder";
   const HOME_HERO_COPY = {
     kicker: "Opening Frame / Zoey Site",
@@ -236,10 +239,14 @@ export function mountHome(signal) {
     }
 
     try {
-      const loadedSrc = await preloadImage(src);
+      const bundled = src === DEFAULT_HERO_IMAGE || src.split("?")[0].endsWith("/covers/home/" + heroImage.dataset.original);
+      const loadedSrc = bundled ? heroImage.currentSrc || heroImage.src : await preloadImage(src);
       if (signal.aborted) return;
       heroImage.classList.remove("is-loaded");
-      heroImage.src = loadedSrc;
+      if (!bundled) {
+        heroImage.removeAttribute("srcset");
+        heroImage.src = loadedSrc;
+      }
       document.documentElement.style.setProperty("--home-hero-image", `url("${loadedSrc}")`);
       document.body.style.setProperty("--home-hero-image", `url("${loadedSrc}")`);
       requestAnimationFrame(() => {
@@ -284,7 +291,7 @@ export function mountHome(signal) {
     setHeroState(HERO_PLACEHOLDER_SOURCE, "loading");
 
     try {
-      const value = await getSiteSetting(HERO_SETTING_KEY);
+      const value = await published(readHero);
       if (signal.aborted) return;
       const imageUrl = extractHeroImageUrl(value);
 
@@ -399,36 +406,21 @@ export function mountHome(signal) {
     bindHomeHeroScrollEffect();
     applyHomeHeroSetting();
 
-    try {
-      const [notes, posts, galleryItems, musicItems] = await Promise.all([
-        listPublishedNotes(),
-        listPublishedPosts(),
-        listPublishedGalleryItems(),
-        listPublishedMusicItems()
-      ]);
+    const data = {notes: [], posts: [], galleryItems: [], musicItems: []};
+    const sources = {
+      notes: published(listPublishedNotes),
+      posts: published(readPosts),
+      galleryItems: calendarPhotos(),
+      musicItems: published(listPublishedMusicItems)
+    };
+    await Promise.allSettled(Object.entries(sources).map(async ([name, ready]) => {
+      const rows = await ready;
       if (signal.aborted) return;
-
-      renderRecentStats({ notes, posts, galleryItems, musicItems });
-      populatePreviews?.({ notes, posts, musicItems });
-      fillCalendar?.({ notes, posts, galleryItems, musicItems });
-
-    } catch (error) {
-      if (signal.aborted) return;
-      if (recentStats) {
-        recentStats.innerHTML = "";
-      }
-
-
-      if (signalsGrid) {
-        signalsGrid.innerHTML = `
-          <article class="home-empty-state">
-            <p class="section-label">Signals</p>
-            <h3>等待接入</h3>
-            <p>随机一句话和最近更新会在 Supabase 数据可用后自动显示。</p>
-          </article>
-        `;
-      }
-    }
+      data[name] = rows;
+      if (name === "notes") populatePreviews?.(data);
+      renderRecentStats(data);
+      fillCalendar?.(data);
+    }));
   }
 
   initHomePage().then(layoutController(signal));

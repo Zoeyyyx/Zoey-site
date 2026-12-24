@@ -72,27 +72,27 @@ function renderStats({ notes, posts, gallery, music }) {
     <article class="paper content-card admin-stat-card">
       <p class="section-label">Notes</p>
       <h2>${notes.length}</h2>
-      <p>碎碎念总数</p>
+      <p>碎碎念</p>
     </article>
     <article class="paper content-card admin-stat-card">
       <p class="section-label">Posts</p>
       <h2>${posts.length}</h2>
-      <p>文章总数</p>
+      <p>文章</p>
     </article>
     <article class="paper content-card admin-stat-card">
       <p class="section-label">Gallery</p>
       <h2>${gallery.length}</h2>
-      <p>视觉作品总数</p>
+      <p>视觉</p>
     </article>
     <article class="paper content-card admin-stat-card">
       <p class="section-label">Music</p>
       <h2>${music.length}</h2>
-      <p>音乐条目总数</p>
+      <p>音乐</p>
     </article>
     <article class="paper content-card admin-stat-card">
       <p class="section-label">Drafts</p>
       <h2>${draftCount}</h2>
-      <p>草稿总数</p>
+      <p>草稿</p>
     </article>
   `;
 }
@@ -112,15 +112,10 @@ function renderHeroPreview(url, source = "default") {
   }
 
   const previewUrl = url || DEFAULT_HERO_PATH;
-  const sourceLabel =
-    source === "remote"
-      ? "当前使用 site_settings 中的后台封面"
-      : "当前使用本地默认封面（回退）";
-
   heroCoverPreview.innerHTML = `
     <figure class="admin-hero-preview-media">
       <img src="${previewUrl}" alt="首页封面预览">
-      <figcaption>${sourceLabel}</figcaption>
+
     </figure>
   `;
 }
@@ -212,13 +207,7 @@ async function loadHeroSetting() {
     } else {
       renderHeroPreview("", "default");
       setActiveUrl("", "default");
-      renderStatusItems([
-        {
-          type: "error",
-          title: "当前回退到本地默认图",
-          message: "原因：site_settings 中不存在 home_hero，或 value 里没有 image_url。"
-        }
-      ]);
+      renderStatusItems([]);
     }
   } catch (error) {
     renderHeroPreview("", "default");

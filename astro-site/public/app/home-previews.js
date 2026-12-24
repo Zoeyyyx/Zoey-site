@@ -100,15 +100,21 @@ function animateNotes(layer, rows, nextNote, signal) {
     }
     frame = requestAnimationFrame(tick);
   }
+  let visible = false;
   function sync() {
     cancelAnimationFrame(frame);
     boost = 0;
-    if (layer.inert || document.hidden || signal.aborted || reduced.matches) return;
+    if (!visible || layer.inert || document.hidden || signal.aborted || reduced.matches) return;
     last = performance.now();
     frame = requestAnimationFrame(tick);
   }
   const observer = new ResizeObserver(measure);
   observer.observe(layer);
+  const viewport = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  });
+  viewport.observe(layer);
   document.fonts.addEventListener("loadingdone", measure, {signal});
   measure();
   layer.addEventListener("wheel", event => {
@@ -122,6 +128,7 @@ function animateNotes(layer, rows, nextNote, signal) {
   document.addEventListener("visibilitychange", sync, {signal});
   reduced.addEventListener("change", sync, {signal});
   signal.addEventListener("abort", () => {
+    viewport.disconnect();
     observer.disconnect();
     cancelAnimationFrame(frame);
   }, {once:true});
@@ -154,13 +161,25 @@ export function mountPreviews(root, signal) {
     clearTimeout(restTimer);
     pending = null;
   }
+  let content;
   function activate(link) {
     cancel();
     active?.classList.remove("is-preview");
     if (link !== active) anchor = history.at(-1);
     active = link;
     active?.classList.add("is-preview");
-    const next = layers.get(link?.dataset.iconKey) || wall;
+    const key = link?.dataset.iconKey;
+    if (content && key && !layers.has(key)) {
+      const layer = renderers[key]?.(content, signal);
+      if (layer) {
+        layer.inert = true;
+        stage.append(layer);
+        // Start the transition from the hidden state on first visit.
+        layer.getBoundingClientRect();
+        layers.set(key, layer);
+      }
+    }
+    const next = layers.get(key) || wall;
     if (current === next) return;
     current.inert = true;
     current.dispatchEvent(new Event("previewchange"));
@@ -236,13 +255,7 @@ export function mountPreviews(root, signal) {
   }, {once:true});
 
   return data => {
-    for (const [key, render] of Object.entries(renderers)) {
-      const layer = render(data, signal);
-      if (!layer) continue;
-      layer.inert = true;
-      stage.append(layer);
-      layers.set(key, layer);
-    }
+    content = data;
     if (active) activate(active);
   };
 }

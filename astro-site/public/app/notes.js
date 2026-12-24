@@ -1,3 +1,4 @@
+import { published } from "./published.js";
 import { listPublishedNotes } from "../js/services/notes-service.js";
 import { ensureArray, escapeHtml, plainTextExcerpt, stripHtml } from "../js/lib/utils.js";
 
@@ -1249,7 +1250,7 @@ export function mountNotes(signal) {
     initEvents();
 
     try {
-      const notes = await listPublishedNotes();
+      const notes = await published(listPublishedNotes);
       if (signal.aborted) return;
       state.notes = normalizeNotes(notes);
       renderAll();

@@ -1,3 +1,7 @@
+import {setupLibrary,filtered,fillTrack,syncTrack} from './discography.js';
+import {meta} from './catalog.js';
+import {iconize} from '../components/admin-nav.js';
+let library;
 import { bootstrapAdminPage, defaultMeta, renderAdminList, setAdminNotice } from "./shared.js";
 import { normalizeTagsInput, slugify, tagsToInput } from "../lib/utils.js";
 import {
@@ -102,6 +106,7 @@ function toDatetimeLocal(value) {
 
 function resetItemForm() {
   itemForm?.reset();
+  fillTrack(null,backgroundRecords);
   itemForm.elements.id.value = "";
   itemForm.elements.cover_image_url.value = "";
   itemForm.elements.audio_url.value = "";
@@ -119,7 +124,7 @@ function resetReviewForm() {
   activeCandidates = [];
   selectedCandidate = null;
   renderCandidateList();
-  setAutofillStatus("粘贴后不会自动联网，只有点击“自动识别”才搜索候选。");
+  setAutofillStatus("");
 }
 
 function resetBackgroundForm() {
@@ -144,6 +149,7 @@ function populateItemForm(record) {
   itemForm.elements.description.value = record.description || "";
   itemForm.elements.lyrics_or_notes.value = record.lyrics_or_notes || "";
   itemForm.elements.is_published.checked = Boolean(record.is_published);
+  fillTrack(record,backgroundRecords);
   activeItemId = record.id;
 }
 
@@ -194,6 +200,8 @@ function populateBackgroundForm(record) {
     return;
   }
 
+  backgroundForm.elements.audio_file.value="";
+  backgroundForm.elements.audio_file.dispatchEvent(new Event("studio:reset"));
   backgroundForm.elements.id.value = record.id || "";
   backgroundForm.elements.title.value = record.title || "";
   backgroundForm.elements.artist.value = record.artist || "";
@@ -207,6 +215,7 @@ function populateBackgroundForm(record) {
 
 function setMode(mode) {
   console.log("[admin] switch view", mode === "reviews" ? "music-reviews" : mode === "background" ? "background-music" : "music-items");
+  if(activeMode!==mode)setAdminNotice("");
   activeMode = mode;
   syncMusicNavigationState(mode);
   const isReviewMode = mode === "reviews";
@@ -218,22 +227,39 @@ function setMode(mode) {
     return;
   }
 
-  itemPanel.hidden = isReviewMode || isBackgroundMode;
+  const albums=mode==="album";
+  document.querySelector("#albumPanel").hidden=!albums;
+  document.querySelector("#albumMode").classList.toggle("is-active",albums);
+  document.querySelector("#trackFilter").hidden=mode!=="items";
+  itemPanel.hidden = mode!=="items";
   backgroundPanel.hidden = !isBackgroundMode;
   reviewPanel.hidden = !isReviewMode;
-  itemModeButton?.classList.toggle("is-active", !isReviewMode && !isBackgroundMode);
+  itemModeButton?.classList.toggle("is-active", mode==="items");
   backgroundModeButton?.classList.toggle("is-active", isBackgroundMode);
   reviewModeButton?.classList.toggle("is-active", isReviewMode);
 
   if (newButton) {
-    newButton.textContent = isReviewMode ? "新建乐评" : isBackgroundMode ? "新建背景音乐" : "新建音乐条目";
+    iconize(newButton,"plus",isReviewMode?"新建乐评":isBackgroundMode?"新建背景音乐":albums?"新建专辑":"新建曲目");
   }
 
   refreshList();
 }
 
 function refreshList() {
-  const records = activeMode === "reviews" ? reviewRecords : activeMode === "background" ? backgroundRecords : itemRecords;
+  if(activeMode==="album"){
+    const names=[...new Set(itemRecords.map(row=>meta("music:"+row.id).album).filter(Boolean))];
+    renderAdminList(listRoot,names.map((title,index)=>({id:String(index),title})),null,
+      item=>itemRecords.filter(row=>meta("music:"+row.id).album===item.title).length+" 首");
+    listRoot.querySelectorAll("[data-record-id]").forEach(button=>{
+      button.querySelector("small").remove();
+      button.onclick=()=>{
+        library.open(names[Number(button.dataset.recordId)]);
+        for(const other of listRoot.children)other.classList.toggle("is-active",button===other);
+      };
+    });
+    return;
+  }
+  const records = activeMode === "reviews" ? reviewRecords : activeMode === "background" ? backgroundRecords : filtered(itemRecords);
   const activeId = activeMode === "reviews" ? activeReviewId : activeMode === "background" ? activeBackgroundId : activeItemId;
   const renderMeta =
     activeMode === "reviews"
@@ -292,6 +318,11 @@ async function loadReviewRecords(selectId) {
 
 async function loadBackgroundRecords(selectId) {
   backgroundRecords = await listAdminBackgroundMusicTracks();
+  if(itemForm.elements.audio_url.value){
+    const bg=itemForm.elements.background;
+    bg.checked=backgroundRecords.some(b=>b.audio_url===itemForm.elements.audio_url.value&&b.is_published);
+    bg.dataset.before=bg.checked?"on":"off";
+  }
   if (selectId) {
     const target = backgroundRecords.find((record) => record.id === selectId);
     if (target) {
@@ -438,6 +469,7 @@ function bindModeControls() {
   });
 
   newButton?.addEventListener("click", () => {
+    if(activeMode==="album")return library.open();
     if (activeMode === "reviews") {
       resetReviewForm();
     } else if (activeMode === "background") {
@@ -457,6 +489,7 @@ function bindItemForm() {
 
     try {
       await deleteMusicItem(activeItemId);
+      meta("music:"+activeItemId,null);
       setAdminNotice("音乐条目已删除。", "success");
       resetItemForm();
       await loadItemRecords();
@@ -468,8 +501,13 @@ function bindItemForm() {
 
   itemForm?.addEventListener("submit", async (event) => {
     event.preventDefault();
-
+    const button=itemForm.querySelector("[type=submit]");
+    if(button.disabled)return;
+    const locked=[...document.querySelectorAll("button,input,select,textarea")].filter(el=>!el.disabled);
+    locked.forEach(el=>el.disabled=true);
     try {
+      const inputs=itemForm.elements;
+      if(inputs.background.checked&&!inputs.audio_url.value&&!inputs.audio_file.files.length)throw Error("请先上传音频。");
       let coverImageUrl = itemForm.elements.cover_image_url.value.trim();
       let audioUrl = itemForm.elements.audio_url.value.trim();
       const coverFile = itemForm.elements.cover_file.files?.[0];
@@ -510,13 +548,23 @@ function bindItemForm() {
         is_published: itemForm.elements.is_published.checked
       };
 
+      const f=itemForm.elements;
+      if(f.background.checked&&!audioUrl)throw Error("请先上传音频。");
+      const previous=f.audio_url.value;
       const record = await saveMusicItem(payload);
+      f.id.value=record.id;f.audio_url.value=audioUrl;f.cover_image_url.value=coverImageUrl;
+      f.audio_file.value=f.cover_file.value="";
+      try{
+        await syncTrack(record,previous,{album:f.album.value.trim(),original:f.original.checked,source:f.source.value.trim()},f.background.checked);
+        await loadBackgroundRecords();
+      }catch(err){throw Error("曲目已保存，请核对本机分组及背景队列。"+err.message)}
       setAdminNotice("音乐条目已保存。", "success");
       await loadItemRecords(record.id);
       refreshList();
     } catch (error) {
       setAdminNotice(error.message || "保存失败，请检查权限配置。", "error");
     }
+    finally{locked.forEach(el=>el.disabled=false)}
   });
 }
 
@@ -717,6 +765,16 @@ async function initMusicAdminPage() {
     );
   }
 
+  library=setupLibrary({records:()=>itemRecords,refresh:refreshList,mode:setMode,
+    reload:async()=>{await loadItemRecords();resetItemForm();filtered(itemRecords)},
+    review:f=>{
+      resetReviewForm();setMode("reviews");
+      const r=reviewForm.elements;
+      r.title.value=r.song_name.value=f.title.value;
+      r.artist.value=f.artist.value;r.album.value=f.album.value;
+      r.quick_music_input.value=f.source.value||f.title.value;
+      if(/^https?:/.test(f.source.value)){r.netease_url.value=f.source.value;syncNeteaseIdsFromUrl()}
+    }});
   bindModeControls();
   bindItemForm();
   bindBackgroundForm();

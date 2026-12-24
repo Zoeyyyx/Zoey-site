@@ -1,3 +1,4 @@
+import {localTime,article,illustrations,editArticle} from './writing.js';
 import { bootstrapAdminPage, defaultMeta, renderAdminList, setAdminNotice } from "./shared.js";
 import { deletePost, listAdminPosts, savePost } from "../services/posts-service.js";
 import { STORAGE_BUCKETS, uploadPublicAsset } from "../services/storage.js";
@@ -12,6 +13,8 @@ let activeId = null;
 
 function resetForm() {
   form?.reset();
+  editArticle("");
+  form.elements.publish_date.value = localTime();
   form.elements.id.value = "";
   form.elements.cover_image_url.value = "";
   activeId = null;
@@ -22,14 +25,16 @@ function populateForm(record) {
     return;
   }
 
+  form.elements.cover_file.value = "";
+  form.elements.cover_file.dispatchEvent(new Event("studio:reset"));
   form.elements.id.value = record.id || "";
   form.elements.slug.value = record.slug || "";
   form.elements.title.value = record.title || "";
   form.elements.summary.value = record.summary || "";
   form.elements.category.value = record.category || "";
-  form.elements.publish_date.value = (record.publish_date || "").slice(0, 16);
+  form.elements.publish_date.value = localTime(record.publish_date);
   form.elements.cover_image_url.value = record.cover_image_url || "";
-  form.elements.content_html.value = record.content_html || "";
+  form.elements.content_html.value = editArticle(record.content_html || "");
   form.elements.is_published.checked = Boolean(record.is_published);
   form.elements.featured.checked = Boolean(record.featured);
   activeId = record.id;
@@ -67,6 +72,8 @@ async function initPostsAdminPage() {
     return;
   }
 
+  illustrations(form);
+  resetForm();
   try {
     await loadRecords();
   } catch (error) {
@@ -125,11 +132,11 @@ async function initPostsAdminPage() {
         id: form.elements.id.value || undefined,
         slug: slugify(form.elements.slug.value || form.elements.title.value),
         title: form.elements.title.value.trim(),
-        summary: form.elements.summary.value.trim(),
+        summary: form.elements.summary.value.trim() || article(form.elements.content_html.value).replace(/<[^>]*>/g,"").trim().slice(0,100),
         category: form.elements.category.value.trim(),
         publish_date: form.elements.publish_date.value ? new Date(form.elements.publish_date.value).toISOString() : new Date().toISOString(),
         cover_image_url: coverImageUrl || null,
-        content_html: form.elements.content_html.value.trim(),
+        content_html: article(form.elements.content_html.value),
         is_published: form.elements.is_published.checked,
         featured: form.elements.featured.checked
       };

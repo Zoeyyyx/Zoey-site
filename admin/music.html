@@ -3,17 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>音乐管理 | Zoey</title>
+  <title>音乐 | Zoey</title>
   <meta name="description" content="Zoey Site 音乐内容管理。">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=20260531-admin-ux">
   <link rel="icon" sizes="any" href="../assets/brand/zoey-v2.2.ico" />
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/zoey-v2.2-32.png" />
   <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/brand/zoey-v2.2.svg" />
   <link rel="apple-touch-icon" sizes="192x192" href="../assets/brand/zoey-v2.2-192.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="../assets/brand/zoey-v2.2-512.png" />
+  <link rel="stylesheet" href="../css/studio.css">
 </head>
 <body data-page="admin" data-admin-page="music">
   <div class="page-shell page-shell-wide">
@@ -31,43 +28,60 @@
         <button class="admin-secondary-button" id="adminSignOut" type="button">退出</button>
       </div>
     </header>
-
     <main class="subpage-main admin-main">
       <section class="page-titlebar">
         <div>
-          <p class="section-label">Admin / Music</p>
-          <h1>音乐管理</h1>
+          <h1>音乐</h1>
         </div>
         <div class="admin-titlebar-actions">
-          <div class="admin-mode-switch" aria-label="音乐管理模式">
-            <button class="admin-secondary-button is-active" id="musicItemsMode" data-admin-view="music-items" type="button">音乐条目</button>
+          <div class="admin-mode-switch" aria-label="音乐模式">
+            <button class="admin-secondary-button is-active" id="musicItemsMode" data-admin-view="music-items" type="button">曲目</button>
+            <button type="button" id="albumMode">专辑</button>
             <button class="admin-secondary-button" id="backgroundMusicMode" data-admin-view="background-music" type="button">背景音乐</button>
             <button class="admin-secondary-button" id="musicReviewsMode" data-admin-view="music-reviews" type="button">乐评</button>
           </div>
-          <button class="admin-primary-button" id="createNewRecord" type="button">新建音乐条目</button>
+          <button class="admin-primary-button" id="createNewRecord" type="button">新建曲目</button>
         </div>
       </section>
-
       <p class="admin-notice" id="adminNotice" hidden></p>
-
       <section class="admin-crud-layout">
         <aside class="paper admin-list-panel">
-          <p class="section-label">音乐列表</p>
-          <div class="admin-record-list" id="adminRecordList" aria-live="polite"></div>
+          <select id="trackFilter" aria-label="曲目分组"></select><div class="admin-record-list" id="adminRecordList" aria-live="polite"></div>
         </aside>
-
+        <section class="admin-editor-panel" id="albumPanel" hidden>
+          <form class="admin-form" id="albumForm">
+            <div class="admin-form-grid">
+              <label class="admin-field">专辑名<input required name="album"></label>
+              <label class="admin-field">音乐人<input name="artist"></label>
+              <label class="admin-field">发行日期<input type="datetime-local" name="publish_date"></label>
+              <label class="admin-field">封面<input type="file" accept="image/*" name="cover_file"></label>
+              <label class="admin-field admin-field-wide">添加曲目<input name="files_input" type="file" accept="audio/*" multiple></label>
+            </div>
+            <div id="tracks"></div>
+            <div class="admin-checkbox-row">
+              <label class="admin-checkbox"><input type="checkbox" name="original">原创</label>
+              <label class="admin-checkbox"><input type="checkbox" name="is_published">立即发布</label>
+            </div>
+            <div class="admin-form-actions"><button class="admin-primary-button" type="submit">保存专辑</button></div>
+          </form>
+        </section>
         <section class="paper admin-editor-panel" id="musicItemPanel">
           <form class="admin-form" id="adminEditorForm">
             <input type="hidden" name="id">
             <input type="hidden" name="cover_image_url">
             <input type="hidden" name="audio_url">
+            <div class="tool-row">
+              <input name="source" aria-label="网易云分享" placeholder="粘贴网易云分享文字、链接或截图">
+              <input type="file" id="shot" accept="image/*" hidden>
+              <button type="button" id="scan"></button>
+            </div>
             <div class="admin-form-grid">
               <label class="admin-field">
                 <span>标题</span>
                 <input type="text" name="title" required>
               </label>
               <label class="admin-field">
-                <span>作者</span>
+                <span>音乐人</span>
                 <input type="text" name="artist">
               </label>
               <label class="admin-field">
@@ -75,47 +89,47 @@
                 <input type="datetime-local" name="publish_date">
               </label>
               <label class="admin-field">
-                <span>排序</span>
-                <input type="number" name="sort_order" placeholder="可为空">
-              </label>
-              <label class="admin-field admin-field-wide">
+                <span>专辑</span><input name="album" list="albums"><datalist id="albums"></datalist></label>
+              <label class="admin-field">
                 <span>封面上传</span>
                 <input type="file" name="cover_file" accept="image/*">
               </label>
-              <label class="admin-field admin-field-wide">
+              <label class="admin-field">
                 <span>音频上传</span>
                 <input type="file" name="audio_file" accept="audio/*">
               </label>
-              <label class="admin-field admin-field-wide">
+              <details><summary>更多</summary><label class="admin-field">排序<input type="number" name="sort_order"></label><label class="admin-field">
                 <span>说明</span>
                 <textarea name="description" rows="6"></textarea>
               </label>
               <label class="admin-field admin-field-wide">
                 <span>歌词 / 备注</span>
-                <textarea name="lyrics_or_notes" rows="10"></textarea>
+                <textarea name="lyrics_or_notes" rows="4"></textarea>
               </label>
+              </details>
             </div>
+            <div class="admin-checkbox-row">
+            <label class="admin-checkbox"><input type="checkbox" name="original">原创</label>
+            <label class="admin-checkbox"><input type="checkbox" name="background">背景音乐</label>
             <label class="admin-checkbox">
               <input type="checkbox" name="is_published">
               <span>立即发布</span>
             </label>
-            <div class="admin-form-actions">
+            </div>
+            <div class="admin-form-actions"><button type="button" id="writeReview">写乐评</button>
               <button class="admin-primary-button" type="submit">保存</button>
               <button class="admin-danger-button" id="deleteRecord" type="button">删除</button>
             </div>
           </form>
         </section>
-
         <section class="paper admin-editor-panel" id="backgroundMusicPanel" data-admin-panel="background-music" hidden>
           <form class="admin-form" id="backgroundMusicForm">
             <input type="hidden" name="id">
             <input type="hidden" name="audio_url">
             <div class="admin-settings-head">
               <div>
-                <p class="section-label">Background Queue</p>
-                <h2>浮窗背景音乐</h2>
+                <h2>背景音乐</h2>
               </div>
-              <p>这里只放网站左下角播放器的背景音乐队列，不会混入“音乐条目”和你的个人创作音乐。</p>
             </div>
             <div class="admin-form-grid">
               <label class="admin-field">
@@ -137,11 +151,10 @@
               <label class="admin-field admin-field-wide">
                 <span>背景音频上传</span>
                 <input type="file" name="audio_file" accept="audio/*">
-                <small class="admin-field-note">建议放环境音乐、氛围采样或站点背景歌，不放个人作品成品。</small>
               </label>
               <label class="admin-field admin-field-wide">
                 <span>歌词 / 一行提示</span>
-                <textarea name="lyrics_or_notes" rows="8" placeholder="每行一句，浮窗会按播放进度切换。"></textarea>
+                <textarea name="lyrics_or_notes" rows="8" placeholder=""></textarea>
               </label>
             </div>
             <label class="admin-checkbox">
@@ -154,31 +167,24 @@
             </div>
           </form>
         </section>
-
         <section class="paper admin-editor-panel" id="musicReviewPanel" data-admin-panel="music-reviews" hidden>
           <form class="admin-form" id="musicReviewForm">
             <input type="hidden" name="id">
             <section class="admin-quick-review-card">
               <div class="admin-settings-head">
                 <div>
-                  <p class="section-label">Quick Review</p>
-                  <h2>快速乐评录入</h2>
+                  <h2>乐评</h2>
                 </div>
-                <p>粘贴歌名、歌手或网易云链接，点击自动识别后选择候选；也可以不选候选，直接保存短评。</p>
               </div>
-
               <label class="admin-field admin-field-wide">
                 <span>歌曲信息</span>
-                <textarea name="quick_music_input" rows="4" placeholder="粘贴歌名 / 歌手 / 网易云链接，例如：&#10;잭 케루악 (feat. 양희은)&#10;Jack Kerouac (feat. Yang Hee Eun)"></textarea>
+                <textarea name="quick_music_input" rows="4" placeholder="歌名、歌手或网易云链接"></textarea>
               </label>
-
               <div class="admin-form-actions">
                 <button class="admin-secondary-button" id="autoRecognizeMusicBtn" type="button">自动识别</button>
-                <small class="admin-field-note" id="musicAutofillStatus">粘贴后不会自动联网，只有点击“自动识别”才搜索候选。</small>
+                <small class="admin-field-note" id="musicAutofillStatus"></small>
               </div>
-
               <div class="admin-music-candidates" id="musicCandidates" aria-live="polite"></div>
-
               <div class="admin-form-grid">
                 <label class="admin-field admin-field-wide">
                   <span>短评</span>
@@ -193,19 +199,16 @@
                   <input type="number" name="quick_rating" min="0" max="10" step="0.1" placeholder="0 - 10">
                 </label>
               </div>
-
               <div class="admin-checkbox-row">
                 <label class="admin-checkbox">
                   <input type="checkbox" name="quick_is_published" checked>
                   <span>立即发布</span>
                 </label>
               </div>
-
               <div class="admin-form-actions">
                 <button class="admin-primary-button" id="quickSaveMusicReviewBtn" type="submit">保存乐评</button>
               </div>
             </section>
-
             <details class="admin-advanced-editor">
               <summary>高级编辑</summary>
               <div class="admin-form-grid">
@@ -244,7 +247,6 @@
               <label class="admin-field admin-field-wide">
                 <span>网易云链接</span>
                 <input type="url" name="netease_url" placeholder="https://music.163.com/#/song?id=...">
-                <small class="admin-field-note">只解析 song / playlist ID，用网易云官方外链播放器，不解析真实音频地址。</small>
               </label>
               <label class="admin-field">
                 <span>歌曲 ID</span>
@@ -320,7 +322,6 @@
       </section>
     </main>
   </div>
-
   <script src="../js/lib/runtime-config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script type="module" src="../js/admin/music.js"></script>

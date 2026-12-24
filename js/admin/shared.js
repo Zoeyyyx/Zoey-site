@@ -1,9 +1,11 @@
-import { initAdminNavigation } from "../components/admin-nav.js";
+import {catalog} from './catalog.js';
+import { initAdminNavigation, uploadControls } from "../components/admin-nav.js";
 import { requireAdminSession, signOutCurrentUser } from "../lib/auth.js";
 import { escapeHtml, formatDate, formatDateTime, plainTextExcerpt } from "../lib/utils.js";
 
 export async function bootstrapAdminPage() {
   initAdminNavigation();
+  uploadControls();
   bindSignOut();
   const session = await requireAdminSession({ loginPath: "login.html" });
 
@@ -12,6 +14,7 @@ export async function bootstrapAdminPage() {
     userNode.textContent = session.user.email;
   }
 
+  if(session?.user)catalog(session.user);
   return session;
 }
 
@@ -51,7 +54,7 @@ export function renderAdminList(root, items, activeId, renderMeta) {
   }
 
   if (!items.length) {
-    root.innerHTML = '<p class="admin-empty">这里还没有内容。先点击右上角的新建按钮。</p>';
+    root.innerHTML = '<p class="admin-empty">暂无内容</p>';
     return;
   }
 
@@ -60,7 +63,7 @@ export function renderAdminList(root, items, activeId, renderMeta) {
       <button class="admin-record-item${item.id === activeId ? " is-active" : ""}" type="button" data-record-id="${escapeHtml(item.id)}" aria-pressed="${item.id === activeId ? "true" : "false"}">
         <strong>${escapeHtml(item.title || item.slug || "未命名内容")}</strong>
         <span>${escapeHtml(renderMeta(item))}</span>
-        <small>${item.is_published ? "已发布" : "草稿"}</small>
+        <small class="${item.is_published ? "live" : ""}" title="${item.is_published ? "已发布" : "草稿"}">${item.is_published ? "已发布" : "草稿"}</small>
       </button>
     `)
     .join("");

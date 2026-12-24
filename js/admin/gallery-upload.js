@@ -106,7 +106,7 @@ async function saveOne(batch, job, album, report) {
       }
     }
     await insertPhoto({
-      id, album_id: album.id, album_position: position, category: "photo",
+      id, album_id: album.id, album_position: position, category: album.category,
       title: photo.file.name.replace(/\.[^.]+$/, ""), description: "",
       creation_date: captureDate(photo, album.creation_date), is_published: false,
       image_url: job.display, thumbnail_url: job.thumb

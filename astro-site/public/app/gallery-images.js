@@ -16,6 +16,8 @@ export function imagePath(value) {
 }
 
 let refreshing;
+const thumbs = new Map();
+
 
 async function download(path, signal) {
   const client = getSupabaseClient();
@@ -23,6 +25,9 @@ async function download(path, signal) {
   if (sessionError) throw sessionError;
   signal.throwIfAborted();
 
+  const reusable = !session && path.includes('/thumb.');
+  const cached = reusable && thumbs.get(path);
+  if (cached && Date.now() - cached.time < 60000) return URL.createObjectURL(cached.blob);
   const bucket = client.storage.from('gallery-media');
   const read = () => bucket.download(path, {}, { cache: 'no-store', signal });
   let { data, error } = await read();
@@ -42,6 +47,10 @@ async function download(path, signal) {
   }
   signal.throwIfAborted();
   if (error || !data?.size) throw new Error('图片读取失败');
+  if (reusable) {
+    if (thumbs.size >= 28) thumbs.delete(thumbs.keys().next().value);
+    thumbs.set(path, {blob:data, time:Date.now()});
+  }
   return URL.createObjectURL(data);
 }
 

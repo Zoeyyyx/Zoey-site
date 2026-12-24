@@ -3,18 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>视觉管理 | Zoey</title>
+  <title>视觉 | Zoey</title>
   <meta name="description" content="Zoey Site 视觉作品管理。">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=20260531-admin-ux">
   <link rel="stylesheet" href="../css/admin-gallery.css">
   <link rel="icon" sizes="any" href="../assets/brand/zoey-v2.2.ico" />
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/zoey-v2.2-32.png" />
   <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/brand/zoey-v2.2.svg" />
   <link rel="apple-touch-icon" sizes="192x192" href="../assets/brand/zoey-v2.2-192.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="../assets/brand/zoey-v2.2-512.png" />
+  <link rel="stylesheet" href="../css/studio.css">
 </head>
 <body data-page="admin" data-admin-page="gallery">
   <div class="page-shell page-shell-wide">
@@ -32,62 +29,52 @@
         <button class="admin-secondary-button" id="adminSignOut" type="button">退出</button>
       </div>
     </header>
-
     <main class="subpage-main admin-main gallery-admin">
       <section class="gallery-heading">
-        <h1 id="galleryHeading" tabindex="-1">视觉管理</h1>
+        <h1 id="galleryHeading" tabindex="-1">视觉</h1>
         <div class="gallery-actions" id="galleryActions" hidden>
-          <button class="admin-primary-button" type="button" data-action="new-album">新建画册</button>
-          <button class="admin-secondary-button" type="button" data-action="import-photos">导入摄影文件夹</button>
-          <button class="admin-secondary-button" type="button" data-action="new-drawing">添加绘画</button>
+          <div class="admin-mode-switch" aria-label="视觉分类">
+            <button type="button" data-tab="albums">系列 <span id="albumCount"></span></button>
+            <button type="button" data-tab="items">单件作品 <span id="itemCount"></span></button>
+          </div>
+          <button type="button" data-action="import-photos">导入文件夹</button>
+          <button class="admin-primary-button" type="button" data-action="new-album">新建系列</button>
+          <button class="admin-primary-button" type="button" data-action="new-drawing" hidden>新建作品</button>
         </div>
-        <button class="admin-secondary-button" id="galleryBack" type="button" data-action="back" hidden>返回画册列表</button>
       </section>
-
       <p class="admin-notice" id="adminNotice" role="status" aria-live="polite">正在验证管理员身份…</p>
-
-      <section id="galleryIndex" hidden>
-        <div class="gallery-tabs" aria-label="视觉管理视图">
-          <button type="button" data-tab="albums" aria-pressed="true">画册 <span id="albumCount">—</span></button>
-          <button type="button" data-tab="items" aria-pressed="false">未归类作品 <span id="itemCount">—</span></button>
-        </div>
+      <section id="galleryIndex" class="admin-crud-layout" hidden>
+        <aside class="admin-list-panel">
         <div id="albumPanel">
           <div class="gallery-filters">
-            <label>分类
-              <select id="albumCategory">
+            <select id="albumCategory" aria-label="分类">
                 <option value="">全部分类</option>
                 <option value="photo">摄影</option>
-                <option value="drawing">绘画</option>
+                <option value="drawing">绘画</option><option value="design">设计</option><option value="sketch">手稿</option>
               </select>
-            </label>
-            <label>状态
-              <select id="albumStatus">
+              <select id="albumStatus" aria-label="状态">
                 <option value="">全部状态</option>
                 <option value="draft">草稿</option>
                 <option value="published">已发布</option>
               </select>
-            </label>
-            <label class="gallery-search">标题
-              <input id="albumSearch" type="search" placeholder="搜索画册标题">
-            </label>
+            <input id="albumSearch" type="search" placeholder="搜索系列" aria-label="搜索系列">
           </div>
-          <div id="albumList" aria-live="polite"></div>
+          <div class="admin-record-list" id="albumList" aria-live="polite"></div>
         </div>
         <div id="itemPanel" hidden>
           <div class="gallery-filters">
-            <label>筛选
-              <select id="itemFilter">
+            <select id="itemFilter" aria-label="作品分类">
                 <option value="">全部作品</option>
                 <option value="photo">摄影</option>
-                <option value="drawing">绘画</option>
+                <option value="drawing">绘画</option><option value="design">设计</option><option value="sketch">手稿</option>
                 <option value="missing">缺少图片</option>
               </select>
-            </label>
+            <input id="itemSearch" type="search" placeholder="搜索作品" aria-label="搜索作品">
           </div>
-          <div id="itemList" aria-live="polite"></div>
+          <div class="admin-record-list" id="itemList" aria-live="polite"></div>
         </div>
-      </section>
-
+        </aside>
+        <div class="admin-editor-panel">
       <form class="gallery-editor" id="albumForm" hidden>
         <div class="gallery-editor-main">
           <section class="gallery-panel">
@@ -97,15 +84,20 @@
               <label>分类
                 <select name="category" required>
                   <option value="photo">摄影</option>
-                  <option value="drawing">绘画</option>
+                  <option value="drawing">绘画</option><option value="design">设计</option><option value="sketch">手稿</option>
                 </select>
               </label>
-              <label>系列名称 <input name="series_name"></label>
-              <label>系列编号 <input name="series_number" placeholder="如 01"></label>
               <label>创作日期 <input name="creation_date" type="date"></label>
               <label>创作地点 <input name="location"></label>
+              <details class="gallery-wide">
+                <summary>系列与说明</summary>
+                <div class="gallery-fields">
+              <label>系列名称 <input name="series_name"></label>
+              <label>系列编号 <input name="series_number" placeholder="如 01"></label>
               <label class="gallery-wide">简短说明 <textarea name="description" rows="2"></textarea></label>
               <label class="gallery-wide">创作随笔 <textarea name="essay" rows="5"></textarea></label>
+                </div>
+              </details>
             </div>
             <p id="photoDuplicateAlbum" class="photo-message" role="status"></p>
           </section>
@@ -130,11 +122,11 @@
             <div id="photoImport" class="photo-import">
               <div class="photo-import-toolbar">
                 <div class="gallery-actions">
-                  <button type="button" class="admin-secondary-button" id="pickPhotoDirectory">选择文件夹</button>
-                  <button type="button" class="admin-secondary-button" id="pickPhotoFiles">选择多张照片</button>
+                  <button type="button" class="admin-secondary-button" id="syncDirectory" hidden>同步目录</button><button type="button" class="admin-secondary-button" id="pickPhotoDirectory">选择文件夹</button>
+                  <button type="button" class="admin-secondary-button" id="pickPhotoFiles">选择图片</button>
                   <button type="button" class="photo-text-button" id="cancelPhotoImport" hidden>取消导入</button>
                 </div>
-                <span id="photoDropHint">也可拖入照片</span>
+                <span id="photoDropHint">拖入图片或文件夹</span>
               </div>
               <input id="photoDirectoryInput" type="file" webkitdirectory multiple hidden>
               <input id="photoFilesInput" type="file" accept=".jpeg,.jpg,.png,.webp,image/jpeg,image/png,image/webp" multiple hidden>
@@ -204,19 +196,18 @@
         </div>
         <img id="photoPreviewImage" alt="">
       </dialog>
-
       <form class="gallery-panel gallery-item-editor" id="itemForm" hidden>
         <div class="gallery-fields">
           <label>标题 <input name="title" required></label>
           <label>分类
             <select name="category">
-              <option value="drawing">绘画</option>
+              <option value="drawing">绘画</option><option value="design">设计</option><option value="sketch">手稿</option>
               <option value="photo">摄影</option>
               <option value="misc">杂项</option>
             </select>
           </label>
           <label>发布日期 <input type="datetime-local" name="publish_date"></label>
-          <label>排序 <input type="number" name="sort_order" placeholder="可为空"></label>
+          <label>排序 <input type="number" name="sort_order" placeholder=""></label>
           <label class="gallery-wide">图片上传 <input type="file" name="image_file" accept="image/*"></label>
           <div class="gallery-wide" id="itemPreview"></div>
           <label class="gallery-wide">描述 <textarea name="description" rows="6"></textarea></label>
@@ -228,9 +219,10 @@
         </div>
         <p id="itemFeedback" class="gallery-feedback" role="status"></p>
       </form>
+        </div>
+      </section>
     </main>
   </div>
-
   <script src="../js/lib/runtime-config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script type="module" src="../js/admin/gallery.js"></script>

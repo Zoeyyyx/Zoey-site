@@ -22,7 +22,7 @@ export async function readPhotoDirectory(handle) {
         if (entry.name === "Exports") break;
       }
     }
-    if (!directory) throw new Error("没有找到直属的 Exports 文件夹。请选择成片目录。");
+    directory ??= handle;
   }
 
   const entries = [];
@@ -39,16 +39,16 @@ export function readFolderSelection(files) {
   const paths = files.map((file) => ({ file, parts: file.webkitRelativePath.split("/") }));
   const subdirectories = paths.filter(({ parts }) => parts.length > 2).map(({ parts }) => parts[1]);
   const subdirectory = subdirectories.includes("Exports") ? "Exports" : subdirectories.find((name) => exportsName.test(name));
-  if (!isExports && !subdirectory) throw new Error("没有找到包含文件的直属 Exports 文件夹。请选择成片目录。");
+
   const entries = paths
-    .filter(({ parts }) => isExports ? parts.length === 2 : parts.length === 3 && parts[1] === subdirectory)
+    .filter(({ parts }) => isExports || !subdirectory ? parts.length === 2 : parts.length === 3 && parts[1] === subdirectory)
     .map(({ file }) => file).filter((file) => isPhotoName(file.name));
   return { entries, folderName: isExports ? "" : folderName };
 }
 
 export function folderAlbumFields(name) {
   const match = /^(\d{4})(\d{2})(\d{2})_(.+)$/u.exec(name);
-  if (!match) return {};
+  if (!match) return { title: name };
   const [, year, month, day, theme] = match;
   const title = theme.trim();
   if (!title) return {};

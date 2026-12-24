@@ -18,7 +18,7 @@ body[data-page="home"] .home-page .home-hero {
   min-height: 460px;
   max-height: none;
 }
-body[data-page="home"] .home-page .hero-cover {height: 100%}
+body[data-page="home"] .home-page .hero-cover {height: 100%; opacity: 1}
 body[data-page="home"] .home-page .hero-content {top: 50%; gap: 0}
 body[data-page="home"] .home-page .hero-copy__title {
   font-size: clamp(56px, min(6.6vw, 10.8svh), 112px);

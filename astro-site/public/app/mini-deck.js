@@ -56,9 +56,9 @@ export async function mountMiniDeck(root, signal) {
     if (target || speed > .1) schedule(); else last = 0;
   }
   function progress() {
-    const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
+    const duration = Number.isFinite(audio.duration) ? audio.duration : player.track.duration || 0;
     range.max = duration || 1;
-    range.disabled = !duration;
+    range.disabled = Boolean(audio.error);
     range.value = audio.currentTime || 0;
     range.style.setProperty("--mini-progress", (duration ? audio.currentTime / duration * 100 : 0) + "%");
     elapsed.textContent = clock(audio.currentTime);
@@ -90,10 +90,10 @@ export async function mountMiniDeck(root, signal) {
   next.onclick = () => step(1);
   play.onclick = () => button.click();
   mute.onclick = () => { audio.muted = !audio.muted; };
-  range.oninput = () => { audio.currentTime = range.valueAsNumber; progress(); };
+  range.oninput = () => { player.seek(range.valueAsNumber / Number(range.max)); };
   volume.oninput = () => { audio.volume = volume.valueAsNumber; };
   prev.disabled = next.disabled = mute.disabled = volume.disabled = false;
-  for (const name of ["loadedmetadata", "durationchange", "play", "pause", "ended", "error", "loadstart"]) {
+  for (const name of ["trackchange", "loadedmetadata", "durationchange", "play", "pause", "ended", "error", "loadstart"]) {
     audio.addEventListener(name, paint, { signal });
   }
   audio.addEventListener("timeupdate", progress, { signal });

@@ -43,6 +43,7 @@ export async function mountPhotoWall(wall, signal) {
     if (target || velocity > .025) start(); else last = 0;
   }
 
+  let thumbnails;
   function measure() {
     const links = original.children;
     if (!links.length) return;
@@ -53,7 +54,10 @@ export async function mountPhotoWall(wall, signal) {
     while (track.children.length < copies) {
       const duplicate = original.cloneNode(true);
       duplicate.setAttribute("aria-hidden", "true");
-      for (const link of duplicate.children) link.tabIndex = -1;
+      for (const link of duplicate.children) {
+        link.tabIndex = -1;
+        thumbnails?.observe(link);
+      }
       track.append(duplicate);
     }
     settle();
@@ -142,27 +146,53 @@ export async function mountPhotoWall(wall, signal) {
     const works = albums.flatMap(album => album.works
       .filter(work => ["photo", "摄影"].includes(work.category || album.category))
       .map(work => ({ album, work }))).slice(0, maxPhotos);
-    const links = await Promise.all(works.map(async ({ album, work }) => {
+    if (signal.aborted) return;
+    const requested = new Set();
+    thumbnails = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting || requested.has(entry.target.dataset.wallIndex)) continue;
+        thumbnails.unobserve(entry.target);
+        requested.add(entry.target.dataset.wallIndex);
+        const index = Number(entry.target.dataset.wallIndex);
+        load(index);
+      }
+    }, { rootMargin: "130px 460px" });
+    signal.addEventListener("abort", () => thumbnails.disconnect(), {once:true});
+
+    async function load(index) {
+      const {work} = works[index];
+      const links = () => track.querySelectorAll('[data-wall-index="' + index + '"]');
+      try {
+        const url = await images.resolve(work.thumbnail_url);
+        const image = new Image();
+        image.src = url;
+        await image.decode();
+        if (signal.aborted) return;
+        for (const link of links()) {
+          link.style.aspectRatio = image.naturalWidth + "/" + image.naturalHeight;
+          link.firstElementChild.src = url;
+          link.firstElementChild.style.visibility = "visible";
+        }
+      } catch {
+        for (const link of links()) link.remove();
+      }
+    }
+
+    works.forEach(({album, work}, index) => {
+      if (!work.thumbnail_url || work.thumbnail_url === work.image_url) return;
+      const link = document.createElement("a");
+      link.href = "gallery.html?" + new URLSearchParams({ album: album.id, photo: work.id });
+      link.draggable = false;
+      link.dataset.wallIndex = index;
+      link.style.aspectRatio = "3/2";
       const img = new Image();
       img.alt = work.title || album.title || "摄影作品";
       img.draggable = false;
-      for (const path of new Set([work.thumbnail_url, work.image_url].filter(Boolean))) {
-        try {
-          img.src = await images.resolve(path);
-          await img.decode();
-          const link = document.createElement("a");
-          link.href = "gallery.html?" + new URLSearchParams({ album: album.id, photo: work.id });
-          link.draggable = false;
-          link.append(img);
-          return link;
-        } catch {
-          if (signal.aborted) return null;
-        }
-      }
-      return null;
-    }));
-    if (signal.aborted) return;
-    original.replaceChildren(...links.filter(Boolean));
+      img.style.visibility = "hidden";
+      link.append(img);
+      original.append(link);
+      thumbnails.observe(link);
+    });
     measure();
   } catch {
     // Keep the music controls available when the gallery connection is unavailable.

@@ -1,4 +1,5 @@
-import { bootstrapAdminPage, defaultMeta, renderAdminList, setAdminNotice, textPreview } from "./shared.js";
+import {localTime,tags,tidy} from './writing.js';
+import { bootstrapAdminPage, defaultMeta, renderAdminList, setAdminNotice } from "./shared.js";
 import { deleteNote, listAdminNotes, saveNote } from "../services/notes-service.js";
 import { getSupabaseClient } from "../lib/supabase-client.js";
 import { normalizeTagsInput, tagsToInput } from "../lib/utils.js";
@@ -14,6 +15,7 @@ let activeId = null;
 
 function resetForm() {
   form?.reset();
+  form.elements.publish_date.value = localTime();
   const idInput = form?.querySelector("[name='id']");
   if (idInput) {
     idInput.value = "";
@@ -28,7 +30,7 @@ function populateForm(record) {
 
   form.elements.id.value = record.id || "";
   form.elements.title.value = record.title || "";
-  form.elements.publish_date.value = (record.publish_date || "").slice(0, 16);
+  form.elements.publish_date.value = localTime(record.publish_date);
   form.elements.mood.value = record.mood || "";
   form.elements.tags.value = tagsToInput(record.tags);
   form.elements.order_index.value = record.order_index ?? "";
@@ -38,11 +40,12 @@ function populateForm(record) {
 }
 
 function refreshList() {
+  tags(form.elements.tags,records);
   renderAdminList(
     listRoot,
     records,
     activeId,
-    (item) => `${defaultMeta(item)} · ${textPreview(item.content)}`
+    defaultMeta
   );
 
   listRoot?.querySelectorAll("[data-record-id]").forEach((button) => {
@@ -74,6 +77,7 @@ async function initNotesAdminPage() {
     return;
   }
 
+  resetForm();
   try {
     await loadRecords();
   } catch (error) {
@@ -180,7 +184,7 @@ async function initNotesAdminPage() {
         mood: form.elements.mood.value.trim(),
         tags: normalizeTagsInput(form.elements.tags.value),
         order_index: form.elements.order_index.value,
-        content: form.elements.content.value.trim(),
+        content: tidy(form.elements.content.value),
         is_published: form.elements.is_published.checked
       };
 

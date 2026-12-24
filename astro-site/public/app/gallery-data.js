@@ -1,3 +1,4 @@
+import { published } from "./published.js";
 import { getSupabaseClient } from '../js/lib/supabase-client.js';
 import { isCurrentUserAdmin } from '../js/lib/auth.js';
 import { imagePath } from './gallery-images.js';
@@ -8,7 +9,7 @@ const bindings = ['navy', 'slate', 'teal', 'ochre', 'olive', 'linen'];
 async function pages(query, signal) {
   const rows = [];
   for (let first = 0; ; first += 500) {
-    const { data, error } = await query.range(first, first + 499).abortSignal(signal);
+    const { data, error } = await (signal ? query.range(first, first + 499).abortSignal(signal) : query.range(first, first + 499));
     if (error) throw error;
     rows.push(...data);
     if (data.length < 500) return rows;
@@ -33,6 +34,22 @@ function asAlbum(row, works, preview) {
 export async function loadAlbums(signal, { publishedOnly = false } = {}) {
   const params = new URLSearchParams(location.search);
   const preview = !publishedOnly && params.get('preview') === '1' && await isCurrentUserAdmin();
+  const [records, rows] = await (preview ? queryRows(true, signal) : published(publicRows));
+  signal.throwIfAborted();
+  return groupAlbums(records, rows, preview);
+}
+
+function publicRows() {
+  return queryRows(false);
+}
+
+export async function calendarPhotos() {
+  const [albums, rows] = await published(publicRows);
+  const titles = new Map(albums.map(album => [album.id, album.title]));
+  return rows.map(item => ({ ...item, albumTitle: titles.get(item.album_id) }));
+}
+
+function queryRows(preview, signal) {
   const db = getSupabaseClient();
   const albums = db.from('gallery_albums').select('*')
     .order('sort_order', { nullsFirst: false })
@@ -47,9 +64,13 @@ export async function loadAlbums(signal, { publishedOnly = false } = {}) {
     albums.eq('is_published', true);
     items.eq('is_published', true);
   }
-  const [records, rows] = await Promise.all([pages(albums, signal), pages(items, signal)]);
+  return Promise.all([pages(albums, signal), pages(items, signal)]);
+}
+
+function groupAlbums(records, rows, preview) {
   const groups = new Map();
-  for (const row of rows) {
+  for (const record of rows) {
+    const row = { ...record };
     row.image_url = imagePath(row.image_url);
     row.thumbnail_url = imagePath(row.thumbnail_url);
     if (!row.image_url && !row.thumbnail_url) continue;
