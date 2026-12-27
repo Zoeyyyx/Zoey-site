@@ -3,6 +3,7 @@ import { ClientRouter } from 'astro:transitions';
 import Header from '../components/Header.astro';
 import HeaderFonts from '../components/HeaderFonts.astro';
 import '../styles/navigation.css';
+import { commonStyles } from '../../scripts/styles.mjs';
 interface Props {
   title: string;
   description: string;
@@ -12,7 +13,7 @@ interface Props {
 }
 const { title, description, page, shell, active = page } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const styles = ['base', 'shared', 'layout', 'sidebar', 'components', 'header'];
+const styles = import.meta.env.PROD ? ['site-common'] : [...commonStyles];
 if (page === 'home') styles.push('home');
 if (page === 'notes') styles.push('pages/notes');
 if (['writing', 'writing-article', 'music'].includes(page)) styles.push('pages/writing');
