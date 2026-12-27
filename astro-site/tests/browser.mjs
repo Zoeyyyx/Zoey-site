@@ -145,6 +145,10 @@ async function capture(browser, width, route, suffix = "", noJS = false) {
       await page.waitForTimeout(400);
     }
     await page.evaluate(() => document.fonts.ready);
+    if (!noJS && /^(writing|post)\.html|^music\.html\?review=/.test(route)) {
+      assert.ok(await page.evaluate(() => Array.from(document.fonts).some(font =>
+        font.family.includes("FZPingXianYaSong") && font.status === "loaded")), name + " missing original typeface");
+    }
     assert.ok(info.overflow <= 0,name+" overflow");
     assert.ok(!info.clients || info.clients === 1,name+" duplicate client");
     if (admin(route)) assert.equal(info.path,base+route);

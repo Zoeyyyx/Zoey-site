@@ -4,7 +4,10 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 
 import { commonStyles } from './styles.mjs';
 
-const combined = commonStyles.map(name => readFileSync('dist/css/' + name + '.css', 'utf8')).join('\n');
+// A BOM inside a concatenated sheet invalidates the next selector or at-rule.
+const combined = commonStyles.map(name =>
+  readFileSync('dist/css/' + name + '.css', 'utf8').replace(/^\uFEFF/, '')
+).join('\n');
 writeFileSync('dist/css/site-common.css', combined);
 
 const files = ['app', 'js/admin', 'js/components', 'js/pages', 'js/lib', 'js/services', 'css'].flatMap(dir =>

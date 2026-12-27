@@ -6,6 +6,8 @@ import { querySelectorAll } from "ultrahtml/selector";
 const base = new URL((process.env.SITE_BASE || "/Zoey-site/").replace(/\/?$/, "/"), "http://localhost");
 const files = readdirSync("dist", {recursive:true}).map(f => f.replaceAll("\\","/"))
   .filter(f => statSync("dist/"+f).isFile());
+assert.ok(readFileSync("dist/css/site-common.css","utf8").includes("@font-face"));
+assert.doesNotMatch(readFileSync("dist/css/site-common.css","utf8"), /\uFEFF/);
 const known = new Set(files);
 const errors = [];
 let checked = 0;
