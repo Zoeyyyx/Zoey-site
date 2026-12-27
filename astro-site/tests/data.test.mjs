@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { published } from "../public/app/published.js";
+import { published } from "../../js/services/published.js";
 import { readPages } from "../../js/services/read-pages.js";
 
 for (const size of [0, 499, 500, 501, 1150]) {

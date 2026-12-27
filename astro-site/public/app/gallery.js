@@ -1,8 +1,8 @@
-import { createImages } from './gallery-images.js';
+import { createImages } from '../js/services/gallery-images.js';
 import { getCurrentUser, onAuthStateChange } from '../js/lib/auth.js';
 import { escapeHtml } from '../js/lib/utils.js';
 import { createAlbumViewer } from './album-viewer.js';
-import { loadAlbums } from './gallery-data.js';
+import { loadAlbums } from '../js/services/gallery-data.js';
 
 const controls = [
   ['model', '相机'], ['lens', '镜头'], ['focalLength', '焦距'], ['aperture', '光圈'],

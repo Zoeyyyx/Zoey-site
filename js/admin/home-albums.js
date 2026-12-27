@@ -1,7 +1,7 @@
 import { getSiteSetting, upsertSiteSetting } from "../services/site-settings-service.js";
 import { selectedIds, wallKey, wallLimit, hasPreview } from "../lib/home-albums.js";
-import { loadAlbums } from "../../app/gallery-data.js";
-import { createImages } from "../../app/gallery-images.js";
+import { loadAlbums } from "../services/gallery-data.js";
+import { createImages } from "../services/gallery-images.js";
 
 export async function initHomeAlbums() {
   const form = document.getElementById("homeAlbums");
@@ -9,12 +9,17 @@ export async function initHomeAlbums() {
   const status = form.querySelector("[role=status]");
   const submit = form.querySelector("[type=submit]");
   const modes = [...form.querySelectorAll("[data-mode]")];
-  const {signal} = new AbortController();
+  const controller = new AbortController();
+  const {signal} = controller;
+  window.addEventListener("pagehide", event => {
+    if (!event.persisted) controller.abort();
+  }, {signal});
   const images = createImages(signal);
   try {
     const [albums, setting] = await Promise.all([
       loadAlbums(signal, {publishedOnly:true}), getSiteSetting(wallKey)
     ]);
+    if (signal.aborted) return;
     const choices = albums.filter(album => album.is_published &&
       album.works.some(work => work.album_id === album.id && hasPreview(work)));
     const saved = selectedIds(setting);
@@ -30,6 +35,7 @@ export async function initHomeAlbums() {
         images.resolve(img.dataset.path).then(url => { img.src = url; }).catch(() => img.hidden = true);
       }
     }, {rootMargin:"100px"});
+    signal.addEventListener("abort", () => observer.disconnect(), {once:true});
     function refresh() {
       for (const button of modes) {
         const active = manual === (button.dataset.mode === "manual");

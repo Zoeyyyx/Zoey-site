@@ -1,5 +1,5 @@
-import { loadAlbums } from "./gallery-data.js";
-import { createImages } from "./gallery-images.js";
+import { loadAlbums } from "../js/services/gallery-data.js";
+import { createImages } from "../js/services/gallery-images.js";
 
 import { getSiteSetting } from "../js/services/site-settings-service.js";
 import { wallEntries, wallKey } from "../js/lib/home-albums.js";
