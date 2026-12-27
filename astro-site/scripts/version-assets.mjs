@@ -7,6 +7,7 @@ const files = ['app', 'js/admin', 'js/components', 'js/pages', 'js/lib', 'js/ser
     .filter(name => /\.(js|css)$/.test(name))
     .map(name => 'dist/' + dir + '/' + name)
 ).sort();
+files.push('dist/js/main.js');
 const hash = createHash('sha256');
 for (const file of files) hash.update(readFileSync(file));
 const version = '?v=' + hash.digest('hex').slice(0, 12);
@@ -23,9 +24,11 @@ for (const file of files) {
   }
 }
 for (const name of readdirSync('dist').filter(name => name.endsWith('.html'))) {
-  rewrite('dist/' + name, /((?:src|href)="[^"]*?\/(?:app\/site\.(?:css|js)|css\/style\.css|js\/lib\/runtime-config\.js))(?=")/g);
+  rewrite('dist/' + name, /((?:src|href)="[^"]*?\/(?:app\/site\.(?:css|js)|css\/[^"]+?\.css|js\/lib\/runtime-config\.js))(?=")/g);
 }
 
-for (const name of readdirSync('dist/admin').filter(name => name.endsWith('.html'))) {
-  rewrite('dist/admin/' + name, /((?:src|href)="\.\.\/(?:css|js)\/[^"]+?\.(?:css|js))(?=")/g);
+for (const folder of ['admin', 'articles']) {
+  for (const name of readdirSync('dist/' + folder).filter(name => name.endsWith('.html'))) {
+    rewrite('dist/' + folder + '/' + name, /((?:src|href)="\.\.\/(?:css|js)\/[^"]+?\.(?:css|js))(?:\?[^"]*)?(?=")/g);
+  }
 }

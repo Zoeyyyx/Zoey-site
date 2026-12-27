@@ -17,26 +17,9 @@ const readHero = () => getSiteSetting("home_hero");
 export function mountHome(signal) {
   const recentGrid = document.querySelector("#homeRecentGrid");
   const recentStats = document.querySelector("#homeRecentStats");
-  const heroCopy = document.querySelector("#homeHeroCopy");
   const heroImage = document.querySelector("#homeHeroImage");
   const DEFAULT_HERO_IMAGE = heroImage?.src;
   const HERO_PLACEHOLDER_SOURCE = "placeholder";
-  const HOME_HERO_COPY = {
-    kicker: "Opening Frame / Zoey Site",
-    titleLines: ["Zoey，", "你在这里", "做甚？"],
-    actions: [
-      {
-        label: "探索更多",
-        href: "#homeRecentGrid",
-        className: "hero-copy__primary"
-      },
-      {
-        label: "先看碎碎念",
-        href: "notes.html",
-        className: "hero-copy__secondary"
-      }
-    ]
-  };
 
   function stripHtml(value = "") {
     return String(value).replace(/<[^>]*>/g, " ");
@@ -137,30 +120,6 @@ export function mountHome(signal) {
         `
       )
       .join("");
-  }
-
-  function renderHomeHeroCopy() {
-    if (!heroCopy) {
-      return;
-    }
-
-    heroCopy.innerHTML = `
-      <p class="hero-copy__kicker" data-design-id="kicker">${escapeHtml(HOME_HERO_COPY.kicker)}</p>
-      <h1 class="hero-copy__title" data-design-id="title">
-        ${HOME_HERO_COPY.titleLines.map((line) => `<span>${escapeHtml(line)}</span>`).join("")}
-      </h1>
-      <p class="hero-copy__desc" data-design-id="desc">${escapeHtml(HOME_HERO_COPY.description)}</p>
-      <p class="hero-copy__lead" data-design-id="lead">${escapeHtml(HOME_HERO_COPY.lead)}</p>
-      <div class="hero-copy__actions" data-design-id="actions">
-        ${HOME_HERO_COPY.actions
-          .map(
-            (action) => `
-              <a class="${escapeHtml(action.className)}" href="${escapeHtml(action.href)}">${escapeHtml(action.label)}</a>
-            `
-          )
-          .join("")}
-      </div>
-    `;
   }
 
   function bindHomeHeroScrollEffect() {
@@ -303,7 +262,6 @@ export function mountHome(signal) {
   }
 
   async function initHomePage() {
-    renderHomeHeroCopy();
     renderHomePreview();
     const populatePreviews = recentGrid && mountPreviews(recentGrid, signal);
     const calendar = recentGrid?.querySelector(".creation-calendar");

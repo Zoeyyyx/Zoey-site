@@ -12,6 +12,7 @@
   scroll-margin-top: var(--global-header-height, 88px);
 }
 
+.viewer-fullscreen [data-inactive],
 .album-stage [hidden] {
   display: none;
 }

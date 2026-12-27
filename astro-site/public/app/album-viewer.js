@@ -46,8 +46,8 @@ export function createAlbumViewer(root, { signal, images, onBack, onPhotoChange 
     const label = active ? '退出全屏' : '进入全屏';
     fullscreen.setAttribute('aria-label', label);
     fullscreen.title = label;
-    root.querySelector('[data-fullscreen-enter]').toggleAttribute('hidden', active);
-    root.querySelector('[data-fullscreen-exit]').toggleAttribute('hidden', !active);
+    root.querySelector('[data-fullscreen-enter]').toggleAttribute('data-inactive', active);
+    root.querySelector('[data-fullscreen-exit]').toggleAttribute('data-inactive', !active);
   }
 
   let dockPosition = 0;

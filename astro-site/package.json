@@ -5,9 +5,18 @@
   "scripts": {
     "dev": "node scripts/legacy.mjs && astro dev",
     "build": "node scripts/legacy.mjs && astro build && node scripts/version-assets.mjs",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs"
   },
   "dependencies": {
     "astro": "7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "playwright-core": "1.66.1",
+    "typescript": "5.9.3",
+    "ultrahtml": "1.7.0"
   }
 }

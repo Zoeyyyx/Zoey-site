@@ -79,9 +79,6 @@ body[data-page="home"] .nav a {
 
 .subpage-main {
   padding: var(--page-pad-y) var(--page-pad-x) calc(var(--page-pad-y) * 1.35);
-}
-
-.subpage-main {
   --subpage-main-pad-x: clamp(20px, 2.4vw, 40px);
   display: grid;
   gap: 0;

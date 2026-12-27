@@ -686,12 +686,7 @@ body[data-page="home"] .home-inline-link {
 }
 
 .home-random-quote {
-  margin: 0;
   padding-left: 18px;
-  border-left: 1px solid rgba(94, 79, 65, 0.14);
-  color: #4b4238;
-  font-size: clamp(1.08rem, 1.5vw, 1.28rem);
-  line-height: 1.96;
 }
 
 .home-editorial-copy {

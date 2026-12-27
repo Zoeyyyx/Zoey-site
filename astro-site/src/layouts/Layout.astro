@@ -3,8 +3,22 @@ import { ClientRouter } from 'astro:transitions';
 import Header from '../components/Header.astro';
 import HeaderFonts from '../components/HeaderFonts.astro';
 import '../styles/navigation.css';
-const { title, description, page, legacy = false, shell, active = page } = Astro.props;
+interface Props {
+  title: string;
+  description: string;
+  page: string;
+  shell?: string;
+  active?: string;
+}
+const { title, description, page, shell, active = page } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const styles = ['base', 'shared', 'layout', 'sidebar', 'components', 'header'];
+if (page === 'home') styles.push('home');
+if (page === 'notes') styles.push('pages/notes');
+if (['writing', 'writing-article', 'music'].includes(page)) styles.push('pages/writing');
+if (page === 'tools') styles.push('pages/tools');
+if (['writing', 'writing-article', 'music', 'tools'].includes(page)) styles.push('pages/section-responsive');
+styles.push('theme');
 const isSubpage = page === 'notes' || page === 'gallery' || ['writing','music','tools'].includes(page);
 ---
 <!doctype html>
@@ -22,8 +36,8 @@ const isSubpage = page === 'notes' || page === 'gallery' || ['writing','music','
   <HeaderFonts />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Playfair+Display:wght@600;700&display=optional" rel="stylesheet">
-  <link rel="stylesheet" href={base + (legacy ? 'css/style.css' : 'app/site.css')} />
+  <link media="print" onload="this.setAttribute('media','all')" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Playfair+Display:wght@600;700&display=optional" rel="stylesheet">
+  {styles.map(name => <link rel="stylesheet" href={base + 'css/' + name + '.css'} />)}
   <ClientRouter fallback="swap" />
 </head>
 <body data-page={page} data-nav-active={active} class:list={{'site-section': isSubpage}}>
