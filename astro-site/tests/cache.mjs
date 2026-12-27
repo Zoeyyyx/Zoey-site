@@ -15,7 +15,7 @@ try {
     await cdp.send("Network.enable");
     await cdp.send("Network.setBlockedURLs",{urls:["https://*"]});
     for (const state of ["cold","warm"]) {
-      await page.goto("http://127.0.0.1:"+port+process.env.SITE_BASE);
+      await page.goto("http://127.0.0.1:"+server.port+process.env.SITE_BASE);
       await page.waitForLoadState("networkidle");
       await page.evaluate(() => document.fonts.ready);
       console.log(state, await page.evaluate(() => {

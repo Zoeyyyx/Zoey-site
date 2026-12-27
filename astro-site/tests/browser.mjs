@@ -7,9 +7,8 @@ import { preview, dev } from "astro";
 const devMode = process.argv.includes("--dev");
 const base = devMode ? "/" : "/Zoey-site/";
 const port = devMode ? 4853 : 4852;
-const origin = "http://127.0.0.1:" + port;
-const url = origin + base;
-const output = resolve("test-results", devMode ? "dev" : "preview");
+const perf = process.argv.includes("--perf");
+const output = resolve("test-results", devMode ? "dev" : perf ? "perf" : "preview");
 mkdirSync(output, { recursive: true });
 const pages = ["", "notes.html", "writing.html", "post.html?slug=story", "music.html",
   "music.html?review=review", "gallery.html", "tools.html", "articles/amy-1st-solo-album.html",
@@ -33,6 +32,10 @@ function installSDK() {
     gallery_items: ["one","two"].map((id,i) => ({...row, id, album_id:"book", category:"photo",
       image_url:"assets/brand/zoey-v2.2-"+(i ? 512 : 192)+".png"}))
   };
+  if (window.mediaTest) {
+    tables.music_items[0].audio_url = "work.wav";
+    Object.assign(tables.music_reviews[0], {is_playable:true, player_type:"preview", preview_url:"review.wav"});
+  }
   const user = window.studio ? {id:"fixture",email:"editor@example.invalid"} : null;
   window.queries = [];
   window.supabase = { createClient() {
@@ -72,8 +75,12 @@ async function open(browser, width, route, options = {}) {
     hasTouch:!!options.touch, serviceWorkers:"block"
   });
   const page = await context.newPage();
+  const mediaRequests = [];
+  page.on("request", req => { if (req.resourceType() === "media") mediaRequests.push(new URL(req.url()).pathname); });
+  page.mediaRequests = mediaRequests;
   page.setDefaultTimeout(6500);
-  await page.addInitScript(studio => {
+  await page.addInitScript(({studio, media}) => {
+    window.mediaTest = media;
     // Fix the calendar without replacing Performance or animation clocks.
     const RealDate = Date;
     const timestamp = RealDate.parse("2026-12-27T04:00:00Z");
@@ -94,7 +101,7 @@ async function open(browser, width, route, options = {}) {
         }
       }).observe({type,buffered:true});
     }
-  }, options.studio ?? admin(route));
+  }, {studio:options.studio ?? admin(route), media:options.media});
   await context.route("**/*", request => {
     const req = request.request(), u = new URL(req.url());
     if (req.method() === "GET" && u.origin === origin) {
@@ -197,6 +204,9 @@ async function interactions(browser) {
       await page.waitForSelector("[data-view-panel="+view+"].is-active-panel");
     }
     await go("writing");
+    await page.click("#writingCategoryNav [data-writing-category=essay]");
+    await page.fill("#writingSearchInput","无匹配");
+    await page.waitForSelector(".writing-card-link",{state:"detached"});
     await page.fill("#writingSearchInput","摘要");
     await page.waitForSelector(".writing-card-link");
     await go("gallery");
@@ -243,6 +253,19 @@ async function interactions(browser) {
   await mobile.tap("[data-viewer-back]");
   await mobile.context().close();
 
+  for (const [route, clip] of [["music.html","work.wav"],["music.html?review=review","review.wav"]]) {
+    const music = await open(browser,1440,route,{media:true});
+    const audio = music.locator('audio[src="'+clip+'"]').first();
+    assert.equal(await audio.getAttribute("preload"),"none");
+    assert.deepEqual(music.mediaRequests, []);
+    assert.equal(await audio.evaluate(el => el.readyState),0);
+    await audio.evaluate(el => el.play());
+    await music.waitForFunction(src => document.querySelector('audio[src="'+src+'"]').currentTime > 0,clip);
+    assert.deepEqual(music.mediaRequests,[base+clip]);
+    await audio.evaluate(el => el.pause());
+    await music.context().close();
+  }
+
   const guest = await open(browser,1440,"admin/index.html",{studio:false});
   await guest.waitForURL("**/admin/login.html*");
   await guest.context().close();
@@ -250,10 +273,21 @@ async function interactions(browser) {
 
 process.env.SITE_BASE = base;
 const server = await (devMode ? dev : preview)({server:{host:"127.0.0.1",port}, logLevel:"error"});
+const origin = "http://127.0.0.1:" + (devMode ? server.address.port : server.port);
+const url = origin + base;
 let browser;
 try {
   browser = await chromium.launch({channel:process.env.BROWSER_CHANNEL || "chrome"});
-  if (!process.argv.includes("--interactions")) {
+  if (perf) {
+    for (let run = 0; run < 7; run++) {
+      const page = await open(browser,1440,"");
+      records.push(await page.evaluate(() => ({
+        ...window.metrics, documentBytes: performance.getEntriesByType("navigation")[0].transferSize,
+        requests: performance.getEntriesByType("resource").filter(e => e.name.startsWith(location.origin)).length
+      })));
+      await page.context().close();
+    }
+  } else if (!process.argv.includes("--interactions")) {
     for (const width of devMode ? [1440] : [1440,390,768,1024]) {
       for (const route of devMode ? ["","gallery.html?albums=demo","notes.html","admin/login.html"] : pages)
         await capture(browser,width,route);
@@ -264,7 +298,7 @@ try {
       for (let i=0;i<2;i++) await capture(browser,1440,"","-sample"+i);
     }
   }
-  if (!devMode) await interactions(browser);
+  if (!devMode && !perf) await interactions(browser);
   assert.deepEqual(errors,[]);
   console.log("Browser checks passed");
 } finally {
