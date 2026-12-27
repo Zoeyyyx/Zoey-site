@@ -169,8 +169,8 @@ export async function mountGallery(signal) {
           img.removeAttribute('src');
           img.removeAttribute('crossorigin');
           img.src = source;
+          await img.decode();
         }
-        await img.decode();
         if (!img.isConnected) return;
         const mat = img.closest('.album-mat');
         if (path === img.dataset.coverPath) {

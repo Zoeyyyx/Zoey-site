@@ -111,17 +111,17 @@ export function mountHome(signal) {
     return doodles[type] || "";
   }
 
-  function renderRecentStats({ notes, posts, galleryItems, musicItems }) {
+  function renderRecentStats({ notes, posts, galleryItems, musicItems }, failed) {
     if (!recentStats) {
       return;
     }
 
     const stats = [
-      { type: "notes", label: "NOTES", zh: "碎碎念", value: notes.length },
-      { type: "posts", label: "POSTS", zh: "文章", value: posts.length },
-      { type: "visual", label: "VISUAL", zh: "影像", value: galleryItems.length },
-      { type: "music", label: "MUSIC", zh: "音乐", value: musicItems.length },
-      { type: "words", label: "WORDS", zh: "字数", value: formatCompactNumber(estimateTotalWords(notes, posts)) }
+      { type: "notes", label: "NOTES", zh: "碎碎念", value: failed.has("notes") ? "—" : notes.length },
+      { type: "posts", label: "POSTS", zh: "文章", value: failed.has("posts") ? "—" : posts.length },
+      { type: "visual", label: "VISUAL", zh: "影像", value: failed.has("galleryItems") ? "—" : galleryItems.length },
+      { type: "music", label: "MUSIC", zh: "音乐", value: failed.has("musicItems") ? "—" : musicItems.length },
+      { type: "words", label: "WORDS", zh: "字数", value: failed.has("notes") || failed.has("posts") ? "—" : formatCompactNumber(estimateTotalWords(notes, posts)) }
     ];
 
     recentStats.innerHTML = stats
@@ -318,15 +318,32 @@ export function mountHome(signal) {
       galleryItems: calendarPhotos(),
       musicItems: published(listPublishedMusicItems)
     };
-    await Promise.allSettled(Object.entries(sources).map(async ([name, ready]) => {
-      const rows = await ready;
+    const failed = new Set();
+    let frame;
+    function flush() {
+      frame = undefined;
       if (signal.aborted) return;
-      data[name] = rows;
-      if (name === "notes") populatePreviews?.(data);
-      renderRecentStats(data);
+      renderRecentStats(data, failed);
       fillCalendar?.(data);
+    }
+    signal.addEventListener("abort", () => cancelAnimationFrame(frame), { once: true });
+    await Promise.all(Object.entries(sources).map(async ([name, ready]) => {
+      try {
+        data[name] = await ready;
+      } catch {
+        if (signal.aborted) return;
+        failed.add(name);
+        console.warn("首页数据读取失败", name);
+      }
+      if (signal.aborted) return;
+      if (name === "notes") populatePreviews?.(data);
+      frame ??= requestAnimationFrame(flush);
     }));
+    cancelAnimationFrame(frame);
+    flush();
   }
 
-  initHomePage().then(layoutController(signal));
+  const done = initHomePage();
+  const restoreLayout = layoutController(signal);
+  return done.then(restoreLayout);
 }

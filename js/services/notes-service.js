@@ -1,3 +1,4 @@
+import { readPages } from "./read-pages.js";
 import { getSupabaseClient } from "../lib/supabase-client.js";
 import { plainTextExcerpt, stripHtml } from "../lib/utils.js";
 
@@ -79,24 +80,14 @@ async function completeMissingTitle(payload) {
 
 export async function listPublishedNotes() {
   const supabase = getSupabaseClient();
-  let query = supabase.from(TABLE).select("*").eq("is_published", true);
-  query = applyOrdering(query);
-  const { data, error } = await query;
-  if (error) {
-    throw error;
-  }
-  return data || [];
+  const query = supabase.from(TABLE).select("*").eq("is_published", true);
+  return readPages(applyOrdering(query));
 }
 
 export async function listAdminNotes() {
   const supabase = getSupabaseClient();
-  let query = supabase.from(TABLE).select("*");
-  query = applyOrdering(query);
-  const { data, error } = await query;
-  if (error) {
-    throw error;
-  }
-  return data || [];
+  const query = supabase.from(TABLE).select("*");
+  return readPages(applyOrdering(query));
 }
 
 export async function saveNote(payload) {

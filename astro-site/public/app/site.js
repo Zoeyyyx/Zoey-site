@@ -41,7 +41,7 @@ mount();
 async function mountSection(page, signal) {
   if (page === 'home') {
     const { mountHome } = await import('./home.js');
-    if (!signal.aborted) mountHome(signal);
+    if (!signal.aborted) await mountHome(signal);
     return;
   }
   if (page === 'notes' || page === 'gallery') {

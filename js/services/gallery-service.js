@@ -1,3 +1,4 @@
+import { readPages } from "./read-pages.js";
 import { getSupabaseClient } from "../lib/supabase-client.js";
 
 const TABLE = "gallery_items";
@@ -22,26 +23,14 @@ function normalizeGalleryPayload(payload) {
 
 export async function listPublishedGalleryItems() {
   const supabase = getSupabaseClient();
-  const { data, error } = await orderedQuery(
+  return readPages(orderedQuery(
     supabase.from(TABLE).select("*").eq("is_published", true)
-  );
-
-  if (error) {
-    throw error;
-  }
-
-  return data || [];
+  ));
 }
 
 export async function listAdminGalleryItems() {
   const supabase = getSupabaseClient();
-  const { data, error } = await orderedQuery(supabase.from(TABLE).select("*"));
-
-  if (error) {
-    throw error;
-  }
-
-  return data || [];
+  return readPages(orderedQuery(supabase.from(TABLE).select("*")));
 }
 
 export async function saveGalleryItem(payload) {

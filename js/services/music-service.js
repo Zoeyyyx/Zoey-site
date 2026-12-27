@@ -1,3 +1,4 @@
+import { readPages } from "./read-pages.js";
 import { getSupabaseClient } from "../lib/supabase-client.js";
 import { slugify } from "../lib/utils.js";
 
@@ -92,41 +93,23 @@ function orderedReviewsQuery(query) {
 
 export async function listPublishedMusicItems() {
   const supabase = getSupabaseClient();
-  const { data, error } = await orderedQuery(
+  return readPages(orderedQuery(
     supabase.from(TABLE).select("*").eq("is_published", true)
-  );
-
-  if (error) {
-    throw error;
-  }
-
-  return data || [];
+  ));
 }
 
 export async function listPublishedBackgroundMusicTracks() {
   const supabase = getSupabaseClient();
-  const { data, error } = await orderedQuery(
+  return readPages(orderedQuery(
     supabase.from(BACKGROUND_TABLE).select("title,artist,audio_url").eq("is_published", true)
-  );
-
-  if (error) {
-    throw error;
-  }
-
-  return data || [];
+  ));
 }
 
 export async function listPublishedMusicReviews() {
   const supabase = getSupabaseClient();
-  const { data, error } = await orderedReviewsQuery(
+  return readPages(orderedReviewsQuery(
     supabase.from(REVIEWS_TABLE).select("*").eq("is_published", true)
-  );
-
-  if (error) {
-    throw error;
-  }
-
-  return data || [];
+  ));
 }
 
 export async function getPublishedMusicReviewBySlug(slug) {
@@ -147,35 +130,17 @@ export async function getPublishedMusicReviewBySlug(slug) {
 
 export async function listAdminMusicItems() {
   const supabase = getSupabaseClient();
-  const { data, error } = await orderedQuery(supabase.from(TABLE).select("*"));
-
-  if (error) {
-    throw error;
-  }
-
-  return data || [];
+  return readPages(orderedQuery(supabase.from(TABLE).select("*")));
 }
 
 export async function listAdminMusicReviews() {
   const supabase = getSupabaseClient();
-  const { data, error } = await orderedReviewsQuery(supabase.from(REVIEWS_TABLE).select("*"));
-
-  if (error) {
-    throw error;
-  }
-
-  return data || [];
+  return readPages(orderedReviewsQuery(supabase.from(REVIEWS_TABLE).select("*")));
 }
 
 export async function listAdminBackgroundMusicTracks() {
   const supabase = getSupabaseClient();
-  const { data, error } = await orderedQuery(supabase.from(BACKGROUND_TABLE).select("*"));
-
-  if (error) {
-    throw error;
-  }
-
-  return data || [];
+  return readPages(orderedQuery(supabase.from(BACKGROUND_TABLE).select("*")));
 }
 
 export async function saveMusicItem(payload) {

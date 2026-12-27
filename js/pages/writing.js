@@ -194,7 +194,7 @@ export function mountPage(signal) {
 
   async function initWritingPage() {
     try {
-      posts = await listPublishedPosts();
+      posts = await listPublishedPosts("id,slug,title,summary,category,cover_image_url,publish_date,featured");
       if (signal.aborted) return;
       renderWritingPage();
     } catch (error) {

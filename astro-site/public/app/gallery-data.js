@@ -1,3 +1,4 @@
+import { readPages } from "../js/services/read-pages.js";
 import { published } from "./published.js";
 import { getSupabaseClient } from '../js/lib/supabase-client.js';
 import { isCurrentUserAdmin } from '../js/lib/auth.js';
@@ -5,16 +6,6 @@ import { imagePath } from './gallery-images.js';
 
 const aliases = new Map([['摄影', 'photo'], ['画画', 'drawing'], ['绘画', 'drawing']]);
 const bindings = ['navy', 'slate', 'teal', 'ochre', 'olive', 'linen'];
-
-async function pages(query, signal) {
-  const rows = [];
-  for (let first = 0; ; first += 500) {
-    const { data, error } = await (signal ? query.range(first, first + 499).abortSignal(signal) : query.range(first, first + 499));
-    if (error) throw error;
-    rows.push(...data);
-    if (data.length < 500) return rows;
-  }
-}
 
 function asAlbum(row, works, preview) {
   const category = aliases.get(row.category) || row.category;
@@ -53,18 +44,18 @@ function queryRows(preview, signal) {
   const db = getSupabaseClient();
   const albums = db.from('gallery_albums').select('*')
     .order('sort_order', { nullsFirst: false })
-    .order('creation_date', { ascending: false, nullsFirst: false }).order('id');
+    .order('creation_date', { ascending: false, nullsFirst: false });
   const items = db.from('gallery_items')
     .select('id,album_id,album_position,title,category,description,creation_date,publish_date,sort_order,image_url,thumbnail_url,is_published')
     .order('album_position', { nullsFirst: false })
     .order('creation_date', { ascending: false, nullsFirst: false })
-    .order('publish_date', { ascending: false }).order('id');
+    .order('publish_date', { ascending: false });
   // Two ordered queries avoid embedding either of the two opposing foreign keys.
   if (!preview) {
     albums.eq('is_published', true);
     items.eq('is_published', true);
   }
-  return Promise.all([pages(albums, signal), pages(items, signal)]);
+  return Promise.all([readPages(albums, signal), readPages(items, signal)]);
 }
 
 function groupAlbums(records, rows, preview) {

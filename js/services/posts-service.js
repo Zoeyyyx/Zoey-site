@@ -1,3 +1,4 @@
+import { readPages } from "./read-pages.js";
 import { getSupabaseClient } from "../lib/supabase-client.js";
 
 const TABLE = "posts";
@@ -23,26 +24,14 @@ function normalizePostPayload(payload) {
 
 export async function listPublishedPosts(fields = "*") {
   const supabase = getSupabaseClient();
-  const { data, error } = await baseOrderedQuery(
+  return readPages(baseOrderedQuery(
     supabase.from(TABLE).select(fields).eq("is_published", true)
-  );
-
-  if (error) {
-    throw error;
-  }
-
-  return data || [];
+  ));
 }
 
 export async function listAdminPosts() {
   const supabase = getSupabaseClient();
-  const { data, error } = await baseOrderedQuery(supabase.from(TABLE).select("*"));
-
-  if (error) {
-    throw error;
-  }
-
-  return data || [];
+  return readPages(baseOrderedQuery(supabase.from(TABLE).select("*")));
 }
 
 export async function getPublishedPostBySlug(slug) {

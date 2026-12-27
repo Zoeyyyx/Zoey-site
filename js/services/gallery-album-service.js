@@ -1,3 +1,4 @@
+import { readPages } from "./read-pages.js";
 import { getSupabaseClient } from "../lib/supabase-client.js";
 
 const ALBUMS = "gallery_albums";
@@ -9,30 +10,17 @@ const albumSummary = [
   "members:gallery_items!gallery_items_album_fk(count)"
 ].join(",");
 
-async function readPages(query) {
-  const records = [];
-  const pageSize = 500;
-  for (let offset = 0; ; offset += pageSize) {
-    const { data, error } = await query.range(offset, offset + pageSize - 1);
-    if (error) throw error;
-    records.push(...data);
-    if (data.length < pageSize) return records;
-  }
-}
-
 export function listAdminAlbums() {
   return readPages(getSupabaseClient().from(ALBUMS).select(albumSummary)
     .order("sort_order", { nullsFirst: false })
-    .order("creation_date", { ascending: false, nullsFirst: false })
-    .order("id"));
+    .order("creation_date", { ascending: false, nullsFirst: false }));
 }
 
 export function listUnassignedWorks() {
   return readPages(getSupabaseClient().from(ITEMS).select(itemFields)
     .is("album_id", null)
     .order("sort_order", { nullsFirst: false })
-    .order("publish_date", { ascending: false })
-    .order("id"));
+    .order("publish_date", { ascending: false }));
 }
 
 export function listAlbumWorks(albumId) {
@@ -40,8 +28,7 @@ export function listAlbumWorks(albumId) {
     .eq("album_id", albumId)
     .order("album_position", { nullsFirst: false })
     .order("creation_date", { ascending: false, nullsFirst: false })
-    .order("publish_date", { ascending: false })
-    .order("id"));
+    .order("publish_date", { ascending: false }));
 }
 
 export const albumFields = [

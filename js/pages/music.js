@@ -147,12 +147,12 @@ export function mountPage(signal) {
     `;
   }
 
-  function renderMusicPage({ items, reviews }) {
+  function renderMusicPage({ items, reviews, itemError, reviewError }) {
     if (!musicRoot) {
       return;
     }
 
-    if (!items.length && !reviews.length) {
+    if (!items.length && !reviews.length && !itemError && !reviewError) {
       musicRoot.innerHTML = '<p class="writing-empty">还没有已发布的音乐内容。</p>';
       return;
     }
@@ -170,7 +170,7 @@ export function mountPage(signal) {
           ${
             reviews.length
               ? reviews.map(renderReviewCard).join("")
-              : '<p class="writing-empty">还没有发布的乐评。</p>'
+              : reviewError ? '<p class="writing-empty">乐评读取失败。</p>' : '<p class="writing-empty">还没有发布的乐评。</p>'
           }
         </div>
       </section>
@@ -183,7 +183,7 @@ export function mountPage(signal) {
           </div>
           <span>${items.length} 条</span>
         </div>
-        ${items.length ? items.map(renderMusicItem).join("") : '<p class="writing-empty">还没有已发布的音乐条目。</p>'}
+        ${items.length ? items.map(renderMusicItem).join("") : itemError ? '<p class="writing-empty">音乐条目读取失败。</p>' : '<p class="writing-empty">还没有已发布的音乐条目。</p>'}
       </section>
     `;
   }
@@ -274,9 +274,11 @@ export function mountPage(signal) {
         return;
       }
 
-      const [items, reviews] = await Promise.all([listPublishedMusicItems(), listPublishedMusicReviews()]);
+      const [tracks, articles] = await Promise.allSettled([listPublishedMusicItems(), listPublishedMusicReviews()]);
+      const items = tracks.value ?? [];
+      const reviews = articles.value ?? [];
       if (signal.aborted) return;
-      renderMusicPage({ items, reviews });
+      renderMusicPage({ items, reviews, itemError: tracks.status === "rejected", reviewError: articles.status === "rejected" });
       if (location.hash.startsWith("#track-")) document.getElementById(location.hash.slice(1))?.scrollIntoView();
       renderSidebarMeta({ items, reviews });
     } catch (error) {
