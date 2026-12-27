@@ -1,49 +1,34 @@
 # Zoey Site
 
-Zoey Site 是 Zoey 的个人内容站，收纳碎碎念、文章、视觉记录、音乐和工具。
+[线上网站](https://zoeyyyx.github.io/Zoey-site/) 使用 Astro 7 静态构建、浏览器模块、Supabase 和 GitHub Pages。部署环境使用 Node.js 24。
 
-## 打开网站
-
-请使用线上版本访问：
-
-```text
-https://zoeyyyx.github.io/Zoey-site/
-```
-
-本地预览：
+## 在 PowerShell 中启动
 
 ```powershell
-python -m http.server 8080
+cd astro-site
+npm ci
+npm run dev
 ```
 
-前台：
+打开终端显示的地址。后台用 `/admin/login.html`。根目录的静态 HTTP 服务只适合旧页面，不包含 Astro 路由和持久导航。
 
-```text
-http://localhost:8080/
-```
+## 按发布路径预览
 
-后台：
-
-```text
-http://localhost:8080/admin/
-```
-
-如果 `8080` 被占用，可以换成：
+在 astro-site 中运行以下命令，访问预览地址下的 `/Zoey-site/`。
 
 ```powershell
-python -m http.server 8081
+$env:SITE_BASE='/Zoey-site/'
+npm run build
+npm run check:dist
+npm run preview
 ```
 
-对应访问 `http://localhost:8081/` 和 `http://localhost:8081/admin/`。
+停止预览后执行 `Remove-Item Env:SITE_BASE` 恢复根路径。若后台模块或样式过旧，检查是否编辑了生成副本，重启 npm run dev。没有数据时先区分网络、公开配置、发布状态和权限。
 
-## 信息流框架
+## 目录与配置
 
-- `Home`：首页入口，展示封面、最近更新、站点概览和快速入口。
-- `Notes`：碎碎念，短记录按时间线、卡片和关系视图组织。
-- `Writing`：文章，放更完整的长文本。
-- `Visual`：视觉记录，存放图片、影像和创作片段。
-- `Music`：音乐，整理歌、专辑、播放记录和相关想法。
-- `Tools`：工具箱，放可交互的小工具或实验页面。
-- `Admin`：后台管理入口，用于维护内容与封面图。
+- astro-site/src 负责页面、布局和组件，public/app 负责浏览器交互。根目录 js、css、admin、articles 及素材在构建前同步。
+- 根目录 js/lib/runtime-config.js 仅允许公开配置。已有配置可以直接开发。需重新生成时按[开发指南](docs/DEVELOPMENT.md)操作，切勿把服务端凭据写入站点。
+- supabase 保存迁移和函数。数据库变更独立于 Pages。main 推送或手动运行 pages.yml 会部署 astro-site/dist。
 
-站点前端可部署在 GitHub Pages，动态内容和后台数据由 Supabase 提供。
+[架构](docs/ARCHITECTURE.md) · [开发与测试](docs/DEVELOPMENT.md) · [重构报告](docs/REFACTOR-REPORT.md)

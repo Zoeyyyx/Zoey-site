@@ -1,3 +1,5 @@
+> 历史资料。已有站点请先查阅 [开发指南](docs/DEVELOPMENT.md) 并核对实际迁移记录，请勿直接重放初始化或写入步骤。
+
 # Zoey Site Supabase 配置说明
 
 这次重构后的站点采用“静态前端 + Supabase Auth/Database/Storage”的方式工作。
