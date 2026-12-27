@@ -1,6 +1,7 @@
 node_modules/
 .astro/
 dist/
+test-results/
 public/*
 !public/app/
 !public/nav-fonts/
