@@ -1,5 +1,5 @@
 import {iconize} from '../components/admin-nav.js';
-import {setAdminNotice} from './shared.js';
+import {setAdminNotice} from './notice.js';
 
 // The existing site_settings table is public. Keep private labels on this workstation.
 let key,cache,invalid=false;

@@ -1,7 +1,7 @@
 /* Shared desktop workspace. */
 :root{--ink:#191d25;--muted:#697180;--line:#e6e8ec;--soft:#f5f6f8;--blue:#214dd5;--rail:76px;--font:Inter,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
 *{box-sizing:border-box}
-[hidden],.section-label,.brand-text,.admin-user-email,.admin-field-note:not([id]),#musicReviewsNav{display:none!important}
+[hidden],.section-label,.brand-text,.admin-user-email,.admin-field-note:not([id]){display:none!important}
 body[data-page=admin]{margin:0;background:white;color:var(--ink);font:14px/1.55 var(--font);--gallery-line:var(--line);--gallery-ink:var(--ink);--gallery-muted:var(--muted);--gallery-surface:white;--admin-blue:var(--blue)}
 h1,h2,h3,p,figure{margin:0}a{color:var(--blue);text-decoration:none}img{max-width:100%}
 button,input,select,textarea,summary{font:inherit;color:inherit;min-width:0;accent-color:var(--blue)}

@@ -7,8 +7,6 @@ import { getSiteSettingRecord, upsertSiteSetting } from "../services/site-settin
 import { STORAGE_BUCKETS, uploadPublicAsset } from "../services/storage.js";
 import { bootstrapAdminPage, setAdminNotice } from "./shared.js";
 
-console.log("[admin] dashboard loaded");
-
 const statsRoot = document.querySelector("#dashboardStats");
 const heroCoverForm = document.querySelector("#heroCoverForm");
 const heroCoverFile = document.querySelector("#heroCoverFile");
@@ -16,47 +14,11 @@ const heroCoverPreview = document.querySelector("#heroCoverPreview");
 const heroCoverActiveUrl = document.querySelector("#heroCoverActiveUrl");
 const heroCoverStatusList = document.querySelector("#heroCoverStatusList");
 const heroCoverSubmit = document.querySelector("#heroCoverSubmit");
-const musicReviewsNav = document.querySelector('[data-admin-view="music-reviews"]');
 
 const HERO_SETTING_KEY = "home_hero";
 const DEFAULT_HERO_PATH = "../assets/images/home-hero.svg";
 let isHeroCoverReady = false;
 let isHeroCoverUploading = false;
-
-console.log("[admin] music reviews nav found", Boolean(musicReviewsNav));
-
-function showAdminView(viewName) {
-  console.log("[admin] switch view", viewName);
-
-  const target = document.querySelector(`[data-admin-panel="${viewName}"]`);
-  if (!target) {
-    console.error("[admin] view not found", viewName);
-    setAdminNotice(`找不到后台视图：${viewName}`, "error");
-    return;
-  }
-
-  document.querySelectorAll("[data-admin-panel]").forEach((panel) => {
-    panel.hidden = panel.dataset.adminPanel !== viewName;
-  });
-
-  document.querySelectorAll("[data-admin-view]").forEach((button) => {
-    button.classList.toggle("is-active", button.dataset.adminView === viewName);
-  });
-
-  target.scrollIntoView({ block: "start", behavior: "smooth" });
-}
-
-function bindDashboardViewNavigation() {
-  if (!musicReviewsNav) {
-    console.warn("music reviews nav not found");
-    return;
-  }
-
-  musicReviewsNav.addEventListener("click", () => {
-    console.log("[admin] music reviews nav clicked");
-    showAdminView("music-reviews");
-  });
-}
 
 function renderStats({ notes, posts, gallery, music }) {
   if (!statsRoot) {
@@ -393,7 +355,6 @@ function bindHeroCoverForm() {
 }
 
 async function initDashboard() {
-  bindDashboardViewNavigation();
   setHeroCoverFormEnabled(false);
   bindHeroCoverForm();
 

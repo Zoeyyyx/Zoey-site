@@ -44,8 +44,6 @@ const autoRecognizeMusicButton = document.querySelector("#autoRecognizeMusicBtn"
 const musicCandidatesRoot = document.querySelector("#musicCandidates");
 const musicAutofillStatus = document.querySelector("#musicAutofillStatus");
 
-console.log("[admin] music admin loaded");
-console.log("[admin] music reviews nav found", Boolean(reviewModeButton));
 
 if (new URLSearchParams(window.location.search).get("view") === "reviews") {
   document.body.dataset.adminPage = "music-reviews";
@@ -214,7 +212,6 @@ function populateBackgroundForm(record) {
 }
 
 function setMode(mode) {
-  console.log("[admin] switch view", mode === "reviews" ? "music-reviews" : mode === "background" ? "background-music" : "music-items");
   if(activeMode!==mode)setAdminNotice("");
   activeMode = mode;
   syncMusicNavigationState(mode);
@@ -464,7 +461,6 @@ function bindModeControls() {
   itemModeButton?.addEventListener("click", () => setMode("items"));
   backgroundModeButton?.addEventListener("click", () => setMode("background"));
   reviewModeButton?.addEventListener("click", () => {
-    console.log("[admin] music reviews nav clicked");
     setMode("reviews");
   });
 
@@ -669,7 +665,6 @@ function bindReviewForm() {
   });
 
   saveMusicReviewButton?.addEventListener("click", () => {
-    console.log("[music review] save clicked");
   });
 
   deleteReviewButton?.addEventListener("click", async () => {
@@ -739,15 +734,6 @@ function bindReviewForm() {
           : parsed.featured_artists
       };
 
-      console.log("[music review] save payload", {
-        hasId: Boolean(payload.id),
-        title: payload.title,
-        slug: payload.slug,
-        player_type: payload.player_type,
-        hasSongId: Boolean(payload.netease_song_id),
-        hasPlaylistId: Boolean(payload.netease_playlist_id),
-        is_published: payload.is_published
-      });
 
       const record = await saveMusicReview(payload);
       activeReviewId = record.id;

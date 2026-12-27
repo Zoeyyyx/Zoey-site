@@ -9,7 +9,7 @@ import { calendarPhotos } from "./gallery-data.js";
 import { published } from "./published.js";
 import { listPublishedMusicItems } from "../js/services/music-service.js";
 import { getSiteSetting } from "../js/services/site-settings-service.js";
-import { escapeHtml, formatDate, plainTextExcerpt } from "../js/lib/utils.js";
+import { escapeHtml } from "../js/lib/utils.js";
 
 const readPosts = () => listPublishedPosts("id,slug,title,summary,content_html,publish_date,updated_at,is_published");
 const readHero = () => getSiteSetting("home_hero");
@@ -17,7 +17,6 @@ const readHero = () => getSiteSetting("home_hero");
 export function mountHome(signal) {
   const recentGrid = document.querySelector("#homeRecentGrid");
   const recentStats = document.querySelector("#homeRecentStats");
-  const signalsGrid = document.querySelector("#homeSignalsGrid");
   const heroCopy = document.querySelector("#homeHeroCopy");
   const heroImage = document.querySelector("#homeHeroImage");
   const DEFAULT_HERO_IMAGE = heroImage?.src;
@@ -262,31 +261,6 @@ export function mountHome(signal) {
     }
   }
 
-  function resolveFeaturedStory(notes, posts) {
-    const featuredNote = notes.find((item) => item?.featured || item?.pinned) || null;
-    const latestPost = posts[0] || null;
-
-    if (featuredNote) {
-      return {
-        label: "碎碎念",
-        title: plainTextExcerpt(featuredNote.content, 26) || "置顶碎碎念",
-        summary: plainTextExcerpt(featuredNote.content, 110),
-        date: featuredNote.publish_date || featuredNote.created_at,
-        href: "notes.html"
-      };
-    }
-
-    return {
-      label: latestPost?.category || "文章",
-      title: latestPost?.title || "最新文章",
-      summary: latestPost
-        ? plainTextExcerpt(latestPost.summary || latestPost.title, 120)
-        : "这里会优先显示一篇最新文章或置顶碎碎念。",
-      date: latestPost?.publish_date || "",
-      href: latestPost ? `post.html?slug=${encodeURIComponent(latestPost.slug)}` : "writing.html"
-    };
-  }
-
   async function applyHomeHeroSetting() {
     setHeroState(HERO_PLACEHOLDER_SOURCE, "loading");
 
@@ -326,75 +300,6 @@ export function mountHome(signal) {
 
     bindHomeNav(recentGrid.querySelector(".home-v3-nav"), signal);
     mountMiniDeck(recentGrid.querySelector(".home-photo-music"), signal);
-  }
-
-  function renderSignalsGrid({ notes, posts, galleryItems, musicItems }) {
-    if (!signalsGrid) {
-      return;
-    }
-
-    const randomNote = notes.length ? notes[Math.floor(Math.random() * notes.length)] : null;
-    const updates = [
-      ...notes.slice(0, 2).map((item) => ({
-        type: "碎碎念",
-        title: plainTextExcerpt(item.content, 32) || "一条碎碎念",
-        date: item.publish_date || item.created_at,
-        href: "notes.html"
-      })),
-      ...posts.slice(0, 2).map((item) => ({
-        type: "文章",
-        title: item.title,
-        date: item.publish_date,
-        href: `post.html?slug=${encodeURIComponent(item.slug)}`
-      })),
-      ...galleryItems.slice(0, 1).map((item) => ({
-        type: "视觉",
-        title: item.title || "视觉作品",
-        date: item.publish_date,
-        href: "gallery.html"
-      })),
-      ...musicItems.slice(0, 1).map((item) => ({
-        type: "音乐",
-        title: item.title || "音乐条目",
-        date: item.publish_date,
-        href: "music.html"
-      }))
-    ].sort((left, right) => new Date(right.date).getTime() - new Date(left.date).getTime());
-
-    signalsGrid.innerHTML = `
-      <div class="home-content-flow">
-        <section class="home-row home-row--signals">
-          <article class="home-quote-feature">
-            <p class="section-label">Random Line</p>
-            <h3>随机一句话</h3>
-            <blockquote class="home-random-quote">${escapeHtml(randomNote ? plainTextExcerpt(randomNote.content, 120) : "等有更多碎碎念之后，这里会随机出现一句。")}</blockquote>
-          </article>
-
-          <section class="home-updates-block">
-            <div class="home-row__intro home-row__intro--compact">
-              <p class="section-label">Updates</p>
-              <h3>最近更新</h3>
-            </div>
-            <div class="home-updates-block__list">
-              ${
-                updates.length
-                  ? updates
-                      .map(
-                        (item) => `
-                          <a class="home-list-item" href="${escapeHtml(item.href)}">
-                            <strong>${escapeHtml(item.title)}</strong>
-                            <span>${escapeHtml(`${item.type} · ${formatDate(item.date)}`)}</span>
-                          </a>
-                        `
-                      )
-                      .join("")
-                  : '<p class="home-empty-note">近期更新会自动汇总在这里。</p>'
-              }
-            </div>
-          </section>
-        </section>
-      </div>
-    `;
   }
 
   async function initHomePage() {
