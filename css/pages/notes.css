@@ -105,11 +105,6 @@ html body[data-page="notes"] .notes-rail-section {
   border-top: 1px solid var(--notes-border);
 }
 
-html body[data-page="notes"] [data-notes-control="tags"],
-html body[data-page="notes"] [data-notes-control="graph"] {
-  display: none;
-}
-
 .notes-rail-section__head {
   display: flex;
   align-items: center;
@@ -134,17 +129,12 @@ html body[data-page="notes"] [data-notes-control="graph"] {
   color: var(--notes-blue);
 }
 
-.notes-month-archive,
-.notes-tag-filter-list,
-.notes-graph-controls,
-.notes-control-group {
+.notes-month-archive {
   display: grid;
   gap: 8px;
 }
 
-.notes-month-button,
-.notes-tag-filter,
-.notes-control-pill {
+.notes-month-button {
   display: flex;
   width: 100%;
   min-height: 36px;
@@ -161,26 +151,19 @@ html body[data-page="notes"] [data-notes-control="graph"] {
   cursor: pointer;
 }
 
-.notes-month-button small,
-.notes-tag-filter small {
+.notes-month-button small {
   color: var(--notes-text-muted);
   font-size: 0.76rem;
 }
 
 .notes-month-button:hover,
-.notes-month-button:focus-visible,
-.notes-tag-filter:hover,
-.notes-tag-filter:focus-visible,
-.notes-control-pill:hover,
-.notes-control-pill:focus-visible {
+.notes-month-button:focus-visible {
   border-color: rgba(0, 39, 187, 0.14);
   background: rgba(252, 251, 247, 0.86);
   color: var(--notes-blue);
 }
 
-.notes-month-button.is-active,
-.notes-tag-filter.is-active,
-.notes-control-pill.is-active {
+.notes-month-button.is-active {
   border-color: var(--notes-border-warm);
   background: rgba(255, 243, 201, 0.34);
   color: var(--notes-blue-deep);
@@ -1373,14 +1356,11 @@ html body[data-page="notes"] .notes-modal__body p {
   text-indent: 2em;
 }
 
-html body[data-page="notes"] .notes-month-button,
-html body[data-page="notes"] .notes-tag-filter,
-html body[data-page="notes"] .notes-control-pill {
+html body[data-page="notes"] .notes-month-button {
   color: var(--notes-text-body);
 }
 
-html body[data-page="notes"] .notes-month-button small,
-html body[data-page="notes"] .notes-tag-filter small {
+html body[data-page="notes"] .notes-month-button small {
   color: var(--notes-text-muted);
 }
 
