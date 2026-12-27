@@ -110,7 +110,10 @@ async function createPlayer() {
       try { return ["http:", "https:", "blob:", "data:"].includes(urlFor(t).protocol); }
       catch { return false; }
     });
-  } catch { /* Local track also works offline. */ }
+  } catch {
+    root.dataset.queueSource = "offline";
+  }
+  root.dataset.queueSource ??= queue.length ? "published" : "fallback";
   if (!queue.length) queue = [fallback];
   // Keep unknown third-party streams on native output. Never probe audio on page load.
   const storageOrigin = window.__ZOEY_SITE_CONFIG__?.SUPABASE_URL;
@@ -161,7 +164,11 @@ async function createPlayer() {
     pendingSeek = undefined;
     audio.preload = "none";
     index = (index + direction + queue.length) % queue.length;
-    if (audio.hasAttribute("src")) audio.src = urlFor(queue[index]).href;
+    if (audio.hasAttribute("src")) {
+      const next = urlFor(queue[index]).href;
+      if (audio.src !== next || audio.error) audio.src = next;
+      else audio.currentTime = 0;
+    }
     audio.dispatchEvent(new Event("trackchange"));
     save();
     paint();
@@ -202,6 +209,16 @@ async function createPlayer() {
     swipeAt = performance.now();
     if (queue.length > 1) step(dx < 0 ? 1 : -1);
   });
+  // Treat one trackpad momentum burst as one gesture. Leave pinch zoom alone.
+  let lastWheel = -Infinity;
+  toggle.addEventListener("wheel", event => {
+    if (queue.length < 2 || event.ctrlKey || !event.deltaY || !event.cancelable) return;
+    event.preventDefault();
+    const now = performance.now();
+    const start = now - lastWheel > 220;
+    lastWheel = now;
+    if (start) step(Math.sign(event.deltaY));
+  }, { passive: false });
   toggle.addEventListener("keydown", event => {
     if (queue.length < 2 || event.repeat || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
     event.preventDefault();
