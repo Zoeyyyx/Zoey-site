@@ -1,51 +1,84 @@
-import { getPublishedPostBySlug } from "../services/posts-service.js";
-import { escapeHtml, formatDate, getSearchParam, renderRichText, setText } from "../lib/utils.js";
+import { readArticle, articleDate, previewMarkup } from "./preview.js";
+import { getSearchParam } from "../lib/utils.js";
+import { setupReader } from "./reader.js";
 
-export function mountPage(signal) {
-  const titleNode = document.querySelector("#postTitle");
-  const summaryNode = document.querySelector("#postSummary");
-  const categoryNode = document.querySelector("#postCategory");
-  const dateNode = document.querySelector("#postDate");
-  const coverNode = document.querySelector("#postCover");
-  const bodyNode = document.querySelector("#postBody");
+import { renderProse } from "../lib/prose.js";
+import { connectBack } from "./reading-nav.js";
 
-  async function initPostPage() {
-    const slug = getSearchParam("slug");
+// Keep the final line breaks and cover position throughout the reveal.
+function showSummary(element, text, signal, opening) {
+  element.textContent = text;
+  if (!text || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const tail = document.createElement("span");
+  tail.style.color = "transparent";
+  const visible = element.firstChild;
+  element.append(tail);
+  const letters = Array.from(text);
+  const start = performance.now() + (opening ? 310 : 0);
+  function tick(now) {
+    if (signal.aborted) return;
+    const n = Math.max(0, Math.floor((now - start) / Math.min(18, 1450 / letters.length)));
+    visible.data = letters.slice(0, n).join("");
+    tail.textContent = letters.slice(n).join("");
+    if (n < letters.length) requestAnimationFrame(tick);
+    else tail.remove();
+  }
+  tick(performance.now());
+}
 
-    if (!slug) {
-      if (bodyNode) {
-        bodyNode.innerHTML = '<p class="writing-empty">没有找到文章 slug。</p>';
+export function mountPage(signal, prepared) {
+  connectBack(signal);
+  const slug = getSearchParam("slug");
+  const body = document.querySelector("#postBody");
+  async function load() {
+    body.textContent = "正在加载…";
+    body.setAttribute("aria-busy", "true");
+    let post;
+    try {
+      if (!slug) {
+        body.textContent = "未找到这篇文章。";
+        return;
+      }
+      post = prepared?.post || await readArticle(slug, signal);
+      if (signal.aborted) return;
+      document.title = post.title + " | Zoey";
+      document.querySelector("#postTitle").textContent = post.title;
+      const date = document.querySelector("#postDate");
+      date.textContent = articleDate(post.publish_date);
+      date.dateTime = post.publish_date;
+      if (post.cover_image_url) {
+        const cover = document.querySelector("#postCover");
+        const image = prepared?.image || new Image();
+        image.alt = post.title;
+        if (!image.src) image.src = post.cover_image_url;
+        if (!image.complete) {
+          image.classList.add("pending-cover");
+          image.addEventListener("error", () => { cover.hidden = true; }, { once: true, signal });
+        }
+        cover.replaceChildren(image);
+        cover.hidden = image.complete && !image.naturalWidth;
+      }
+      document.querySelector(".article-hero").hidden = false;
+      renderProse(body, post.content_html);
+      const summary = (post.summary || "").trim();
+      showSummary(document.querySelector("#postSummary"),
+        summary && !body.textContent.trim().startsWith(summary.replace(/…$/, "")) ? summary : "", signal, prepared);
+    } catch {
+      if (!signal.aborted) {
+        body.innerHTML = '暂时无法读取文章。<button type="button">重试</button>';
+        body.querySelector("button").addEventListener("click", load, { once: true, signal });
       }
       return;
+    } finally {
+      body.setAttribute("aria-busy", "false");
     }
-
-    try {
-      const post = await getPublishedPostBySlug(slug);
-      if (signal.aborted) return;
-      document.title = `${post.title} | Zoey`;
-      setText(titleNode, post.title);
-      setText(summaryNode, post.summary);
-      setText(categoryNode, post.category);
-      setText(dateNode, formatDate(post.publish_date));
-
-      if (coverNode) {
-        coverNode.innerHTML = post.cover_image_url
-          ? `<img src="${escapeHtml(post.cover_image_url)}" alt="${escapeHtml(post.title)}">`
-          : "";
-        coverNode.hidden = !post.cover_image_url;
-      }
-
-      if (bodyNode) {
-        bodyNode.innerHTML = renderRichText(post.content_html);
-      }
-    } catch (error) {
-      if (bodyNode) {
-        bodyNode.innerHTML = '<p class="writing-empty">文章暂时无法读取，可能尚未发布或 slug 不存在。</p>';
-      }
+    if (!setupReader(signal)) {
+      const info = document.querySelector("#writingInfo");
+      info.dataset.slug = post.slug;
+      info.innerHTML = "<div>" + previewMarkup(post, body) + "</div>";
     }
   }
-
-  initPostPage();
+  load();
 }
 
 if (!document.querySelector(".zoey-header")) mountPage(new AbortController().signal);

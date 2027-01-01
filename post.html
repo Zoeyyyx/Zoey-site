@@ -15,62 +15,32 @@
   <link rel="apple-touch-icon" sizes="192x192" href="./assets/brand/zoey-v2.2-192.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="./assets/brand/zoey-v2.2-512.png" />
 </head>
-<body data-page="writing-article" data-nav-active="writing">
+<body class="site-section" data-page="writing-article" data-nav-active="writing">
   <div class="page-shell subpage-frame article-shell">
     <header class="topbar" aria-label="全站主导航"></header>
 
-    <main class="subpage-main article-main">
+    <main class="subpage-main reading">
       <div class="subpage-system">
         <aside class="subpage-sidebar-left">
           <div class="subpage-rail-card">
-            <div class="subpage-rail-head">
-              <h1>文章</h1>
-            </div>
-
-            <div class="subpage-side-list">
-              <a href="writing.html">
-                <strong>返回写作页</strong>
-                <small>回到文章列表继续浏览</small>
-              </a>
-            </div>
+            <div class="subpage-rail-head"><span class="reader-brand">文章</span></div>
+            <a class="reader-back" title="返回文章列表" aria-label="返回文章列表" href="writing.html"><svg width="22" height="20" viewBox="0 0 22 20" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M21 10H2m8-8-8 8 8 8"/></svg></a>
           </div>
         </aside>
-
-        <section class="subpage-content-main">
-          <section class="article-hero">
+        <section class="subpage-content-main reader" id="readingStart">
+          <header class="article-hero" hidden>
             <div class="article-hero-copy">
-              <p class="section-label">Writing / Detail</p>
-              <h1 id="postTitle">加载中</h1>
-              <p class="article-dek" id="postSummary">文章摘要会在这里显示。</p>
-              <div class="article-meta">
-                <span id="postCategory">文章</span>
-                <time id="postDate">--</time>
-              </div>
+              <h1 id="postTitle"></h1>
+              <div class="entry-meta"><time id="postDate"></time></div>
+              <p class="article-dek" id="postSummary"></p>
             </div>
             <figure class="article-cover" id="postCover" hidden></figure>
-          </section>
-
-          <article class="article-body" id="postBody" aria-live="polite">
-            <p>正在读取正文。</p>
-          </article>
+          </header>
+          <article class="article-body" id="postBody" aria-busy="true">正在加载…</article>
+          <a class="reader-top" href="#readingStart" aria-label="回到开头" title="回到开头"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13 24V4M4 13l9-9 9 9"/></svg></a>
         </section>
-
         <aside class="subpage-sidebar-right">
-          <div class="subpage-rail-stack">
-            <section class="subpage-side-card">
-              <p class="section-label">Reading</p>
-              <p>左栏负责返回与定位，右栏只承担辅助信息，中栏保持为唯一正文阅读区。</p>
-            </section>
-
-            <section class="subpage-side-card">
-              <p class="section-label">Flow</p>
-              <div class="subpage-side-chip-row">
-                <span class="subpage-side-chip">Summary</span>
-                <span class="subpage-side-chip">Cover</span>
-                <span class="subpage-side-chip">Body</span>
-              </div>
-            </section>
-          </div>
+          <div class="journal-excerpt" id="writingInfo" data-allow-copy></div>
         </aside>
       </div>
     </main>

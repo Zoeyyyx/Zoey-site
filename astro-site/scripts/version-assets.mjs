@@ -23,7 +23,7 @@ for (const file of files) {
   }
 }
 for (const name of readdirSync('dist').filter(name => name.endsWith('.html'))) {
-  rewrite('dist/' + name, /((?:src|href)="[^"]*?\/(?:app\/site\.(?:css|js)|css\/style\.css|js\/lib\/runtime-config\.js))(?=")/g);
+  rewrite('dist/' + name, /((?:src|href)="[^"]*?\/(?:app\/site\.(?:css|js)|css\/(?:style|journal)\.css|js\/lib\/runtime-config\.js))(?=")/g);
 }
 
 for (const name of readdirSync('dist/admin').filter(name => name.endsWith('.html'))) {
