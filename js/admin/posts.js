@@ -1,3 +1,4 @@
+import { openShare } from "./article-share.js";
 import {localTime,article,illustrations,editArticle} from './writing.js';
 import { guardSave, bootstrapAdminPage, defaultMeta, renderAdminList, setAdminNotice } from "./shared.js";
 import { deletePost, listAdminPosts, savePost } from "../services/posts-service.js";
@@ -10,6 +11,7 @@ const newButton = document.querySelector("#createNewRecord");
 const deleteButton = document.querySelector("#deleteRecord");
 let records = [];
 let activeId = null;
+document.querySelector("#shareRecord").onclick = () => openShare(form.elements.id.value,form.elements.title.value);
 
 function resetForm() {
   form?.reset();
@@ -44,6 +46,15 @@ function refreshList() {
   renderAdminList(listRoot, records, activeId, (item) => `${item.category} · ${defaultMeta(item)}`);
 
   listRoot?.querySelectorAll("[data-record-id]").forEach((button) => {
+    const recordToShare = records.find(row => row.id === button.dataset.recordId);
+    const row = document.createElement("div");
+    row.className = "share-row";
+    const share = document.createElement("button");
+    share.type = "button";
+    share.textContent = "分享";
+    share.onclick = () => openShare(recordToShare.id,recordToShare.title);
+    button.replaceWith(row);
+    row.append(button,share);
     button.addEventListener("click", () => {
       const id = button.getAttribute("data-record-id");
       const record = records.find((entry) => entry.id === id);

@@ -1010,3 +1010,15 @@ body[data-page="admin"] .admin-login-form .admin-primary-button {
     grid-column: 1 / -1;
   }
 }
+
+.share-row {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.share-row > button:last-child {color:#2455d6;background:none;border:none;min-height:44px;cursor:pointer}
+#articleShare {width:min(480px,92vw);padding:24px;border:0;border-radius:12px;color:#303640;background:white}
+#articleShare::backdrop {background:#16294a44}
+#articleShare form {float:right}
+#articleShare h2 {font-size:20px;overflow-wrap:anywhere}
+#articleShare p {font-size:14px;line-height:1.8;margin:16px 0}
+#articleShare .share-actions {display:flex;gap:8px;flex-wrap:wrap}
+#articleShare output {display:block;margin:16px 0}
+#articleShare input {width:100%;padding:10px;margin-bottom:12px}
+#articleShare [hidden] {display:none}
