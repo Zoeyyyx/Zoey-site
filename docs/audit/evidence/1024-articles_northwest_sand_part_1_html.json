@@ -1,0 +1,261 @@
+{
+ "errors": [
+  "Failed to load resource: net::ERR_FAILED"
+ ],
+ "external": [
+  "fonts.googleapis.com"
+ ],
+ "status": 200,
+ "url": "/Zoey-site/articles/northwest-sand-part-1.html",
+ "info": {
+  "text": "Zoey\nNOTES, WORKS, FRAGMENTS\n碎碎念\nNOTES\n视觉\nVISUAL\n音乐\nMUSIC\n文章\nWRITING\n探索\nEXPLORE\n\nOBSERVATIONS / ROAD JOURNAL\n\n",
+  "wide": 1009,
+  "perf": {
+   "cls": 0,
+   "long": [
+    64
+   ],
+   "lcp": [
+    172,
+    ""
+   ]
+  },
+  "load": 173.30000000074506,
+  "paint": [
+   172,
+   172
+  ],
+  "res": [
+   [
+    "/Zoey-site/css/style.css",
+    895,
+    595,
+    9
+   ],
+   [
+    "/Zoey-site/images/articles/northwest-sand/media/image19.jpeg",
+    126923,
+    126623,
+    10
+   ],
+   [
+    "/Zoey-site/js/main.js",
+    624,
+    324,
+    10
+   ],
+   [
+    "/Zoey-site/css/base.css",
+    988,
+    688,
+    4
+   ],
+   [
+    "/Zoey-site/css/shared.css",
+    1759,
+    1459,
+    6
+   ],
+   [
+    "/Zoey-site/css/layout.css",
+    2708,
+    2408,
+    9
+   ],
+   [
+    "/Zoey-site/css/sidebar.css",
+    2001,
+    1701,
+    10
+   ],
+   [
+    "/Zoey-site/css/components.css",
+    2241,
+    1941,
+    11
+   ],
+   [
+    "/Zoey-site/css/header.css",
+    2570,
+    2270,
+    11
+   ],
+   [
+    "/Zoey-site/css/home.css",
+    5845,
+    5545,
+    12
+   ],
+   [
+    "/Zoey-site/css/pages/notes.css",
+    6102,
+    5802,
+    12
+   ],
+   [
+    "/Zoey-site/css/pages/writing.css",
+    3061,
+    2761,
+    13
+   ],
+   [
+    "/Zoey-site/css/pages/tools.css",
+    1334,
+    1034,
+    14
+   ],
+   [
+    "/Zoey-site/css/admin.css",
+    4776,
+    4476,
+    15
+   ],
+   [
+    "/Zoey-site/css/pages/gallery.css",
+    3138,
+    2838,
+    15
+   ],
+   [
+    "/Zoey-site/css/theme.css",
+    26445,
+    26145,
+    18
+   ],
+   [
+    "/Zoey-site/js/components/global-header.js",
+    2157,
+    1857,
+    15
+   ],
+   [
+    "/Zoey-site/js/components/sidebar.js",
+    1209,
+    909,
+    15
+   ],
+   [
+    "/Zoey-site/js/components/content-protection.js",
+    954,
+    654,
+    15
+   ],
+   [
+    "/Zoey-site/js/lib/site-config.js",
+    1065,
+    765,
+    4
+   ],
+   [
+    "/Zoey-site/assets/fonts/%E6%96%B9%E6%AD%A3%E5%B1%8F%E6%98%BE%E9%9B%85%E5%AE%8B.ttf",
+    2978868,
+    2978568,
+    103
+   ],
+   [
+    "/Zoey-site/images/articles/northwest-sand/media/image1.png",
+    515810,
+    515510,
+    15
+   ],
+   [
+    "/Zoey-site/images/articles/northwest-sand/media/image2.png",
+    250722,
+    250422,
+    14
+   ],
+   [
+    "/Zoey-site/images/articles/northwest-sand/media/image3.jpeg",
+    235435,
+    235135,
+    18
+   ],
+   [
+    "/Zoey-site/images/articles/northwest-sand/media/image4.jpeg",
+    197032,
+    196732,
+    21
+   ],
+   [
+    "/Zoey-site/assets/brand/zoey-v2.2.svg",
+    865,
+    565,
+    18
+   ],
+   [
+    "/Zoey-site/assets/brand/zoey-v2.2.svg",
+    865,
+    565,
+    3
+   ],
+   [
+    "/Zoey-site/assets/brand/zoey-v2.2.ico",
+    42217,
+    41917,
+    5
+   ]
+  ],
+  "style": [
+   [
+    "topbar global-header",
+    "flex",
+    "fixed",
+    "Inter, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "16px",
+    "rgb(31, 45, 74)",
+    "1",
+    "matrix(1, 0, 0, 1, 0, 0)",
+    {
+     "x": 0,
+     "y": 0,
+     "width": 1009,
+     "height": 88,
+     "top": 0,
+     "right": 1009,
+     "bottom": 88,
+     "left": 0
+    }
+   ],
+   [
+    "global-header-menu",
+    "none",
+    "static",
+    "Inter, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "16px",
+    "rgb(47, 37, 28)",
+    "1",
+    "none",
+    {
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 0,
+     "left": 0
+    }
+   ],
+   [
+    "article-main",
+    "grid",
+    "static",
+    "Inter, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "16px",
+    "rgb(31, 45, 74)",
+    "1",
+    "none",
+    {
+     "x": 12,
+     "y": 88,
+     "width": 985,
+     "height": 7944.5,
+     "top": 88,
+     "right": 997,
+     "bottom": 8032.5,
+     "left": 12
+    }
+   ]
+  ]
+ }
+}

@@ -2,6 +2,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 
+import { inlineHomeStyles } from './home-critical.mjs';
 import { commonStyles } from './styles.mjs';
 
 // A BOM inside a concatenated sheet invalidates the next selector or at-rule.
@@ -40,3 +41,5 @@ for (const folder of ['admin', 'articles']) {
     rewrite('dist/' + folder + '/' + name, /((?:src|href)="\.\.\/(?:css|js)\/[^"]+?\.(?:css|js))(?:\?[^"]*)?(?=")/g);
   }
 }
+
+inlineHomeStyles();

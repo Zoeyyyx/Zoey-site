@@ -1,5 +1,7 @@
 ---
 import { sectionFromDocument } from "../lib/section";
+import { parse } from "ultrahtml";
+import { querySelectorAll } from "ultrahtml/selector";
 import Layout from '../layouts/Layout.astro';
 
 export function getStaticPaths() {
@@ -9,9 +11,24 @@ const originals = import.meta.glob<string>('../../../{writing,music,tools,post}.
   query: '?raw', import: 'default', eager: true,
 });
 const { section } = Astro.params;
+// Migrated storage URLs retain the archived image paths but lost their dimensions.
+const dimensions: Record<string, [number, number]> = {};
+if (section === "post") {
+  const archives = import.meta.glob<string>("../../../articles/*.html", {
+    query: "?raw", import: "default", eager: true,
+  });
+  for (const archive of Object.values(archives)) {
+    for (const image of querySelectorAll(parse(archive), "img[width][height]")) {
+      const { src, width, height } = image.attributes;
+      if (src?.startsWith("../images/articles/") && +width > 0 && +height > 0)
+        dimensions[src.slice(2)] = [+width, +height];
+    }
+  }
+}
 const html = originals['../../../' + section + '.html'];
 const { page, active, shell, title, description, content } = sectionFromDocument(html, section);
 ---
 <Layout {title} {description} {page} {active} {shell}>
   <Fragment set:html={content} />
+  {section === "post" && <template id="articleDimensions" data-sizes={JSON.stringify(dimensions)}></template>}
 </Layout>

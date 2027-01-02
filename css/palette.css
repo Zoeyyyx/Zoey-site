@@ -1,0 +1,13 @@
+/* ZoeySite */
+:root {
+  --bg: #F7F7F4;
+  --surface-light: #F0EFEB;
+  --surface-subtle: #F3F2EE;
+  --hover: #E9E9E3;
+  --border: #E2E2DC;
+  --text-primary: #292B2D;
+  --text-secondary: #777A7D;
+  --text-tertiary: #A2A39F;
+  --brand: #002FA7;
+  --highlight: #FFD600;
+}

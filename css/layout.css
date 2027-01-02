@@ -26,7 +26,7 @@
   padding: 14px 18px;
   border: 1px solid var(--line);
   border-radius: var(--radius-shell);
-  background: rgba(252, 247, 240, 0.78);
+  background: var(--bg);
   box-shadow: var(--shadow-soft);
   backdrop-filter: saturate(160%) blur(16px);
 }
@@ -40,7 +40,7 @@ body[data-page="home"] .topbar {
   padding: 14px 18px;
   border: 1px solid var(--line);
   border-radius: var(--radius-shell);
-  background: rgba(252, 247, 240, 0.78);
+  background: var(--bg);
   box-shadow: var(--shadow-soft);
   backdrop-filter: saturate(160%) blur(16px);
   transform: none;
@@ -128,8 +128,8 @@ body[data-page="home"] .nav a {
   height: auto;
   margin: 0;
   padding: 0;
-  background: linear-gradient(180deg, rgba(247, 240, 230, 0.98), rgba(241, 232, 220, 0.94));
-  border-right: 1px solid rgba(94, 79, 65, 0.1);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 98%, transparent), color-mix(in srgb, var(--surface-subtle) 94%, transparent));
+  border-right: 1px solid var(--border);
   box-sizing: border-box;
   overflow: hidden;
   z-index: 40;
@@ -147,8 +147,8 @@ body[data-page="home"] .nav a {
   min-height: calc(100dvh - var(--global-header-height, 94px));
   margin: 0;
   padding: clamp(24px, 2.6vw, 36px) max(18px, var(--subpage-main-pad-x)) 28px 20px;
-  background: linear-gradient(180deg, rgba(247, 240, 230, 0.74), rgba(244, 237, 227, 0.64));
-  border-left: 1px solid rgba(94, 79, 65, 0.08);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 74%, transparent), color-mix(in srgb, var(--bg) 64%, transparent));
+  border-left: 1px solid var(--border);
   box-sizing: border-box;
 }
 
@@ -165,10 +165,10 @@ body[data-page="home"] .nav a {
   gap: 18px;
   min-height: 100%;
   padding: 24px 22px 26px;
-  border: 1px solid rgba(94, 79, 65, 0.08);
+  border: 1px solid var(--border);
   border-radius: 0;
   background:
-    linear-gradient(180deg, rgba(248, 242, 233, 0.96), rgba(242, 234, 223, 0.92));
+    linear-gradient(180deg, color-mix(in srgb, var(--bg) 96%, transparent), color-mix(in srgb, var(--surface-subtle) 92%, transparent));
   box-shadow: none;
 }
 
@@ -176,7 +176,7 @@ body[data-page="home"] .nav a {
   display: grid;
   gap: 10px;
   padding-bottom: 16px;
-  border-bottom: 1px solid rgba(94, 79, 65, 0.12);
+  border-bottom: 1px solid var(--border);
 }
 
 .subpage-rail-head h1,
@@ -207,7 +207,7 @@ body[data-page="home"] .nav a {
   gap: 10px;
   padding: 0 0 14px;
   border: 0;
-  border-bottom: 1px solid rgba(94, 79, 65, 0.1);
+  border-bottom: 1px solid var(--border);
   border-radius: 0;
   background: var(--card);
   box-shadow: none;
@@ -218,7 +218,7 @@ body[data-page="home"] .nav a {
   gap: 10px;
   padding: 0 0 16px;
   border: 0;
-  border-bottom: 1px solid rgba(94, 79, 65, 0.1);
+  border-bottom: 1px solid var(--border);
   border-radius: 0;
   background: transparent;
   box-shadow: none;
@@ -254,7 +254,7 @@ body[data-page="home"] .nav a {
   display: grid;
   gap: 4px;
   padding-top: 10px;
-  border-top: 1px solid rgba(94, 79, 65, 0.1);
+  border-top: 1px solid var(--border);
 }
 
 .subpage-side-list a {
@@ -278,54 +278,18 @@ body[data-page="home"] .nav a {
   align-items: center;
   min-height: 30px;
   padding: 0 10px;
-  border: 1px solid rgba(94, 79, 65, 0.12);
+  border: 1px solid var(--border);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.74);
+  background: var(--surface-subtle);
   color: var(--text-soft);
   font-size: 0.8rem;
-}
-
-body[data-page="notes"] .subpage-rail-card,
-body[data-page="notes"] .subpage-side-card {
-  border-color: rgba(255, 255, 255, 0.08);
-  background: linear-gradient(180deg, rgba(27, 24, 22, 0.96), rgba(20, 18, 17, 0.94));
-  box-shadow: none;
-}
-
-body[data-page="notes"] .subpage-sidebar-left {
-  background: linear-gradient(180deg, rgba(27, 24, 22, 0.985), rgba(20, 18, 17, 0.96));
-  border-right-color: rgba(255, 255, 255, 0.08);
-}
-
-body[data-page="notes"] .subpage-sidebar-right {
-  background: linear-gradient(180deg, rgba(24, 21, 19, 0.9), rgba(19, 17, 16, 0.82));
-  border-left-color: rgba(255, 255, 255, 0.08);
-}
-
-body[data-page="notes"] .subpage-rail-head p:last-child,
-body[data-page="notes"] .subpage-side-card p,
-body[data-page="notes"] .subpage-side-card li,
-body[data-page="notes"] .subpage-side-list small {
-  color: rgba(232, 222, 212, 0.68);
-}
-
-body[data-page="notes"] .subpage-side-card h3,
-body[data-page="notes"] .subpage-side-card h4,
-body[data-page="notes"] .subpage-side-list strong {
-  color: rgba(250, 245, 238, 0.96);
-}
-
-body[data-page="notes"] .subpage-side-chip {
-  border-color: rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(232, 222, 212, 0.74);
 }
 
 .subpage-content-intro {
   display: grid;
   gap: 10px;
   padding: 2px 2px 6px;
-  border-bottom: 1px solid rgba(94, 79, 65, 0.1);
+  border-bottom: 1px solid var(--border);
 }
 
 .subpage-content-intro .section-label,
@@ -339,12 +303,12 @@ body[data-page="notes"] .subpage-side-chip {
 }
 
 body[data-page="notes"] .subpage-content-intro {
-  border-bottom-color: rgba(255, 255, 255, 0.1);
+  border-bottom-color: var(--border);
 }
 
 body[data-page="notes"] .subpage-content-intro .section-label,
 body[data-page="notes"] .subpage-content-intro p:last-child {
-  color: rgba(232, 222, 212, 0.72);
+  color: var(--bg);
 }
 
 .page-titlebar {
@@ -384,12 +348,12 @@ body[data-page="notes"] .subpage-content-intro p:last-child {
 
 body[data-page="notes"] .page-titlebar .section-label,
 body[data-page="notes"] .page-titlebar .lead {
-  color: rgba(232, 222, 212, 0.72);
+  color: var(--bg);
 }
 
 body[data-page="notes"] .page-titlebar h1,
 body[data-page="notes"] .page-titlebar h2 {
-  color: rgba(250, 245, 238, 0.96);
+  color: var(--bg);
 }
 
 .writing-layout,

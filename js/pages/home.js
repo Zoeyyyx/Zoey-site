@@ -86,7 +86,7 @@ function renderStatDoodle(type) {
           .map((_, index) => {
             const x = 18 + (index % 4) * 13;
             const y = 7 + Math.floor(index / 4) * 8;
-            const fill = index === 11 || index === 14 ? "var(--color-yellow)" : "#0027BB";
+            const fill = index === 11 || index === 14 ? "var(--color-yellow)" : "var(--brand)";
             return `<circle cx="${x}" cy="${y}" r="3.4" fill="${fill}"></circle>`;
           })
           .join("")}

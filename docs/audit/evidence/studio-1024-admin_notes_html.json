@@ -1,0 +1,163 @@
+{
+ "errors": [],
+ "external": [
+  "cdn.jsdelivr.net"
+ ],
+ "status": 200,
+ "url": "/Zoey-site/admin/notes.html",
+ "info": {
+  "text": "Z\nZoey\n总览\n碎碎念\n视觉\n音乐\n文章\n退出\n碎碎念\n生成标题\n新建碎碎念\n测试\n2026.12.27\n已发布\n标题\n发布日期\n标签\n测试\n正文\n立即发布\n保存",
+  "wide": 1024,
+  "perf": {
+   "cls": 0.014406251907348632,
+   "long": [],
+   "lcp": [
+    56,
+    ""
+   ]
+  },
+  "calls": [
+   "admin_users",
+   "notes"
+  ],
+  "load": 61.29999999888241,
+  "paint": [
+   56,
+   56
+  ],
+  "res": [
+   [
+    "/Zoey-site/css/studio.css",
+    4369,
+    4069,
+    10
+   ],
+   [
+    "/Zoey-site/js/lib/runtime-config.js",
+    623,
+    323,
+    10
+   ],
+   [
+    "/Zoey-site/js/admin/notes.js",
+    2278,
+    1978,
+    10
+   ],
+   [
+    "/Zoey-site/js/admin/writing.js",
+    2159,
+    1859,
+    8
+   ],
+   [
+    "/Zoey-site/js/lib/supabase-client.js",
+    1214,
+    914,
+    7
+   ],
+   [
+    "/Zoey-site/js/admin/shared.js",
+    2125,
+    1825,
+    8
+   ],
+   [
+    "/Zoey-site/js/lib/utils.js",
+    1695,
+    1395,
+    8
+   ],
+   [
+    "/Zoey-site/js/services/notes-service.js",
+    1552,
+    1252,
+    8
+   ],
+   [
+    "/Zoey-site/js/admin/catalog.js",
+    1706,
+    1406,
+    5
+   ],
+   [
+    "/Zoey-site/js/lib/auth.js",
+    944,
+    644,
+    6
+   ],
+   [
+    "/Zoey-site/js/services/storage.js",
+    2247,
+    1947,
+    6
+   ],
+   [
+    "/Zoey-site/js/components/admin-nav.js",
+    2243,
+    1943,
+    6
+   ],
+   [
+    "/Zoey-site/assets/brand/zoey-v2.2.svg",
+    865,
+    565,
+    3
+   ],
+   [
+    "/Zoey-site/assets/brand/zoey-v2.2.ico",
+    42217,
+    41917,
+    3
+   ]
+  ],
+  "style": [
+   [
+    "topbar admin-topbar",
+    "flex",
+    "fixed",
+    "Inter, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "14px",
+    "rgb(25, 29, 37)",
+    "1",
+    "none",
+    "0px",
+    "0px",
+    "21.7px",
+    {
+     "x": 0,
+     "y": 0,
+     "width": 76,
+     "height": 900,
+     "top": 0,
+     "right": 76,
+     "bottom": 900,
+     "left": 0
+    }
+   ],
+   [
+    "subpage-main admin-main",
+    "block",
+    "static",
+    "Inter, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "14px",
+    "rgb(25, 29, 37)",
+    "1",
+    "none",
+    "0px",
+    "0px",
+    "21.7px",
+    {
+     "x": 76,
+     "y": 0,
+     "width": 948,
+     "height": 849.75,
+     "top": 0,
+     "right": 1024,
+     "bottom": 849.75,
+     "left": 76
+    }
+   ]
+  ]
+ }
+}

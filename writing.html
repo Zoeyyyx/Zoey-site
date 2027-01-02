@@ -138,49 +138,26 @@
     </div>
     </header>
 
-    <main class="subpage-main writing-shell">
+    <main class="subpage-main journal">
       <div class="subpage-system">
-        <aside class="subpage-sidebar-left writing-rail">
+        <aside class="subpage-sidebar-left">
           <div class="subpage-rail-card">
-            <div class="subpage-rail-head">
-              <h1>文章</h1>
-            </div>
-
-            <nav class="writing-category-nav" id="writingCategoryNav" aria-label="写作分类导航"></nav>
+            <div class="subpage-rail-head"><h1>文章</h1></div>
+            <nav class="journal-options" id="writingCategoryNav" aria-label="文章分类"></nav>
+            <nav class="journal-options" id="writingYears" aria-label="按年份筛选"></nav>
           </div>
         </aside>
-
-        <section class="subpage-content-main writing-stage">
-          <div class="writing-feed">
-            <div class="writing-sections" id="writingSections" aria-live="polite"></div>
+        <section class="subpage-content-main journal-feed" id="readingStart">
+          <div class="journal-entries">
+            <div id="writingSections" aria-live="polite">正在加载…</div>
           </div>
         </section>
-
         <aside class="subpage-sidebar-right">
-          <div class="subpage-rail-stack">
-            <section class="subpage-side-card writing-panel">
-              <h3>搜索</h3>
-              <label class="writing-search" for="writingSearchInput">
-                <span class="sr-only">搜索文章</span>
-                <input type="search" id="writingSearchInput" class="writing-search-input" placeholder="搜索标题、摘要、分类">
-              </label>
-            </section>
-
-            <section class="subpage-side-card writing-panel">
-              <h3>分类</h3>
-              <ul class="writing-meta-list" id="writingStats"></ul>
-            </section>
-
-            <section class="subpage-side-card writing-panel">
-              <h3>推荐文章</h3>
-              <div class="writing-side-stack" id="writingRecommended"></div>
-            </section>
-
-            <section class="subpage-side-card writing-panel">
-              <h3>最近更新</h3>
-              <div class="writing-side-stack" id="writingRecent"></div>
-            </section>
-          </div>
+          <label class="journal-search">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" id="writingSearchInput" aria-label="搜索文章" placeholder="搜索文章">
+        </label>
+          <div class="journal-excerpt" id="writingInfo" data-allow-copy aria-live="polite"></div>
         </aside>
       </div>
     </main>

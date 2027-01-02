@@ -1,0 +1,473 @@
+{
+ "errors": [
+  "Failed to load resource: net::ERR_FAILED"
+ ],
+ "external": [
+  "cdn.jsdelivr.net",
+  "fonts.googleapis.com"
+ ],
+ "status": 200,
+ "url": "/gallery.html",
+ "info": {
+  "text": "Zoey\n碎碎念\nNOTES\n视觉\nVISUAL\n音乐\nMUSIC\n文章\nWRITING\n探索\nEXPLORE\n视觉\n全部\n摄影\n绘画\n画册目录\n06\n01\n老闵行\n02\n江岸\n03\n雨后\n04\n西北的沙\n05\n校园散步",
+  "wide": 1425,
+  "perf": {
+   "cls": 0.0007736721965020576,
+   "long": [],
+   "lcp": [
+    300,
+    "album-art"
+   ]
+  },
+  "calls": [
+   "background_music_tracks"
+  ],
+  "load": 218.40000000037253,
+  "paint": [
+   208,
+   208
+  ],
+  "res": [
+   [
+    "/nav-fonts/brand.woff2",
+    1532,
+    1232,
+    12
+   ],
+   [
+    "/nav-fonts/zh.woff2",
+    3472,
+    3172,
+    19
+   ],
+   [
+    "/nav-fonts/en.woff2",
+    5636,
+    5336,
+    19
+   ],
+   [
+    "/app/site.css",
+    692,
+    392,
+    20
+   ],
+   [
+    "/node_modules/astro/components/ClientRouter.astro",
+    13903,
+    13603,
+    33
+   ],
+   [
+    "/@vite/client",
+    338984,
+    338684,
+    73
+   ],
+   [
+    "/node_modules/astro/components/ClientRouter.astro",
+    1226,
+    926,
+    29
+   ],
+   [
+    "/src/styles/navigation.css",
+    7243,
+    6943,
+    53
+   ],
+   [
+    "/node_modules/astro/components/viewtransitions.css",
+    1924,
+    1624,
+    57
+   ],
+   [
+    "/src/styles/gallery.css",
+    9503,
+    9203,
+    53
+   ],
+   [
+    "/src/styles/album-viewer.css",
+    5987,
+    5687,
+    99
+   ],
+   [
+    "/assets/brand/zoey-v2.2.svg",
+    865,
+    565,
+    84
+   ],
+   [
+    "/js/lib/runtime-config.js",
+    623,
+    323,
+    86
+   ],
+   [
+    "/app/site.js",
+    2499,
+    2199,
+    86
+   ],
+   [
+    "/css/base.css",
+    988,
+    688,
+    14
+   ],
+   [
+    "/css/shared.css",
+    3896,
+    3596,
+    31
+   ],
+   [
+    "/css/layout.css",
+    11749,
+    11449,
+    32
+   ],
+   [
+    "/css/sidebar.css",
+    11057,
+    10757,
+    53
+   ],
+   [
+    "/css/components.css",
+    8293,
+    7993,
+    53
+   ],
+   [
+    "/css/header.css",
+    9937,
+    9637,
+    53
+   ],
+   [
+    "/css/home.css",
+    27167,
+    26867,
+    57
+   ],
+   [
+    "/css/pages/notes.css",
+    33080,
+    32780,
+    61
+   ],
+   [
+    "/css/theme.css",
+    171505,
+    171205,
+    68
+   ],
+   [
+    "/@id/__x00__astro:transitions/client",
+    3200,
+    2900,
+    50
+   ],
+   [
+    "/node_modules/astro/dist/virtual-modules/prefetch.js",
+    818,
+    518,
+    56
+   ],
+   [
+    "/node_modules/vite/dist/client/env.mjs",
+    3690,
+    3390,
+    14
+   ],
+   [
+    "/node_modules/.vite/deps/astro_virtual-modules_transitions-router__js.js",
+    73941,
+    73641,
+    8
+   ],
+   [
+    "/node_modules/.vite/deps/astro_virtual-modules_transitions-types__js.js",
+    527,
+    227,
+    8
+   ],
+   [
+    "/node_modules/.vite/deps/astro_virtual-modules_transitions-events__js.js",
+    1607,
+    1307,
+    9
+   ],
+   [
+    "/node_modules/.vite/deps/astro_virtual-modules_transitions-swap-functions__js.js",
+    1888,
+    1588,
+    10
+   ],
+   [
+    "/node_modules/astro/dist/prefetch/index.js",
+    61358,
+    61058,
+    4
+   ],
+   [
+    "/js/components/background-music.js",
+    10584,
+    10284,
+    5
+   ],
+   [
+    "/js/components/global-header.js",
+    5475,
+    5175,
+    7
+   ],
+   [
+    "/js/components/sidebar.js",
+    3079,
+    2779,
+    7
+   ],
+   [
+    "/js/components/content-protection.js",
+    1975,
+    1675,
+    8
+   ],
+   [
+    "/@id/__x00__virtual:astro:adapter-config/client",
+    626,
+    326,
+    5
+   ],
+   [
+    "/node_modules/.vite/deps/events-_dVCnr9w.js",
+    12271,
+    11971,
+    6
+   ],
+   [
+    "/node_modules/.vite/deps/swap-functions-DXfITUTF.js",
+    36463,
+    36163,
+    7
+   ],
+   [
+    "/js/services/music-service.js",
+    8152,
+    7852,
+    5
+   ],
+   [
+    "/js/lib/site-config.js",
+    1065,
+    765,
+    5
+   ],
+   [
+    "/js/lib/supabase-client.js",
+    1214,
+    914,
+    6
+   ],
+   [
+    "/js/lib/utils.js",
+    4592,
+    4292,
+    6
+   ],
+   [
+    "/app/gallery.js",
+    15781,
+    15481,
+    5
+   ],
+   [
+    "/assets/brand/zoey-v2.2.svg",
+    865,
+    565,
+    3
+   ],
+   [
+    "/app/gallery-images.js",
+    3550,
+    3250,
+    6
+   ],
+   [
+    "/js/lib/auth.js",
+    2356,
+    2056,
+    6
+   ],
+   [
+    "/app/album-viewer.js",
+    16632,
+    16332,
+    6
+   ],
+   [
+    "/app/gallery-data.js",
+    4392,
+    4092,
+    6
+   ],
+   [
+    "/assets/brand/zoey-v2.2.ico",
+    42217,
+    41917,
+    4
+   ],
+   [
+    "/app/published.js",
+    996,
+    696,
+    3
+   ],
+   [
+    "/src/dev/gallery-fixtures.js",
+    14315,
+    14015,
+    6
+   ],
+   [
+    "/src/dev/gallery-reference.png",
+    2563260,
+    2562960,
+    24
+   ]
+  ],
+  "style": [
+   [
+    "topbar global-header zoey-header",
+    "flex",
+    "fixed",
+    "Inter, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "16px",
+    "rgb(31, 45, 74)",
+    "1",
+    "matrix(1, 0, 0, 1, 0, 0)",
+    {
+     "x": 0,
+     "y": 0,
+     "width": 1425,
+     "height": 88,
+     "top": 0,
+     "right": 1425,
+     "bottom": 88,
+     "left": 0
+    }
+   ],
+   [
+    "nav-sound",
+    "block",
+    "relative",
+    "Inter, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "16px",
+    "rgb(31, 45, 74)",
+    "1",
+    "none",
+    {
+     "x": 215.40625,
+     "y": 19.5,
+     "width": 136,
+     "height": 48,
+     "top": 19.5,
+     "right": 351.40625,
+     "bottom": 67.5,
+     "left": 215.40625
+    }
+   ],
+   [
+    "global-header-menu",
+    "none",
+    "static",
+    "Inter, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "16px",
+    "rgb(47, 37, 28)",
+    "1",
+    "none",
+    {
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 0,
+     "left": 0
+    }
+   ],
+   [
+    "subpage-main visual-page album-page",
+    "grid",
+    "static",
+    "\"Noto Serif SC\", \"Songti SC\", SimSun, Georgia, serif",
+    "16px",
+    "rgb(22, 36, 58)",
+    "1",
+    "none",
+    {
+     "x": 0,
+     "y": 88,
+     "width": 1425,
+     "height": 832,
+     "top": 88,
+     "right": 1425,
+     "bottom": 920,
+     "left": 0
+    }
+   ],
+   [
+    "subpage-sidebar-left",
+    "block",
+    "fixed",
+    "\"Noto Serif SC\", \"Songti SC\", SimSun, Georgia, serif",
+    "16px",
+    "rgb(22, 36, 58)",
+    "1",
+    "none",
+    {
+     "x": 0,
+     "y": 88,
+     "width": 259.1875,
+     "height": 812,
+     "top": 88,
+     "right": 259.1875,
+     "bottom": 900,
+     "left": 0
+    }
+   ]
+  ]
+ },
+ "steps": [
+  [
+   "[data-album-cover=fixture-4]",
+   "01 / 16",
+   true,
+   "Z 视界 04\n\n西北的沙"
+  ],
+  [
+   "[data-viewer-next]",
+   "02 / 16",
+   true,
+   "Z 视界 04\n\n西北的沙"
+  ],
+  [
+   "[data-viewer-filmstrip] button",
+   "01 / 16",
+   true,
+   "Z 视界 04\n\n西北的沙"
+  ],
+  [
+   "[data-viewer-back]",
+   "01 / 16",
+   false,
+   "Z 视界 04\n\n西北的沙"
+  ]
+ ]
+}

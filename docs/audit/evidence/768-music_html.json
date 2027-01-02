@@ -1,0 +1,341 @@
+{
+ "errors": [
+  "Failed to load resource: net::ERR_FAILED"
+ ],
+ "external": [
+  "cdn.jsdelivr.net",
+  "fonts.googleapis.com"
+ ],
+ "status": 200,
+ "url": "/Zoey-site/music.html",
+ "info": {
+  "text": "Zoey\n碎碎念\nNOTES\n视觉\nVISUAL\n音乐\nMUSIC\n文章\nWRITING\n探索\nEXPLORE\n音乐\n\n还没有已发布的音乐内容。\n\n音乐归档\n\n已发布 0 条\n\n最近更新\n暂无条目\n发布后会自动出现在这里",
+  "wide": 753,
+  "perf": {
+   "cls": 0.056975750204957556,
+   "long": [],
+   "lcp": [
+    156,
+    ""
+   ]
+  },
+  "calls": [
+   "background_music_tracks",
+   "music_items",
+   "music_reviews"
+  ],
+  "load": 170.5,
+  "paint": [
+   156,
+   156
+  ],
+  "res": [
+   [
+    "/Zoey-site/nav-fonts/brand.woff2",
+    1532,
+    1232,
+    28
+   ],
+   [
+    "/Zoey-site/nav-fonts/zh.woff2",
+    3472,
+    3172,
+    41
+   ],
+   [
+    "/Zoey-site/nav-fonts/en.woff2",
+    5636,
+    5336,
+    41
+   ],
+   [
+    "/Zoey-site/css/style.css",
+    895,
+    595,
+    44
+   ],
+   [
+    "/Zoey-site/astro-static/Layout.DNDI8Phn.css",
+    2130,
+    1830,
+    49
+   ],
+   [
+    "/Zoey-site/astro-static/ClientRouter.astro_astro_type_script_index_0_lang.B5ach58y.js",
+    6101,
+    5801,
+    49
+   ],
+   [
+    "/Zoey-site/assets/brand/zoey-v2.2.svg",
+    865,
+    565,
+    47
+   ],
+   [
+    "/Zoey-site/js/lib/runtime-config.js",
+    623,
+    323,
+    50
+   ],
+   [
+    "/Zoey-site/app/site.js",
+    1184,
+    884,
+    49
+   ],
+   [
+    "/Zoey-site/css/base.css",
+    988,
+    688,
+    11
+   ],
+   [
+    "/Zoey-site/css/shared.css",
+    1759,
+    1459,
+    17
+   ],
+   [
+    "/Zoey-site/css/sidebar.css",
+    2001,
+    1701,
+    17
+   ],
+   [
+    "/Zoey-site/css/layout.css",
+    2708,
+    2408,
+    18
+   ],
+   [
+    "/Zoey-site/css/header.css",
+    2570,
+    2270,
+    19
+   ],
+   [
+    "/Zoey-site/css/components.css",
+    2241,
+    1941,
+    19
+   ],
+   [
+    "/Zoey-site/css/home.css",
+    5845,
+    5545,
+    19
+   ],
+   [
+    "/Zoey-site/css/pages/writing.css",
+    3061,
+    2761,
+    22
+   ],
+   [
+    "/Zoey-site/css/pages/notes.css",
+    6102,
+    5802,
+    22
+   ],
+   [
+    "/Zoey-site/css/pages/tools.css",
+    1334,
+    1034,
+    22
+   ],
+   [
+    "/Zoey-site/css/pages/gallery.css",
+    3138,
+    2838,
+    23
+   ],
+   [
+    "/Zoey-site/css/admin.css",
+    4776,
+    4476,
+    24
+   ],
+   [
+    "/Zoey-site/css/theme.css",
+    26445,
+    26145,
+    30
+   ],
+   [
+    "/Zoey-site/js/components/background-music.js",
+    4152,
+    3852,
+    10
+   ],
+   [
+    "/Zoey-site/js/components/global-header.js",
+    2157,
+    1857,
+    11
+   ],
+   [
+    "/Zoey-site/js/components/sidebar.js",
+    1209,
+    909,
+    11
+   ],
+   [
+    "/Zoey-site/js/components/content-protection.js",
+    954,
+    654,
+    11
+   ],
+   [
+    "/Zoey-site/js/services/music-service.js",
+    1799,
+    1499,
+    8
+   ],
+   [
+    "/Zoey-site/js/lib/site-config.js",
+    1065,
+    765,
+    7
+   ],
+   [
+    "/Zoey-site/js/lib/supabase-client.js",
+    1214,
+    914,
+    4
+   ],
+   [
+    "/Zoey-site/js/lib/utils.js",
+    1695,
+    1395,
+    7
+   ],
+   [
+    "/Zoey-site/js/pages/music.js",
+    3310,
+    3010,
+    6
+   ],
+   [
+    "/Zoey-site/assets/brand/zoey-v2.2.svg",
+    865,
+    565,
+    5
+   ],
+   [
+    "/Zoey-site/assets/fonts/%E6%96%B9%E6%AD%A3%E5%B1%8F%E6%98%BE%E9%9B%85%E5%AE%8B.ttf",
+    2978868,
+    2978568,
+    28
+   ],
+   [
+    "/Zoey-site/assets/brand/zoey-v2.2.ico",
+    42217,
+    41917,
+    8
+   ]
+  ],
+  "style": [
+   [
+    "topbar global-header zoey-header",
+    "flex",
+    "fixed",
+    "Inter, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "16px",
+    "rgb(31, 45, 74)",
+    "1",
+    "matrix(1, 0, 0, 1, 0, 0)",
+    {
+     "x": 0,
+     "y": 0,
+     "width": 753,
+     "height": 88,
+     "top": 0,
+     "right": 753,
+     "bottom": 88,
+     "left": 0
+    }
+   ],
+   [
+    "nav-sound",
+    "block",
+    "relative",
+    "Inter, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "16px",
+    "rgb(31, 45, 74)",
+    "1",
+    "none",
+    {
+     "x": 147,
+     "y": 19.5,
+     "width": 102,
+     "height": 48,
+     "top": 19.5,
+     "right": 249,
+     "bottom": 67.5,
+     "left": 147
+    }
+   ],
+   [
+    "global-header-menu",
+    "none",
+    "static",
+    "Inter, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "16px",
+    "rgb(47, 37, 28)",
+    "1",
+    "none",
+    {
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 0,
+     "left": 0
+    }
+   ],
+   [
+    "subpage-main music-page",
+    "grid",
+    "static",
+    "Inter, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "16px",
+    "rgb(31, 45, 74)",
+    "1",
+    "none",
+    {
+     "x": 0,
+     "y": 88,
+     "width": 753,
+     "height": 832,
+     "top": 88,
+     "right": 753,
+     "bottom": 920,
+     "left": 0
+    }
+   ],
+   [
+    "subpage-sidebar-left",
+    "block",
+    "static",
+    "Inter, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "16px",
+    "rgb(31, 45, 74)",
+    "1",
+    "none",
+    {
+     "x": 0,
+     "y": 88,
+     "width": 753,
+     "height": 134.546875,
+     "top": 88,
+     "right": 753,
+     "bottom": 222.546875,
+     "left": 0
+    }
+   ]
+  ]
+ }
+}

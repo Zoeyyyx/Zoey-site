@@ -1,0 +1,225 @@
+{
+ "errors": [],
+ "external": [
+  "cdn.jsdelivr.net"
+ ],
+ "status": 200,
+ "url": "/Zoey-site/admin/notes.html",
+ "info": {
+  "text": "Z\nZoey\n总览\n碎碎念\n视觉\n音乐\n文章\n退出\n碎碎念\n生成标题\n新建碎碎念\n测试\n2026.12.27\n已发布\n标题\n发布日期\n标签\n测试\n正文\n立即发布\n保存",
+  "wide": 1440,
+  "perf": {
+   "cls": 0.01047605613425926,
+   "long": [],
+   "lcp": [
+    52,
+    ""
+   ]
+  },
+  "calls": [
+   "admin_users",
+   "notes"
+  ],
+  "load": 73,
+  "paint": [
+   52,
+   52
+  ],
+  "res": [
+   [
+    "/Zoey-site/css/studio.css",
+    4369,
+    4069,
+    11
+   ],
+   [
+    "/Zoey-site/js/lib/runtime-config.js",
+    623,
+    323,
+    11
+   ],
+   [
+    "/Zoey-site/js/admin/notes.js",
+    2278,
+    1978,
+    11
+   ],
+   [
+    "/Zoey-site/js/admin/writing.js",
+    2159,
+    1859,
+    6
+   ],
+   [
+    "/Zoey-site/js/admin/shared.js",
+    2125,
+    1825,
+    7
+   ],
+   [
+    "/Zoey-site/js/services/notes-service.js",
+    1552,
+    1252,
+    7
+   ],
+   [
+    "/Zoey-site/js/lib/supabase-client.js",
+    1214,
+    914,
+    7
+   ],
+   [
+    "/Zoey-site/js/lib/utils.js",
+    1695,
+    1395,
+    7
+   ],
+   [
+    "/Zoey-site/js/components/admin-nav.js",
+    2243,
+    1943,
+    7
+   ],
+   [
+    "/Zoey-site/js/services/storage.js",
+    2247,
+    1947,
+    7
+   ],
+   [
+    "/Zoey-site/js/admin/catalog.js",
+    1706,
+    1406,
+    7
+   ],
+   [
+    "/Zoey-site/js/lib/auth.js",
+    944,
+    644,
+    7
+   ],
+   [
+    "/Zoey-site/assets/brand/zoey-v2.2.svg",
+    865,
+    565,
+    3
+   ],
+   [
+    "/Zoey-site/assets/brand/zoey-v2.2.ico",
+    42217,
+    41917,
+    3
+   ]
+  ],
+  "style": [
+   [
+    "topbar admin-topbar",
+    "flex",
+    "fixed",
+    "Inter, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "14px",
+    "rgb(25, 29, 37)",
+    "1",
+    "none",
+    "0px",
+    "0px",
+    "21.7px",
+    {
+     "x": 0,
+     "y": 0,
+     "width": 76,
+     "height": 900,
+     "top": 0,
+     "right": 76,
+     "bottom": 900,
+     "left": 0
+    }
+   ],
+   [
+    "subpage-main admin-main",
+    "block",
+    "static",
+    "Inter, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "14px",
+    "rgb(25, 29, 37)",
+    "1",
+    "none",
+    "0px",
+    "0px",
+    "21.7px",
+    {
+     "x": 76,
+     "y": 0,
+     "width": 1364,
+     "height": 849.75,
+     "top": 0,
+     "right": 1440,
+     "bottom": 849.75,
+     "left": 76
+    }
+   ]
+  ]
+ },
+ "coverage": [
+  [
+   "/Zoey-site/css/studio.css",
+   14728,
+   6061
+  ],
+  [
+   "/Zoey-site/js/lib/runtime-config.js",
+   323,
+   323
+  ],
+  [
+   "/Zoey-site/js/admin/notes.js",
+   5954,
+   1885
+  ],
+  [
+   "/Zoey-site/js/admin/writing.js",
+   4110,
+   1106
+  ],
+  [
+   "/Zoey-site/js/lib/supabase-client.js",
+   914,
+   618
+  ],
+  [
+   "/Zoey-site/js/admin/shared.js",
+   3822,
+   1940
+  ],
+  [
+   "/Zoey-site/js/services/notes-service.js",
+   3516,
+   779
+  ],
+  [
+   "/Zoey-site/js/lib/utils.js",
+   4272,
+   786
+  ],
+  [
+   "/Zoey-site/js/components/admin-nav.js",
+   4179,
+   3391
+  ],
+  [
+   "/Zoey-site/js/services/storage.js",
+   3715,
+   690
+  ],
+  [
+   "/Zoey-site/js/admin/catalog.js",
+   2508,
+   533
+  ],
+  [
+   "/Zoey-site/js/lib/auth.js",
+   2071,
+   1024
+  ]
+ ]
+}

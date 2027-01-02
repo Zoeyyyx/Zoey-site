@@ -5,6 +5,9 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 <header transition:persist="site-header" class="topbar global-header zoey-header" aria-label="全站主导航">
     <div class="global-header-shell">
       <div class="global-header-brand-wrap">
+        <button class="menu-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="site-nav">
+          <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" aria-hidden="true"><path d="M2 6h20"/><path d="M2 12h20"/><path d="M2 18h20"/></svg>
+        </button>
         <a class="global-header-brand" href={base} aria-label="回到 Zoey 首页">
           <span class="global-header-brand-mark"><img src={base + "assets/brand/zoey-v2.2.svg"} alt="" fetchpriority="high" /></span>
           <span class="global-header-brand-name">Zoey</span>
@@ -12,17 +15,24 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
         <div class="nav-sound">
           <button type="button" disabled aria-label="播放背景音乐" aria-describedby="nav-sound-tip">
             <canvas aria-hidden="true"></canvas>
+            <span class="sound-invite" aria-hidden="true" hidden>
+              <span>单击播放／暂停</span>
+              <span>左右拖动切歌</span>
+            </span>
           </button>
           <div id="nav-sound-tip" class="nav-sound-tip" role="tooltip" hidden>
             <strong></strong>
             <span>单击播放/暂停 · 左右拖动切歌</span>
           </div>
         </div>
-        <button class="global-header-menu" type="button" aria-expanded="false" aria-controls="site-nav">
-          <span></span>
-          <span></span>
+        <form class="nav-search" role="search" action={base+"writing.html"} inert>
+          <input type="search" name="q" placeholder="搜索文章" aria-label="搜索文章"/>
+        </form>
+        <button class="search-toggle" type="button" aria-label="搜索文章" aria-expanded="false">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
         </button>
       </div>
+      <div class="nav-veil" aria-hidden="true"></div>
       <nav class="global-header-nav" id="site-nav" aria-label="全站主导航">
 
       <a

@@ -69,7 +69,7 @@ export function mountHome(signal) {
             .map((_, index) => {
               const x = 18 + (index % 4) * 13;
               const y = 7 + Math.floor(index / 4) * 8;
-              const fill = index === 11 || index === 14 ? "var(--color-yellow)" : "#0027BB";
+              const fill = index === 11 || index === 14 ? "var(--color-yellow)" : "var(--brand)";
               return `<circle cx="${x}" cy="${y}" r="3.4" fill="${fill}"></circle>`;
             })
             .join("")}
@@ -125,22 +125,18 @@ export function mountHome(signal) {
   function bindHomeHeroScrollEffect() {
     const hero = document.querySelector(".home-hero");
 
-    if (!hero || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document.documentElement.style.setProperty("--home-hero-scroll-progress", "0");
-      document.documentElement.style.setProperty("--home-hero-effect-progress", "0");
-      return;
-    }
+    if (!hero || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let ticking = false;
-
+    let previous = -1;
     const syncProgress = () => {
-      if (signal.aborted) return;
-      const scrollY = window.scrollY;
-      const progress = Math.min(Math.max(scrollY / 280, 0), 1);
-      const effectProgress = Math.min(Math.max((scrollY - 112) / 168, 0), 1);
-      document.documentElement.style.setProperty("--home-hero-scroll-progress", progress.toFixed(3));
-      document.documentElement.style.setProperty("--home-hero-effect-progress", effectProgress.toFixed(3));
       ticking = false;
+      if (signal.aborted) return;
+      // Only the hero uses this filter. Stop invalidating styles past its fade.
+      const progress = Math.min(Math.max((window.scrollY - 112) / 168, 0), 1);
+      if (progress === previous) return;
+      previous = progress;
+      hero.style.setProperty("--home-hero-effect-progress", progress.toFixed(3));
     };
 
     syncProgress();

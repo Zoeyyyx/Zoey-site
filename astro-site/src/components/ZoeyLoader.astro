@@ -1,0 +1,150 @@
+<canvas id="zoey-tide" transition:persist="zoey-tide" aria-hidden="true" hidden
+  style="position:fixed;inset:auto 0 0;width:100%;height:calc(100% - var(--global-header-height,88px));z-index:290;pointer-events:none;display:none"></canvas>
+<script is:inline>
+(() => {
+  if (window.__zoeyTide) return;
+  window.__zoeyTide = true;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const paper='#F7F7F4', base='#FFFADF', back='#F8F1B5', front='#F0E49D', filled='#002FA7';
+  const clamp=x=>Math.max(0,Math.min(1,x));
+  const ease=x=>{x=clamp(x);return x*x*(3-2*x)};
+  let canvas,ctx,raf,timer,start,ready,fill,spread,lift,tail,w,h;
+  function resize(){
+    if (!canvas) return;
+    const top = document.querySelector('.zoey-header')?.getBoundingClientRect().bottom;
+    if (top > 0) canvas.style.height = 'calc(100% - ' + top + 'px)';
+    w = canvas.clientWidth;
+    h = canvas.clientHeight;
+    // Cap the backing store on retina and large displays.
+    const d = Math.min(devicePixelRatio || 1, 2, Math.sqrt(3000000 / Math.max(1,w*h)));
+    canvas.width = Math.max(1,Math.round(w*d));
+    canvas.height = Math.max(1,Math.round(h*d));
+    ctx.setTransform(d,0,0,d,0,0);
+  }
+  let dirty = false;
+  let filledShown = false;
+  const observer = new ResizeObserver(() => { dirty = true; });
+  function watchHeader(){
+    observer.disconnect();
+    const header = document.querySelector('.zoey-header');
+    if (header) observer.observe(header);
+    observer.observe(document.documentElement);
+    dirty = true;
+  }
+  function stop(){
+    cancelAnimationFrame(raf); clearTimeout(timer);
+    if(canvas){canvas.hidden=true;canvas.style.display='none';canvas.width=1;canvas.height=1}
+    observer.disconnect();
+    canvas=null;
+    navigation=null;
+  }
+  function begin(first){
+    stop();
+    if(reduce.matches)return;
+    canvas=document.getElementById('zoey-tide');
+    if(!canvas)return;
+    ctx=canvas.getContext('2d');
+    if(!ctx){stop();return}
+    filledShown = false;
+    fill=first?430:175;
+    start=performance.now(); ready=Infinity;
+    canvas.hidden=false;canvas.style.display='block';
+    watchHeader();
+    timer=setTimeout(stop,8000);
+    frame(start);
+  }
+  function done(){
+    if (!canvas || navigation || Number.isFinite(ready)) return;
+    ready=performance.now();
+    const elapsed=ready-start;
+    const first=fill===430;
+    tail=Math.max(72,fill-elapsed);
+    spread=first?210:105;
+    lift=first?260:145;
+  }
+  function frame(now){
+    if(!canvas)return;
+    const t=Math.max(0,now-start);
+    // Slow requests hover near 86%. Reserve the final rise until ready.
+    const wait=Math.min(t,ready-start);
+    const p0=.86*(1-Math.exp(-wait/(fill*.51)));
+    if (!Number.isFinite(ready)) { tail=spread=lift=1; }
+    const p=p0+(1-p0)*ease((now-ready)/tail);
+    // A frame can skip the exact fill endpoint. Show the solid Z once before expanding.
+    const phase = !filledShown && p === 1 ? 0 : now-ready-tail;
+    if (p === 1) filledShown = true;
+    const m=ease(phase/spread),r=ease((phase-spread)/lift);
+    if(r>=1){stop();return}
+    if (dirty) { resize(); dirty = false; }
+    if (!w || !h) { stop(); return; }
+    const c=ctx,s=Math.min(h*.4,w*.63);
+    c.clearRect(0,0,w,h);
+    function surface(y,amp,span,angle,above){
+      c.beginPath();c.moveTo(0,above?0:h);
+      for(let i=0;i<=120;i++){
+        const x=w*i/120, a=(x-w/2)/span*6.28;
+        c.lineTo(x,y+amp*(.76*Math.sin(a+angle)+.24*Math.sin(1.65*a-angle*.71)));
+      }
+      c.lineTo(w,above?0:h);c.closePath();
+    }
+    if(m===1){
+      surface(h*(1.09-1.18*r),h*.075,w*1.1,t*.005,true);
+      c.fillStyle=front;c.fill();
+    }else{
+      c.fillStyle=paper;c.fillRect(0,0,w,h);
+      // Move both inner corners outward so the Z opens into a full sheet.
+      const a=w/2+2,b=h/2+2;
+      const pts=[[-.425,-.5,-a,-b],[.43,-.5,a,-b],[.43,-.295,a,-b*.46],
+        [-.092,.26,a,b*.46],[.445,.26,a,b*.75],[.445,.5,a,b],
+        [-.445,.5,-a,b],[-.445,.295,-a,b*.46],[.082,-.26,-a,-b*.46],[-.425,-.26,-a,-b*.75]];
+      c.save();c.beginPath();
+      pts.forEach(([x,y,X,Y])=>{
+        const k=m;
+        c.lineTo(w/2+x*s*(1-k)+X*k,h/2+y*s*(1-m)+Y*m);
+      });
+      c.closePath();c.clip();
+      // The blue belongs only to the completed Z, before the sheet expands.
+      const sheet = phase > 0 ? front : (p === 1 ? filled : base);
+      c.fillStyle=sheet;c.fillRect(0,0,w,h);
+      if(p<1){
+        const y=h/2+s*(.59-1.18*p);
+        surface(y-.032*s,.041*s,s*1.1,-t*.006+1,false);
+        c.fillStyle=back;c.fill();
+        surface(y,.039*s,s*.91,t*.007,false);
+        c.fillStyle=front;c.fill();
+      }
+      c.restore();
+    }
+    raf=requestAnimationFrame(frame);
+  }
+  // One persisted canvas per document. Only the matching swap can release it.
+  let navigation = null;
+  begin(true);
+  document.addEventListener('zoey:content-ready', done);
+
+  document.addEventListener('astro:before-preparation', event => {
+    const {from, to, signal} = event;
+    if (signal.aborted || event.defaultPrevented ||
+        (from.pathname === to.pathname && from.search === to.search)) return;
+    // Reuse the current fill when another destination supersedes a pending one.
+    if (!canvas || Number.isFinite(ready)) begin(false);
+    if (!canvas) return;
+    navigation = signal;
+    const cancel = () => requestAnimationFrame(() => {
+      if (navigation === signal) stop();
+    });
+    signal.addEventListener('abort', cancel, {once:true});
+    queueMicrotask(() => { if (event.defaultPrevented) cancel(); });
+  });
+  document.addEventListener('astro:before-swap', event => {
+    if (navigation !== event.signal) return;
+    document.addEventListener('astro:after-swap', () => {
+      if (navigation !== event.signal) return;
+      navigation = null;
+      if (canvas) watchHeader();
+    }, {once:true});
+  });
+  window.addEventListener('pagehide', stop);
+  reduce.addEventListener('change', stop);
+})();
+</script>

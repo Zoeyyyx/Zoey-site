@@ -1,0 +1,56 @@
+{
+ "errors": [
+  "404/Zoey-site/admin/",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ],
+ "external": [],
+ "status": 404,
+ "url": "/Zoey-site/admin/",
+ "info": {
+  "text": "404: Not Found (trailingSlash is set to \"never\")\nPath: /admin/",
+  "wide": 1024,
+  "perf": {
+   "cls": 0,
+   "long": [],
+   "lcp": [
+    52,
+    ""
+   ]
+  },
+  "load": 30.199999999254942,
+  "paint": [
+   52,
+   52
+  ],
+  "res": [
+   [
+    "/favicon.ico",
+    0,
+    0,
+    12
+   ]
+  ],
+  "style": [
+   [
+    "center",
+    "flex",
+    "static",
+    "ui-monospace, Menlo, Monaco, \"Cascadia Mono\", \"Segoe UI Mono\", \"Roboto Mono\", \"Oxygen Mono\", \"Ubuntu Monospace\", \"Source Code Pro\", \"Fira Mono\", \"Droid Sans Mono\", \"Courier New\", monospace",
+    "16px",
+    "rgb(203, 200, 208)",
+    "1",
+    "none",
+    {
+     "x": 0,
+     "y": 0,
+     "width": 1024,
+     "height": 900,
+     "top": 0,
+     "right": 1024,
+     "bottom": 900,
+     "left": 0
+    }
+   ]
+  ]
+ }
+}

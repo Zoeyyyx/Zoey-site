@@ -11,24 +11,24 @@ const CATEGORY_BOOKS = [
     title: "Drawing",
     label: "画画",
     subtitle: "画画集",
-    accent: "#f2b705",
-    coverTone: "#18345c"
+    accent: "var(--highlight)",
+    coverTone: "var(--text-primary)"
   },
   {
     key: "photo",
     title: "Photography",
     label: "摄影",
     subtitle: "摄影集",
-    accent: "#0027bb",
-    coverTone: "#43506f"
+    accent: "var(--brand)",
+    coverTone: "var(--text-primary)"
   },
   {
     key: "misc",
     title: "Fragments",
     label: "杂项",
     subtitle: "碎片集",
-    accent: "#b9b5d8",
-    coverTone: "#26306d"
+    accent: "var(--brand)",
+    coverTone: "var(--text-primary)"
   }
 ];
 

@@ -4,20 +4,20 @@
 
 /* Keep header typography and alignment independent of the page's text styles. */
 html body .zoey-header.topbar {
-  --nav-ink: #111;
-  --nav-muted: #666;
-  --nav-blue: #0027bb;
-  --nav-gold: #f2b705;
+  --nav-ink: var(--text-primary);
+  --nav-muted: var(--text-secondary);
+  --nav-blue: var(--brand);
+  --nav-gold: var(--highlight);
   --nav-icon-size: 20px;
   --nav-icon-gap: 12px;
-  background: #fbf5e8;
+  background: var(--bg);
   font-synthesis: none;
   backdrop-filter: none;
   transition: none;
 }
 
 html body .zoey-header .global-header-brand-mark {
-  color: #fff;
+  color: var(--bg);
   background: var(--nav-blue);
   font: 400 24px/1 NavBrand, "Times New Roman", serif;
   letter-spacing: normal;
@@ -98,7 +98,7 @@ html body .zoey-header .global-header-icon svg {
 
 @media (max-width: 640px) {
   html body .zoey-header .global-header-nav {
-    background: #fff7e8;
+    background: var(--surface-light);
   }
 }
 
@@ -137,8 +137,8 @@ html body .zoey-header .global-header-icon svg {
   left: 50%;
   transform: translateX(-50%);
   padding: 7px 10px;
-  background: #f9f4e9;
-  color: #253958;
+  background: var(--surface-light);
+  color: var(--brand);
   text-align: center;
   pointer-events: none;
   white-space: nowrap;
@@ -170,4 +170,55 @@ html body .zoey-header .global-header-icon svg {
 
 @media (min-width: 1200px) {
   .nav-sound { width: 136px; }
+}
+
+/* First-visit playback hint stays out of the header's flex layout. */
+.nav-sound button { overflow: visible; }
+.nav-sound .sound-invite {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 8px 18px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  color: var(--text-secondary);
+  font: 400 13px/1.6 Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: .025em;
+  white-space: nowrap;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 240ms ease;
+  pointer-events: none;
+  user-select: none;
+}
+.sound-invite span { display: block; }
+.nav-sound .sound-invite.is-visible { opacity: 1; pointer-events: auto; }
+.sound-invite::before, .sound-invite::after {
+  content: "";
+  position: absolute;
+  left: -13px;
+  bottom: 10px;
+  width: 16px;
+  height: 12px;
+  background: var(--surface-light);
+  clip-path: polygon(0 100%,100% 0,100% 94%);
+}
+.sound-invite::after { left: -10px; bottom: 11px; background: var(--bg); }
+.nav-sound .sound-invite.below {
+  left: 50%;
+  top: calc(100% + 12px);
+  transform: translateX(-50%);
+}
+.sound-invite.below::before,.sound-invite.below::after {
+  left: calc(50% - 9px);
+  top: -9px;
+  width: 18px;
+  height: 10px;
+  clip-path: polygon(50% 0,100% 100%,0 100%);
+}
+.sound-invite.below::after { top: -7px; }
+@media (prefers-reduced-motion: reduce) {
+  .nav-sound .sound-invite { transition: none; }
 }

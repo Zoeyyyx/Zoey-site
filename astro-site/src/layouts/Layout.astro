@@ -1,5 +1,6 @@
 ---
 import { ClientRouter } from 'astro:transitions';
+import ZoeyLoader from '../components/ZoeyLoader.astro';
 import Header from '../components/Header.astro';
 import HeaderFonts from '../components/HeaderFonts.astro';
 import '../styles/navigation.css';
@@ -20,13 +21,13 @@ if (['writing', 'writing-article', 'music'].includes(page)) styles.push('pages/w
 if (page === 'tools') styles.push('pages/tools');
 if (['writing', 'writing-article', 'music', 'tools'].includes(page)) styles.push('pages/section-responsive');
 styles.push('theme');
-const isSubpage = page === 'notes' || page === 'gallery' || ['writing','music','tools'].includes(page);
+const isSubpage = page === 'notes' || page === 'gallery' || ['writing','writing-article','music','tools'].includes(page);
 ---
 <!doctype html>
 <html lang="zh-CN" transition:animate="none">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <link rel="icon" sizes="any" href={base + "assets/brand/zoey-v2.2.ico"} />
   <link rel="icon" type="image/png" sizes="32x32" href={base + "assets/brand/zoey-v2.2-32.png"} />
   <link rel="icon" type="image/svg+xml" sizes="any" href={base + "assets/brand/zoey-v2.2.svg"} />
@@ -37,11 +38,12 @@ const isSubpage = page === 'notes' || page === 'gallery' || ['writing','music','
   <HeaderFonts />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link media="print" onload="this.setAttribute('media','all')" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Playfair+Display:wght@600;700&display=optional" rel="stylesheet">
+  <link media="print" onload="this.setAttribute('media','all')" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=optional" rel="stylesheet">
   {styles.map(name => <link rel="stylesheet" href={base + 'css/' + name + '.css'} />)}
   <ClientRouter fallback="swap" />
 </head>
 <body data-page={page} data-nav-active={active} class:list={{'site-section': isSubpage}}>
+  <ZoeyLoader />
   <div class:list={shell || {'page-shell subpage-frame': isSubpage, 'notes-shell': page === 'notes'}} style={page === 'home' ? 'display:contents' : undefined}>
     <Header page={active} />
     <slot />

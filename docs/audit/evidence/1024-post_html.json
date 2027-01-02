@@ -1,0 +1,345 @@
+{
+ "errors": [
+  "Failed to load resource: net::ERR_FAILED"
+ ],
+ "external": [
+  "cdn.jsdelivr.net",
+  "fonts.googleapis.com"
+ ],
+ "status": 200,
+ "url": "/Zoey-site/post.html",
+ "info": {
+  "text": "Zoey\n碎碎念\nNOTES\n视觉\nVISUAL\n音乐\nMUSIC\n文章\nWRITING\n探索\nEXPLORE\n文章\n返回写作页\n回到文章列表继续浏览\n\nWRITING / DETAIL\n\n加载中\n\n文章摘要会在这里显示",
+  "wide": 1009,
+  "perf": {
+   "cls": 0.008740965525309246,
+   "long": [],
+   "lcp": [
+    156,
+    ""
+   ]
+  },
+  "calls": [
+   "background_music_tracks"
+  ],
+  "load": 186.80000000074506,
+  "paint": [
+   156,
+   156
+  ],
+  "res": [
+   [
+    "/Zoey-site/nav-fonts/brand.woff2",
+    1532,
+    1232,
+    28
+   ],
+   [
+    "/Zoey-site/nav-fonts/zh.woff2",
+    3472,
+    3172,
+    40
+   ],
+   [
+    "/Zoey-site/nav-fonts/en.woff2",
+    5636,
+    5336,
+    40
+   ],
+   [
+    "/Zoey-site/css/style.css",
+    895,
+    595,
+    40
+   ],
+   [
+    "/Zoey-site/astro-static/ClientRouter.astro_astro_type_script_index_0_lang.B5ach58y.js",
+    6101,
+    5801,
+    42
+   ],
+   [
+    "/Zoey-site/assets/brand/zoey-v2.2.svg",
+    865,
+    565,
+    42
+   ],
+   [
+    "/Zoey-site/astro-static/Layout.DNDI8Phn.css",
+    2130,
+    1830,
+    42
+   ],
+   [
+    "/Zoey-site/js/lib/runtime-config.js",
+    623,
+    323,
+    44
+   ],
+   [
+    "/Zoey-site/app/site.js",
+    1184,
+    884,
+    45
+   ],
+   [
+    "/Zoey-site/css/base.css",
+    988,
+    688,
+    12
+   ],
+   [
+    "/Zoey-site/css/shared.css",
+    1759,
+    1459,
+    15
+   ],
+   [
+    "/Zoey-site/css/layout.css",
+    2708,
+    2408,
+    16
+   ],
+   [
+    "/Zoey-site/css/sidebar.css",
+    2001,
+    1701,
+    16
+   ],
+   [
+    "/Zoey-site/css/components.css",
+    2241,
+    1941,
+    18
+   ],
+   [
+    "/Zoey-site/css/header.css",
+    2570,
+    2270,
+    17
+   ],
+   [
+    "/Zoey-site/css/home.css",
+    5845,
+    5545,
+    19
+   ],
+   [
+    "/Zoey-site/css/pages/notes.css",
+    6102,
+    5802,
+    19
+   ],
+   [
+    "/Zoey-site/css/pages/writing.css",
+    3061,
+    2761,
+    21
+   ],
+   [
+    "/Zoey-site/css/pages/tools.css",
+    1334,
+    1034,
+    21
+   ],
+   [
+    "/Zoey-site/css/pages/gallery.css",
+    3138,
+    2838,
+    22
+   ],
+   [
+    "/Zoey-site/css/admin.css",
+    4776,
+    4476,
+    22
+   ],
+   [
+    "/Zoey-site/css/theme.css",
+    26445,
+    26145,
+    25
+   ],
+   [
+    "/Zoey-site/assets/fonts/%E6%96%B9%E6%AD%A3%E5%B1%8F%E6%98%BE%E9%9B%85%E5%AE%8B.ttf",
+    2978868,
+    2978568,
+    58
+   ],
+   [
+    "/Zoey-site/js/components/background-music.js",
+    4152,
+    3852,
+    18
+   ],
+   [
+    "/Zoey-site/js/components/sidebar.js",
+    1209,
+    909,
+    19
+   ],
+   [
+    "/Zoey-site/js/components/global-header.js",
+    2157,
+    1857,
+    19
+   ],
+   [
+    "/Zoey-site/js/components/content-protection.js",
+    954,
+    654,
+    19
+   ],
+   [
+    "/Zoey-site/js/services/music-service.js",
+    1799,
+    1499,
+    8
+   ],
+   [
+    "/Zoey-site/js/lib/site-config.js",
+    1065,
+    765,
+    7
+   ],
+   [
+    "/Zoey-site/js/lib/supabase-client.js",
+    1214,
+    914,
+    6
+   ],
+   [
+    "/Zoey-site/js/lib/utils.js",
+    1695,
+    1395,
+    7
+   ],
+   [
+    "/Zoey-site/js/pages/post.js",
+    1054,
+    754,
+    9
+   ],
+   [
+    "/Zoey-site/assets/brand/zoey-v2.2.svg",
+    865,
+    565,
+    7
+   ],
+   [
+    "/Zoey-site/js/services/posts-service.js",
+    977,
+    677,
+    7
+   ],
+   [
+    "/Zoey-site/assets/brand/zoey-v2.2.ico",
+    42217,
+    41917,
+    4
+   ]
+  ],
+  "style": [
+   [
+    "topbar global-header zoey-header",
+    "flex",
+    "fixed",
+    "Inter, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "16px",
+    "rgb(31, 45, 74)",
+    "1",
+    "matrix(1, 0, 0, 1, 0, 0)",
+    {
+     "x": 0,
+     "y": 0,
+     "width": 1009,
+     "height": 88,
+     "top": 0,
+     "right": 1009,
+     "bottom": 88,
+     "left": 0
+    }
+   ],
+   [
+    "nav-sound",
+    "block",
+    "relative",
+    "Inter, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "16px",
+    "rgb(31, 45, 74)",
+    "1",
+    "none",
+    {
+     "x": 159.796875,
+     "y": 19.5,
+     "width": 160,
+     "height": 48,
+     "top": 19.5,
+     "right": 319.796875,
+     "bottom": 67.5,
+     "left": 159.796875
+    }
+   ],
+   [
+    "global-header-menu",
+    "none",
+    "static",
+    "Inter, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "16px",
+    "rgb(47, 37, 28)",
+    "1",
+    "none",
+    {
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 0,
+     "left": 0
+    }
+   ],
+   [
+    "subpage-main article-main",
+    "grid",
+    "static",
+    "Inter, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "16px",
+    "rgb(31, 45, 74)",
+    "1",
+    "none",
+    {
+     "x": 0,
+     "y": 88,
+     "width": 1009,
+     "height": 842,
+     "top": 88,
+     "right": 1009,
+     "bottom": 930,
+     "left": 0
+    }
+   ],
+   [
+    "subpage-sidebar-left",
+    "grid",
+    "fixed",
+    "Inter, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "16px",
+    "rgb(31, 45, 74)",
+    "1",
+    "none",
+    {
+     "x": 0,
+     "y": 88,
+     "width": 245.75,
+     "height": 812,
+     "top": 88,
+     "right": 245.75,
+     "bottom": 900,
+     "left": 0
+    }
+   ]
+  ]
+ }
+}

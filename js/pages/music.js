@@ -3,7 +3,10 @@ import {
   listPublishedMusicItems,
   listPublishedMusicReviews
 } from "../services/music-service.js";
-import { ensureArray, escapeHtml, formatDate, getSearchParam, renderRichText } from "../lib/utils.js";
+import { ensureArray, escapeHtml, formatDate, getSearchParam } from "../lib/utils.js";
+
+import { setupReader } from "./reader.js";
+import { restoreList, rememberList, connectBack } from "./reading-nav.js";
 
 export function mountPage(signal) {
   const musicRoot = document.querySelector("#musicList");
@@ -88,7 +91,7 @@ export function mountPage(signal) {
 
   function renderReviewCard(review) {
     return `
-      <article class="paper content-card music-review-card">
+      <article class="music-review-card">
         <a class="music-review-cover" href="music.html?review=${encodeURIComponent(review.slug)}" aria-label="阅读 ${escapeHtml(review.title)}">
           ${renderCover(review.cover_url, review.title)}
         </a>
@@ -194,12 +197,10 @@ export function mountPage(signal) {
     }
 
     musicRoot.innerHTML = `
-      <article class="paper content-card music-review-detail">
-        <a class="music-back-link" href="music.html">← 返回 Music</a>
+      <article class="music-review-detail reader">
+
         <div class="music-review-hero">
-          <div class="music-review-cover music-review-cover-large">
-            ${renderCover(review.cover_url, review.title)}
-          </div>
+          ${review.cover_url ? `<div class="music-review-cover music-review-cover-large">${renderCover(review.cover_url, review.title)}</div>` : ""}
           <div class="music-review-hero-copy">
 
             <h2>${escapeHtml(review.title)}</h2>
@@ -217,7 +218,7 @@ export function mountPage(signal) {
         ${buildPlayer(review)}
 
         <div class="article-body music-review-body">
-          ${renderRichText(review.review_body || review.review_short || "还没有写入完整乐评。")}
+
         </div>
 
         ${
@@ -267,13 +268,24 @@ export function mountPage(signal) {
 
     try {
       if (reviewSlug) {
+        const main = musicRoot.closest("main");
+        main.classList.add("reading");
+        main.querySelector(".subpage-rail-head").innerHTML = '<a class="reader-back" href="music.html"><svg width="22" height="20" viewBox="0 0 22 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 10H2m8-8-8 8 8 8"/></svg>返回音乐</a>';
+        connectBack(signal);
         const review = await getPublishedMusicReviewBySlug(reviewSlug);
         if (signal.aborted) return;
         renderReviewDetail(review);
-        renderSidebarMeta({ items: [], reviews: [review] });
+        const { renderProse } = await import("../lib/prose.js");
+        if (signal.aborted) return;
+        renderProse(musicRoot.querySelector(".article-body"), review.review_body || review.review_short);
+        if (!setupReader(signal)) {
+          const [items, reviews] = await Promise.allSettled([listPublishedMusicItems(), listPublishedMusicReviews()]);
+          if (!signal.aborted) renderSidebarMeta({ items: items.value || [], reviews: reviews.value || [review] });
+        }
         return;
       }
 
+      rememberList(signal);
       const [tracks, articles] = await Promise.allSettled([listPublishedMusicItems(), listPublishedMusicReviews()]);
       const items = tracks.value ?? [];
       const reviews = articles.value ?? [];
@@ -281,7 +293,9 @@ export function mountPage(signal) {
       renderMusicPage({ items, reviews, itemError: tracks.status === "rejected", reviewError: articles.status === "rejected" });
       if (location.hash.startsWith("#track-")) document.getElementById(location.hash.slice(1))?.scrollIntoView();
       renderSidebarMeta({ items, reviews });
+      restoreList(signal);
     } catch (error) {
+      if (signal.aborted) return;
       if (musicRoot) {
         musicRoot.innerHTML = '<p class="writing-empty">音乐内容暂时无法读取，请先完成 Supabase 配置。</p>';
       }
@@ -289,7 +303,7 @@ export function mountPage(signal) {
     }
   }
 
-  initMusicPage();
+  return initMusicPage();
 }
 
 if (!document.querySelector(".zoey-header")) mountPage(new AbortController().signal);

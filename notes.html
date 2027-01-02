@@ -146,19 +146,44 @@
               <h1>碎碎念</h1>
             </div>
 
-            <div class="notes-view-switch" role="tablist" aria-label="碎碎念视图切换">
-              <button class="view-toggle is-active" type="button" data-view-target="timeline" aria-pressed="true">时间线</button>
-              <button class="view-toggle" type="button" data-view-target="cards" aria-pressed="false">卡片</button>
-              <button class="view-toggle" type="button" data-view-target="graph" aria-pressed="false">关系</button>
+            <div class="notes-view-switch" role="group" aria-label="碎碎念视图切换">
+              <button class="view-toggle is-active" type="button" data-view-target="timeline" aria-pressed="true">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <path d="M6 8v5m0 6v5M13 5h15M13 16h10M13 27h15"/>
+                  <circle class="mode-point" cx="6" cy="5" r="2.5"/>
+                  <circle class="mode-point" cx="6" cy="16" r="2.9"/>
+                  <circle class="mode-point" cx="6" cy="27" r="2.5"/>
+                </svg>
+                时间线
+              </button>
+              <button class="view-toggle" type="button" data-view-target="cards" aria-pressed="false">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <g fill="currentColor" stroke="none">
+                    <rect x="1" y="3" width="13.5" height="26" rx="3"/>
+                    <rect class="mode-upper" x="17.5" y="3" width="13.5" height="8" rx="3"/>
+                    <rect class="mode-lower" x="17.5" y="14" width="13.5" height="15" rx="3"/>
+                  </g>
+                </svg>
+                卡片
+              </button>
+              <button class="view-toggle" type="button" data-view-target="graph" aria-pressed="false">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <g class="mode-spokes">
+                    <path d="M16 16 11 4M16 16 25 5M16 16 28 20M16 16 20 28M16 16 5 23M16 16 4 12"/>
+                    <circle cx="11" cy="4" r="2.6"/><circle cx="25" cy="5" r="2.6"/>
+                    <circle cx="28" cy="20" r="2.6"/><circle cx="20" cy="28" r="2.6"/>
+                    <circle cx="5" cy="23" r="2.6"/><circle cx="4" cy="12" r="2.6"/>
+                  </g>
+                  <circle class="mode-hub" cx="16" cy="16" r="4.2"/>
+                </svg>
+                关系
+              </button>
             </div>
 
-            <div class="notes-rail-section" data-notes-control="months">
-              <div class="notes-rail-section__head">
-                <p class="section-label">Months</p>
-                <button class="notes-filter-reset" type="button" data-filter-action="clear-month">全部</button>
-              </div>
+            <nav class="notes-rail-section" data-notes-control="months" aria-label="按时间浏览">
+              <button class="notes-filter-reset" type="button" data-filter-action="clear-month" aria-pressed="true">全部</button>
               <div id="notesMonthArchive" class="notes-month-archive" aria-label="月份归档"></div>
-            </div>
+            </nav>
           </div>
         </aside>
 

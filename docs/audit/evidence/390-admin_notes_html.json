@@ -1,0 +1,93 @@
+{
+ "errors": [],
+ "external": [
+  "cdn.jsdelivr.net",
+  "cdn.jsdelivr.net"
+ ],
+ "status": 200,
+ "url": "/Zoey-site/admin/login.html",
+ "info": {
+  "text": "管理员登录\n邮箱\n密码\n登录后台",
+  "wide": 390,
+  "perf": {
+   "cls": 0,
+   "long": [],
+   "lcp": [
+    60,
+    ""
+   ]
+  },
+  "calls": [],
+  "load": 64.90000000037253,
+  "paint": [
+   60,
+   60
+  ],
+  "res": [
+   [
+    "/Zoey-site/css/studio.css",
+    4369,
+    4069,
+    21
+   ],
+   [
+    "/Zoey-site/js/lib/runtime-config.js",
+    623,
+    323,
+    19
+   ],
+   [
+    "/Zoey-site/js/admin/login.js",
+    1287,
+    987,
+    21
+   ],
+   [
+    "/Zoey-site/js/lib/auth.js",
+    944,
+    644,
+    7
+   ],
+   [
+    "/Zoey-site/js/lib/supabase-client.js",
+    1214,
+    914,
+    5
+   ],
+   [
+    "/Zoey-site/assets/brand/zoey-v2.2.svg",
+    865,
+    565,
+    7
+   ],
+   [
+    "/Zoey-site/assets/brand/zoey-v2.2.ico",
+    42217,
+    41917,
+    5
+   ]
+  ],
+  "style": [
+   [
+    "admin-login-main",
+    "grid",
+    "static",
+    "Inter, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "14px",
+    "rgb(25, 29, 37)",
+    "1",
+    "none",
+    {
+     "x": 0,
+     "y": 0,
+     "width": 390,
+     "height": 844,
+     "top": 0,
+     "right": 390,
+     "bottom": 844,
+     "left": 0
+    }
+   ]
+  ]
+ }
+}

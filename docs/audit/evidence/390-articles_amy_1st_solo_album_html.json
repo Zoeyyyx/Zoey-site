@@ -1,0 +1,237 @@
+{
+ "errors": [
+  "Failed to load resource: net::ERR_FAILED"
+ ],
+ "external": [
+  "fonts.googleapis.com"
+ ],
+ "status": 200,
+ "url": "/Zoey-site/articles/amy-1st-solo-album.html",
+ "info": {
+  "text": "Zoey\n\nCOMMENTARY / ALBUM REVIEW\n\n关于 𝐀𝐦𝐲'𝐬 1𝐬𝐭. 𝐒𝐨𝐥𝐨 𝐀𝐥𝐛𝐮𝐦\n\n从整张专辑的“我”出发，逐首写下我对词曲、编排、声线和情绪底色的感受。 ",
+  "wide": 375,
+  "perf": {
+   "cls": 0,
+   "long": [
+    68
+   ],
+   "lcp": [
+    360,
+    ""
+   ]
+  },
+  "load": 323.1000000014901,
+  "paint": [
+   360,
+   360
+  ],
+  "res": [
+   [
+    "/Zoey-site/css/style.css",
+    895,
+    595,
+    30
+   ],
+   [
+    "/Zoey-site/images/articles/amy-solo-album-cover.jpg",
+    28895,
+    28595,
+    31
+   ],
+   [
+    "/Zoey-site/js/main.js",
+    624,
+    324,
+    31
+   ],
+   [
+    "/Zoey-site/css/base.css",
+    988,
+    688,
+    12
+   ],
+   [
+    "/Zoey-site/css/shared.css",
+    1759,
+    1459,
+    16
+   ],
+   [
+    "/Zoey-site/css/layout.css",
+    2708,
+    2408,
+    16
+   ],
+   [
+    "/Zoey-site/css/sidebar.css",
+    2001,
+    1701,
+    23
+   ],
+   [
+    "/Zoey-site/css/components.css",
+    2241,
+    1941,
+    30
+   ],
+   [
+    "/Zoey-site/css/header.css",
+    2570,
+    2270,
+    30
+   ],
+   [
+    "/Zoey-site/css/home.css",
+    5845,
+    5545,
+    32
+   ],
+   [
+    "/Zoey-site/css/pages/notes.css",
+    6102,
+    5802,
+    32
+   ],
+   [
+    "/Zoey-site/css/pages/writing.css",
+    3061,
+    2761,
+    32
+   ],
+   [
+    "/Zoey-site/css/pages/tools.css",
+    1334,
+    1034,
+    34
+   ],
+   [
+    "/Zoey-site/css/pages/gallery.css",
+    3138,
+    2838,
+    40
+   ],
+   [
+    "/Zoey-site/css/admin.css",
+    4776,
+    4476,
+    42
+   ],
+   [
+    "/Zoey-site/css/theme.css",
+    26445,
+    26145,
+    48
+   ],
+   [
+    "/Zoey-site/js/components/global-header.js",
+    2157,
+    1857,
+    39
+   ],
+   [
+    "/Zoey-site/js/components/sidebar.js",
+    1209,
+    909,
+    39
+   ],
+   [
+    "/Zoey-site/js/components/content-protection.js",
+    954,
+    654,
+    41
+   ],
+   [
+    "/Zoey-site/js/lib/site-config.js",
+    1065,
+    765,
+    5
+   ],
+   [
+    "/Zoey-site/assets/fonts/%E6%96%B9%E6%AD%A3%E5%B1%8F%E6%98%BE%E9%9B%85%E5%AE%8B.ttf",
+    2978868,
+    2978568,
+    207
+   ],
+   [
+    "/Zoey-site/assets/brand/zoey-v2.2.svg",
+    865,
+    565,
+    12
+   ],
+   [
+    "/Zoey-site/assets/brand/zoey-v2.2.svg",
+    865,
+    565,
+    8
+   ],
+   [
+    "/Zoey-site/assets/brand/zoey-v2.2.ico",
+    42217,
+    41917,
+    11
+   ]
+  ],
+  "style": [
+   [
+    "topbar global-header",
+    "flex",
+    "fixed",
+    "Inter, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "16px",
+    "rgb(31, 45, 74)",
+    "1",
+    "matrix(1, 0, 0, 1, 0, 0)",
+    {
+     "x": 0,
+     "y": 0,
+     "width": 375,
+     "height": 72,
+     "top": 0,
+     "right": 375,
+     "bottom": 72,
+     "left": 0
+    }
+   ],
+   [
+    "global-header-menu",
+    "grid",
+    "static",
+    "Inter, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "16px",
+    "rgb(47, 37, 28)",
+    "1",
+    "none",
+    {
+     "x": 307,
+     "y": 13.5,
+     "width": 44,
+     "height": 44,
+     "top": 13.5,
+     "right": 351,
+     "bottom": 57.5,
+     "left": 307
+    }
+   ],
+   [
+    "article-main",
+    "grid",
+    "static",
+    "Inter, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "16px",
+    "rgb(31, 45, 74)",
+    "1",
+    "none",
+    {
+     "x": 28,
+     "y": 84,
+     "width": 319,
+     "height": 8782.375,
+     "top": 84,
+     "right": 347,
+     "bottom": 8866.375,
+     "left": 28
+    }
+   ]
+  ]
+ }
+}

@@ -1,3 +1,4 @@
+import { createMonthNav } from "./notes-month-nav.js";
 import { linkRelated } from "../lib/note-links.js";
 import { listPublishedNotes } from "../services/notes-service.js";
 import { ensureArray, escapeHtml, plainTextExcerpt, stripHtml } from "../lib/utils.js";
@@ -182,22 +183,15 @@ export function mountTimeline(signal, load = listPublishedNotes) {
     return linkRelated(normalized);
   }
 
-  function getMonthStats(notes = state.notes) {
-    const stats = new Map();
-
-    notes.forEach((note) => {
-      if (!stats.has(note.monthKey)) {
-        stats.set(note.monthKey, {
-          key: note.monthKey,
-          label: note.monthLabel,
-          count: 0
-        });
+  function groupMonths(notes) {
+    const groups = new Map();
+    for (const note of notes) {
+      if (!groups.has(note.monthKey)) {
+        groups.set(note.monthKey, { label: note.monthLabel, notes: [] });
       }
-
-      stats.get(note.monthKey).count += 1;
-    });
-
-    return [...stats.values()];
+      groups.get(note.monthKey).notes.push(note);
+    }
+    return groups;
   }
 
   function getTagStats(notes = state.notes) {
@@ -219,10 +213,10 @@ export function mountTimeline(signal, load = listPublishedNotes) {
     return topic.keywords.some((keyword) => haystack.includes(keyword));
   }
 
-  function getFilteredNotes() {
+  function getFilteredNotes(applyMonth = state.activeView !== "timeline") {
     let notes = [...state.notes];
 
-    if (state.selectedMonth) {
+    if (applyMonth && state.selectedMonth) {
       notes = notes.filter((note) => note.monthKey === state.selectedMonth);
     }
 
@@ -286,13 +280,17 @@ export function mountTimeline(signal, load = listPublishedNotes) {
       return noteModalRoot;
     }
 
-    noteModalRoot = document.createElement("div");
+    noteModalRoot = document.createElement("dialog");
     noteModalRoot.className = "notes-modal";
-    noteModalRoot.setAttribute("hidden", "");
+    noteModalRoot.setAttribute("aria-labelledby", "notesModalTitle");
     noteModalRoot.innerHTML = `
       <div class="notes-modal__backdrop" data-notes-modal-close></div>
-      <section class="notes-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="notesModalTitle" tabindex="-1">
-        <button class="notes-modal__close" type="button" data-notes-modal-close aria-label="关闭全文">×</button>
+      <section class="notes-modal__dialog">
+        <button class="notes-modal__close" type="button" data-notes-modal-close aria-label="关闭全文">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M5 5L23 23M23 5L5 23" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+          </svg>
+        </button>
         <div class="notes-modal__content" id="notesModalContent"></div>
       </section>
     `;
@@ -304,13 +302,15 @@ export function mountTimeline(signal, load = listPublishedNotes) {
       }
     });
 
-    noteModalRoot.addEventListener("wheel", (event) => {
-      if (event.target.closest(".notes-modal__body")) {
-        return;
-      }
-
+    noteModalRoot.addEventListener("cancel", event => {
       event.preventDefault();
-    }, { passive: false });
+      closeNoteModal();
+    });
+    signal.addEventListener("abort", () => {
+      noteModalRoot.close();
+      noteModalRoot.remove();
+      document.body.classList.remove("notes-modal-open");
+    }, { once: true });
 
     return noteModalRoot;
   }
@@ -325,7 +325,7 @@ export function mountTimeline(signal, load = listPublishedNotes) {
     const modal = ensureNoteModal();
     const content = modal.querySelector("#notesModalContent");
     const dialog = modal.querySelector(".notes-modal__dialog");
-    lastModalTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    lastModalTrigger = findNoteElement(noteId) || document.activeElement;
 
     content.innerHTML = `
       <header class="notes-modal__header">
@@ -339,102 +339,42 @@ export function mountTimeline(signal, load = listPublishedNotes) {
           <div class="notes-modal__tags">${renderTags(note.tags)}</div>
         </div>
       </header>
-      <div class="notes-modal__body">
+      <div class="notes-modal__body" tabindex="0" autofocus aria-label="全文">
         ${renderNoteParagraphs(note)}
       </div>
     `;
 
     const body = content.querySelector(".notes-modal__body");
-    let bounceTimer = 0;
-    const isBodyScrollable = () => Boolean(body && body.scrollHeight - body.clientHeight > 4);
-    const pulseBodyFeedback = (direction = "down") => {
-      if (!body) {
-        return;
-      }
-
-      modal.classList.remove("notes-modal--body-bounce-up", "notes-modal--body-bounce-down");
-      window.clearTimeout(bounceTimer);
-      window.requestAnimationFrame(() => {
-        if (signal.aborted) return;
-        modal.classList.add(direction === "up" ? "notes-modal--body-bounce-up" : "notes-modal--body-bounce-down");
-        bounceTimer = window.setTimeout(() => {
-          if (signal.aborted) return;
-          modal.classList.remove("notes-modal--body-bounce-up", "notes-modal--body-bounce-down");
-        }, 360);
-      });
-    };
-    const collapseModalHeader = () => {
-      if (!isBodyScrollable()) {
-        return;
-      }
-
-      modal.classList.add("notes-modal--scrolled");
-    };
-
-    modal.classList.remove("notes-modal--scrolled", "notes-modal--can-collapse");
-    if (body) {
-      body.scrollTop = 0;
-      body.onwheel = (event) => {
-        const canScroll = isBodyScrollable();
-        const atTop = body.scrollTop <= 0;
-        const atBottom = body.scrollTop + body.clientHeight >= body.scrollHeight - 2;
-
-        if (canScroll && !((event.deltaY < 0 && atTop) || (event.deltaY > 0 && atBottom))) {
-          return;
-        }
-
-        pulseBodyFeedback(event.deltaY < 0 ? "up" : "down");
-        event.preventDefault();
-      };
-      body.addEventListener("scroll", () => {
-        if (body.scrollTop > 0) {
-          collapseModalHeader();
-        }
-      });
-    }
-
-    if (dialog) {
-      dialog.onwheel = (event) => {
-        const bodyIsEventTarget = event.target.closest(".notes-modal__body");
-
-        if (bodyIsEventTarget) {
-          return;
-        }
-
-        if (!modal.classList.contains("notes-modal--can-collapse")) {
-          pulseBodyFeedback(event.deltaY < 0 ? "up" : "down");
-          event.preventDefault();
-          return;
-        }
-
-        if (event.deltaY <= 0 || modal.classList.contains("notes-modal--scrolled")) {
-          return;
-        }
-
-        collapseModalHeader();
-        event.preventDefault();
-      };
-    }
-
-    modal.removeAttribute("hidden");
-    document.body.classList.add("notes-modal-open");
-    window.requestAnimationFrame(() => {
-        if (signal.aborted) return;
-      const canScroll = isBodyScrollable();
-      modal.classList.toggle("notes-modal--can-collapse", canScroll);
-      modal.classList.toggle("notes-modal--no-scroll", !canScroll);
-      dialog?.focus();
+    const origin = lastModalTrigger?.querySelector(".notes-timeline-copy") || lastModalTrigger;
+    const rect = origin?.getBoundingClientRect();
+    const dx = rect ? rect.left + rect.width / 2 - innerWidth / 2 : 0;
+    const dy = rect ? rect.top + rect.height / 2 - innerHeight / 2 : 140;
+    dialog.style.setProperty("--from-x", Math.max(-26, Math.min(26, dx * .1)) + "px");
+    dialog.style.setProperty("--from-y", Math.max(-40, Math.min(40, dy * .1)) + "px");
+    modal.classList.remove("notes-modal--scrolled");
+    body.addEventListener("scroll", () => {
+      if (body.scrollTop > 12) modal.classList.add("notes-modal--scrolled");
     });
+    document.body.classList.add("notes-modal-open");
+    modal.showModal();
+    body.focus({ preventScroll: true });
+    // Commit the source pose before starting the entrance transition.
+    dialog.getBoundingClientRect();
+    modal.classList.add("is-open");
   }
 
-  function closeNoteModal() {
-    if (!noteModalRoot) {
-      return;
-    }
-
-    noteModalRoot.setAttribute("hidden", "");
+  async function closeNoteModal() {
+    const modal = noteModalRoot;
+    if (!modal?.classList.contains("is-open")) return;
+    modal.classList.remove("is-open");
+    const transitions = modal.getAnimations({ subtree: true }).filter(animation =>
+      animation.effect?.target?.matches(".notes-modal__dialog, .notes-modal__backdrop")
+    );
+    await Promise.allSettled(transitions.map(animation => animation.finished));
+    if (signal.aborted || !modal.open || modal.classList.contains("is-open")) return;
+    modal.close();
     document.body.classList.remove("notes-modal-open");
-    lastModalTrigger?.focus?.();
+    lastModalTrigger?.focus({ preventScroll: true });
     lastModalTrigger = null;
   }
 
@@ -454,26 +394,12 @@ export function mountTimeline(signal, load = listPublishedNotes) {
     });
   }
 
-  function renderSidebarControls() {
-    if (monthArchiveRoot) {
-      const months = getMonthStats();
-      monthArchiveRoot.innerHTML = months.length
-        ? months
-            .map(
-              (month) => `
-                <button class="notes-month-button${state.selectedMonth === month.key ? " is-active" : ""}" type="button" data-month="${escapeHtml(month.key)}">
-                  <span>${escapeHtml(month.label)}</span>
-                  <small>${month.count}</small>
-                </button>
-              `
-            )
-            .join("")
-        : '<span class="notes-rail-empty">暂无归档</span>';
-    }
+  const renderMonthNav = createMonthNav(monthArchiveRoot, timelineRoot, signal, key => {
+    state.selectedMonth = key === state.selectedMonth ? "" : key;
+    renderAll();
+  });
 
-  }
-
-  function renderTimeline() {
+  function renderTimeline(notes, groups) {
     if (!timelineRoot) {
       return;
     }
@@ -483,24 +409,10 @@ export function mountTimeline(signal, load = listPublishedNotes) {
       return;
     }
 
-    const notes = getFilteredNotes();
-
     if (!notes.length) {
-      timelineRoot.innerHTML = renderEmptyState(state.searchQuery || state.selectedTag || state.selectedMonth ? "当前筛选下没有碎碎念。" : "还没有已发布的碎碎念。");
+      timelineRoot.innerHTML = renderEmptyState("当前筛选下没有碎碎念。");
       return;
     }
-
-    const groups = notes.reduce((accumulator, note) => {
-      if (!accumulator.has(note.monthKey)) {
-        accumulator.set(note.monthKey, {
-          label: note.monthLabel,
-          notes: []
-        });
-      }
-
-      accumulator.get(note.monthKey).notes.push(note);
-      return accumulator;
-    }, new Map());
 
     timelineRoot.innerHTML = `
       <div class="notes-timeline">
@@ -532,9 +444,9 @@ export function mountTimeline(signal, load = listPublishedNotes) {
                           </span>
                           <span class="notes-timeline-copy">
                             <strong>${escapeHtml(note.title)}</strong>
-                            <span>${escapeHtml(isExpanded ? plainTextExcerpt(note.content, 240) : note.excerpt)}</span>
+                            <span class="notes-timeline-excerpt">${escapeHtml(isExpanded ? plainTextExcerpt(note.content, 240) : note.excerpt)}</span>
+                            <span class="notes-timeline-tags">${renderSourceBadge(note)}${renderTags([note.tag])}</span>
                           </span>
-                          <span class="notes-timeline-tags">${renderSourceBadge(note)}${renderTags([note.tag])}</span>
                         </button>
                       `;
                     })
@@ -863,14 +775,17 @@ export function mountTimeline(signal, load = listPublishedNotes) {
   }
 
   function renderActiveView() {
+    const notes = getFilteredNotes(false);
+    const groups = groupMonths(notes);
+    if (!groups.has(state.selectedMonth)) state.selectedMonth = "";
     if (state.activeView === "graph") renderGraph();
     else if (state.activeView === "cards") renderCards();
-    else renderTimeline();
+    else renderTimeline(notes, groups);
+    renderMonthNav(groups, state.activeView === "timeline", state.selectedMonth);
   }
 
   function renderAll() {
     updateViewChrome();
-    renderSidebarControls();
     renderActiveView();
     renderDetailPanel();
   }
@@ -883,18 +798,62 @@ export function mountTimeline(signal, load = listPublishedNotes) {
     window.requestAnimationFrame(() => {
         if (signal.aborted) return;
       const element = findNoteElement(state.selectedNoteId);
-      element?.scrollIntoView({ block: "center", behavior: "smooth" });
+      element?.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
     });
   }
 
-  function selectNote(noteId, shouldScroll = false) {
-    if (!state.notes.some((note) => note.id === noteId)) {
+  function highlightTimeline(entry, note) {
+    const previous = timelineRoot.querySelector(".is-expanded");
+    if (previous === entry) {
+      entry.classList.add("is-selected");
       return;
     }
+    const marker = entry.querySelector(".notes-timeline-marker");
+    const oldMarker = previous?.querySelector(".notes-timeline-marker");
+    const start = oldMarker?.getBoundingClientRect().top;
+    const before = entry.getBoundingClientRect().top;
+    const copy = entry.querySelector(".notes-timeline-copy");
+    const height = copy.offsetHeight;
+    if (previous) {
+      previous.classList.remove("is-expanded", "is-selected");
+      previous.querySelector(".notes-timeline-excerpt").textContent = findNoteById(previous.dataset.noteId).excerpt;
+    }
+    entry.classList.add("is-expanded", "is-selected");
+    entry.querySelector(".notes-timeline-excerpt").textContent = plainTextExcerpt(note.content, 240);
 
+    // Collapsing a longer preview above the clicked entry can shift its anchor.
+    const shift = entry.getBoundingClientRect().top - before;
+    if (shift && before > 0 && before < innerHeight) window.scrollBy({ top: shift, behavior: "instant" });
+    if (start == null || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const distance = start - marker.getBoundingClientRect().top;
+    const ease = getComputedStyle(marker).getPropertyValue("--notes-ease").trim();
+    // Reveal the extra preview lines without snapping the following rows down.
+    if (copy.offsetHeight > height) {
+      copy.animate([
+        { height: height + "px", overflow: "clip" },
+        { height: copy.offsetHeight + "px", overflow: "clip" }
+      ], { duration: 260, easing: ease });
+    }
+    marker.animate([
+      { transform: `translateY(${Math.max(-innerHeight, Math.min(innerHeight, distance))}px)`, opacity: .5 },
+      { transform: "translateY(0)", opacity: 1 }
+    ], { duration: 260, easing: ease });
+  }
+
+  function selectNote(noteId, shouldScroll = false) {
+    const note = findNoteById(noteId);
+    if (!note) return;
     state.selectedNoteId = noteId;
     state.selectedNodeId = noteId;
-    renderAll();
+    const entry = findNoteElement(noteId);
+    if (entry && state.activeView === "timeline") {
+      highlightTimeline(entry, note);
+    } else if (entry && state.activeView === "cards") {
+      cardsRoot.querySelector(".is-selected")?.classList.remove("is-selected");
+      entry.classList.add("is-selected");
+    } else {
+      renderAll();
+    }
 
     if (shouldScroll) {
       scrollToSelectedNote();
@@ -907,22 +866,6 @@ export function mountTimeline(signal, load = listPublishedNotes) {
     }
 
     state.activeView = view;
-    renderAll();
-  }
-
-  function handleMonthClick(monthKey) {
-    state.selectedMonth = state.selectedMonth === monthKey ? "" : monthKey;
-
-    if (state.activeView === "timeline") {
-      renderAll();
-      window.requestAnimationFrame(() => {
-        if (signal.aborted) return;
-        const section = document.querySelector(`[data-month-section="${monthKey}"]`);
-        section?.scrollIntoView({ block: "start", behavior: "smooth" });
-      });
-      return;
-    }
-
     renderAll();
   }
 
@@ -943,16 +886,6 @@ export function mountTimeline(signal, load = listPublishedNotes) {
       button.addEventListener("click", () => {
         setActiveView(button.dataset.viewTarget);
       });
-    });
-
-    monthArchiveRoot?.addEventListener("click", (event) => {
-      const button = event.target.closest("[data-month]");
-      if (button) handleMonthClick(button.dataset.month);
-    });
-
-    document.querySelector('[data-filter-action="clear-month"]')?.addEventListener("click", () => {
-      state.selectedMonth = "";
-      renderAll();
     });
 
     timelineRoot?.addEventListener("click", (event) => {
@@ -1046,6 +979,7 @@ export function mountTimeline(signal, load = listPublishedNotes) {
     });
 
     document.addEventListener("keydown", (event) => {
+      if (noteModalRoot?.open) return;
       if (event.key !== "Escape" && event.target.closest?.("input,textarea,select,a,button,[contenteditable]")) {
         return;
       }
@@ -1092,7 +1026,7 @@ export function mountTimeline(signal, load = listPublishedNotes) {
     }
   }
 
-  initNotesPage();
+  return initNotesPage();
 }
 
 // The standalone document has no Astro lifecycle.

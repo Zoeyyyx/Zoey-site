@@ -1,20 +1,21 @@
-﻿@font-face {
+@font-face {
   font-family: "FZPingXianYaSong";
-  src: url("../assets/fonts/方正屏显雅宋.ttf") format("truetype");
+  src: url("../assets/fonts/fz-pingxian-yasong.woff2") format("woff2"),
+       url("../assets/fonts/方正屏显雅宋.ttf") format("truetype");
   font-display: swap;
 }
 
 :root {
-  --color-bg: #fff7e8;
-  --color-paper: #fff3dd;
-  --color-text: #111111;
-  --color-muted: #6e6a60;
-  --color-line: #d8d0be;
-  --color-blue: #0027bb;
-  --color-yellow: #f2b705;
-  --color-yellow-soft: #ffd75a;
-  --color-yellow-pale: #fff1b8;
-  --color-ink: #111111;
+  --color-bg: var(--bg);
+  --color-paper: var(--surface-subtle);
+  --color-text: var(--text-primary);
+  --color-muted: var(--text-secondary);
+  --color-line: var(--border);
+  --color-blue: var(--brand);
+  --color-yellow: var(--highlight);
+  --color-yellow-soft: var(--highlight);
+  --color-yellow-pale: var(--surface-light);
+  --color-ink: var(--text-primary);
 
   --page-x: clamp(32px, 5vw, 88px);
   --header-height: 88px;
@@ -34,29 +35,28 @@
   --radius-lg: 24px;
   --radius-shell: 20px;
 
-  --bg: #f5f0e8;
-  --bg-soft: #f8f4ee;
-  --board: #fbf8f1;
-  --card: rgba(255, 250, 244, 0.82);
-  --card-solid: #fdf8f1;
-  --card-strong: #f8f1e8;
-  --line: rgba(94, 79, 65, 0.16);
-  --line-strong: rgba(94, 79, 65, 0.24);
-  --shadow: 0 18px 45px rgba(58, 47, 37, 0.12);
-  --paper-shadow: 0 14px 28px rgba(76, 64, 53, 0.12);
-  --shadow-soft: 0 18px 36px rgba(60, 42, 24, 0.06);
-  --shadow-lift: 0 14px 24px rgba(60, 42, 24, 0.08);
-  --sand: #f4e4bf;
-  --blush: #f1d6cc;
-  --sage: #dce5d4;
+  --bg-soft: var(--surface-subtle);
+  --board: var(--surface-subtle);
+  --card: var(--surface-light);
+  --card-solid: var(--surface-light);
+  --card-strong: var(--surface-light);
+  --line: var(--border);
+  --line-strong: var(--border);
+  --shadow: 0 18px 45px color-mix(in srgb, var(--text-primary) 12%, transparent);
+  --paper-shadow: 0 14px 28px color-mix(in srgb, var(--text-primary) 12%, transparent);
+  --shadow-soft: 0 18px 36px color-mix(in srgb, var(--text-primary) 6%, transparent);
+  --shadow-lift: 0 14px 24px color-mix(in srgb, var(--text-primary) 8%, transparent);
+  --sand: var(--highlight);
+  --blush: var(--surface-subtle);
+  --sage: var(--surface-subtle);
 
-  --text: #241b14;
-  --ink: #2e2a26;
-  --text-soft: #6e655c;
-  --muted: #6e655c;
-  --text-faint: #8b8176;
-  --accent: #5f6654;
-  --accent-soft: rgba(95, 102, 84, 0.12);
+  --text: var(--text-primary);
+  --ink: var(--text-primary);
+  --text-soft: var(--text-secondary);
+  --muted: var(--text-secondary);
+  --text-faint: var(--text-tertiary);
+  --accent: var(--brand);
+  --accent-soft: var(--surface-subtle);
 
   --font-zh: "FZPingXianYaSong", "STSong", "Songti SC", serif;
   --font-en: "Times New Roman", "Cormorant Garamond", serif;
@@ -79,9 +79,7 @@ html {
 }
 
 body {
-  background:
-    radial-gradient(circle at top, rgba(255, 255, 255, 0.4), transparent 42%),
-    linear-gradient(180deg, #f8f4ee 0%, #f4efe7 100%);
+  background: var(--bg);
   color: var(--text);
   font-family: var(--font-ui);
   font-size: var(--body-size);
@@ -89,9 +87,7 @@ body {
 }
 
 body[data-page="notes"] {
-  background:
-    radial-gradient(circle at top, rgba(255, 255, 255, 0.04), transparent 36%),
-    linear-gradient(180deg, #14120f 0%, #1a1713 100%);
+  background: var(--bg);
 }
 
 h1,
@@ -132,7 +128,7 @@ select {
 }
 
 ::selection {
-  background: rgba(114, 123, 91, 0.18);
+  background: var(--surface-subtle);
   color: inherit;
 }
 

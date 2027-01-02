@@ -116,6 +116,89 @@ export function buildHeaderMarkup(root, activeId) {
   `;
 }
 
+function bindDrawer(header) {
+  const get = selector => header.querySelector(selector);
+  const menu = get(".menu-toggle");
+  const nav = get("#site-nav");
+  const search = get(".search-toggle");
+  const form = get(".nav-search");
+  const field = form.querySelector("input");
+  const links = [...nav.querySelectorAll("a")];
+  links.forEach((link,i) => link.style.setProperty("--index",i));
+  const mobile = matchMedia("(max-width: 850px)");
+  let mode = "";
+  function mark(link) {
+    nav.style.setProperty("--row", links.indexOf(link));
+  }
+  function show(next = "") {
+    const previous = mode;
+    mode = next;
+    const drawer = next === "drawer";
+    header.dataset.panel = mode;
+    document.documentElement.classList.toggle("nav-locked", drawer);
+    menu.setAttribute("aria-expanded", drawer);
+    menu.setAttribute("aria-label", drawer ? "关闭导航" : "打开导航");
+    search.setAttribute("aria-expanded", next === "search");
+    nav.inert = mobile.matches && !drawer;
+    form.inert = next !== "search";
+    if (drawer) {
+      mark(get("a[aria-current]"));
+      menu.focus({preventScroll:true});
+    } else if (next === "search") {
+      field.value = document.querySelector("#writingSearchInput")?.value || "";
+      field.focus({preventScroll:true});
+    } else if (previous) {
+      (previous === "drawer" ? menu : search).focus({preventScroll:true});
+    }
+  }
+  menu.onclick = () => show(mode === "drawer" ? "" : "drawer");
+  search.onclick = () => show(mode === "search" ? "" : "search");
+  get(".nav-veil").onclick = () => show();
+  nav.addEventListener("click", event => {
+    const link = event.target.closest("a");
+    if (mode && link) { mark(link); show(); }
+  });
+  form.onsubmit = event => {
+    const input = document.querySelector("#writingSearchInput");
+    if (!input) return;
+    event.preventDefault();
+    input.value = field.value.trim();
+    input.dispatchEvent(new Event("input", {bubbles:true}));
+    show();
+    scrollTo({top:0,behavior:"instant"});
+  };
+  document.addEventListener("pointerdown", e => {
+    if (mode === "search" && !header.contains(e.target)) show();
+  });
+  document.addEventListener("keydown", e => {
+    if (!mode) return;
+    if (e.key === "Escape") { e.preventDefault(); show(); }
+    if (e.key !== "Tab") return;
+    const cycle = mode === "drawer" ? [menu,...links] : [field,search];
+    const index = cycle.indexOf(document.activeElement);
+    e.preventDefault();
+    cycle[(index + (e.shiftKey ? -1 : 1) + cycle.length) % cycle.length].focus();
+  });
+  let start;
+  header.addEventListener("touchstart", e => { start = e.touches[0]; }, {passive:true});
+  header.addEventListener("touchend", e => {
+    if (!start || mode !== "drawer") return;
+    const end = e.changedTouches[0];
+    const dx = start.clientX-end.clientX;
+    if (dx > 48 && dx > Math.abs(end.clientY-start.clientY)*1.4) show();
+    start = null;
+  }, {passive:true});
+  const close = () => show();
+  const shade = () => header.classList.toggle("has-scroll", scrollY > 4);
+  mobile.addEventListener("change", close);
+  document.addEventListener("astro:before-preparation", close);
+  document.addEventListener("astro:page-load", shade);
+  window.addEventListener("pageshow", close);
+  window.addEventListener("scroll", shade, {passive:true});
+  close();
+  shade();
+}
+
 function bindMobileMenu(header) {
   const menuButton = header.querySelector(".global-header-menu");
   const nav = header.querySelector(".global-header-nav");
@@ -156,5 +239,6 @@ export function initGlobalHeader() {
     header.innerHTML = buildHeaderMarkup(root, activeId);
   }
   header.dataset.headerReady = "true";
-  bindMobileMenu(header);
+  if (header.querySelector(".menu-toggle")) bindDrawer(header);
+  else bindMobileMenu(header);
 }

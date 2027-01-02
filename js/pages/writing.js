@@ -1,217 +1,103 @@
 import { listPublishedPosts } from "../services/posts-service.js";
 import { escapeHtml, formatDate, plainTextExcerpt } from "../lib/utils.js";
+import { rememberList, restoreList } from "./reading-nav.js";
+import { articleDate } from "./preview.js";
+import { indicator } from "./indicator.js";
+import { journalMotion } from "./journal-motion.js";
 
-export function mountPage(signal) {
-  const categoryNav = document.querySelector("#writingCategoryNav");
-  const sectionsRoot = document.querySelector("#writingSections");
-  const statsRoot = document.querySelector("#writingStats");
-  const recentRoot = document.querySelector("#writingRecent");
-  const recommendedRoot = document.querySelector("#writingRecommended");
-  const searchInput = document.querySelector("#writingSearchInput");
-  const pageTitle = document.querySelector("#writingPageTitle");
-  const pageLead = document.querySelector("#writingPageLead");
+export function fetchRows() {
+  return listPublishedPosts("id,slug,title,summary,category,cover_image_url,publish_date,featured");
+}
 
+function entry(post, index) {
+  const summary = plainTextExcerpt(post.summary, 110);
+  const cover = escapeHtml(post.cover_image_url);
+  return `<article class="writing-card" data-slug="${escapeHtml(post.slug)}">
+    <a class="writing-card-link" href="post.html?slug=${encodeURIComponent(post.slug)}">
+      ${cover ? `<div class="writing-card-cover"><img src="${cover}" alt="" ${index ? 'loading="lazy"' : ""}></div>` : ""}
+      <div class="entry-copy">
+        <h2>${escapeHtml(post.title)}</h2>
+        ${summary ? `<p>${escapeHtml(summary)}</p>` : ""}
+        <div class="entry-meta"><time datetime="${escapeHtml(post.publish_date)}">${articleDate(post.publish_date)}</time></div>
+      </div>
+    </a>
+    <button type="button" class="preview-toggle" aria-label="预读${escapeHtml(post.title)}" aria-controls="writingInfo" aria-expanded="false">预读</button>
+  </article>`;
+}
+
+export function mountPage(signal, prepared) {
+  rememberList(signal);
+  const results = document.querySelector("#writingSections");
+  const search = document.querySelector("#writingSearchInput");
+  const params = new URLSearchParams(location.search);
+  search.value = params.get("q") || "";
+  const filters = { category: params.get("category") || "", year: params.get("year") || "" };
+  const controls = [];
+  const preview = journalMotion(results.parentElement, signal);
   let posts = [];
-  let currentCategory = "all";
-  let currentQuery = "";
-
-  function getCategories() {
-    const categoryMap = new Map();
-    categoryMap.set("all", {
-      id: "all",
-      label: "全部",
-      description: "这里展示所有已发布文章，你可以按分类继续筛选。"
-    });
-
-    posts.forEach((post) => {
-      if (!categoryMap.has(post.category)) {
-        categoryMap.set(post.category, {
-          id: post.category,
-          label: post.category,
-          description: `${post.category} 分类下的已发布文章。`
-        });
+  function group(root, key, values, label) {
+    if (!values.has(filters[key])) filters[key] = "";
+    root.innerHTML = ["", ...values].map(value =>
+      `<button type="button" data-writing-${key}="${escapeHtml(value)}" value="${escapeHtml(value)}">${escapeHtml(value || label)}</button>`
+    ).join("");
+    const move = indicator(root, signal);
+    controls.push(() => {
+      for (const button of root.querySelectorAll("button")) {
+        const selected = filters[key] === button.value;
+        button.setAttribute("aria-pressed", String(selected));
+        if (selected) move(button);
       }
     });
-
-    return [...categoryMap.values()];
+    root.addEventListener("click", event => {
+      const button = event.target.closest("button");
+      if (!button) return;
+      filters[key] = button.value;
+      render();
+      if (scrollY > 0) window.scrollTo({ top: 0, behavior: "instant" });
+    }, { signal });
   }
 
-  function filterPosts() {
-    return posts.filter((post) => {
-      const categoryMatch = currentCategory === "all" || post.category === currentCategory;
-      const queryMatch =
-        !currentQuery ||
-        [post.title, post.summary, post.category].join(" ").toLowerCase().includes(currentQuery);
-
-      return categoryMatch && queryMatch;
-    });
-  }
-
-  function createPostCard(post) {
-    const coverMarkup = post.cover_image_url
-      ? `<img src="${escapeHtml(post.cover_image_url)}" alt="${escapeHtml(post.title)}" loading="lazy">`
-      : `
-        <div class="writing-card-cover-placeholder writing-card-cover-${escapeHtml(post.category || "essay")}">
-          <span>${escapeHtml(post.category || "文章")}</span>
-        </div>
-      `;
-
-    return `
-      <article class="writing-card">
-        <a class="writing-card-link" href="post.html?slug=${encodeURIComponent(post.slug)}" aria-label="查看文章：${escapeHtml(post.title)}">
-          <div class="writing-card-cover">${coverMarkup}</div>
-          <div class="writing-card-copy">
-            <div class="writing-card-meta">
-              <time datetime="${escapeHtml(post.publish_date)}">${escapeHtml(formatDate(post.publish_date))}</time>
-            </div>
-            <h3>${escapeHtml(post.title)}</h3>
-            <p>${escapeHtml(plainTextExcerpt(post.summary, 120))}</p>
-          </div>
-        </a>
-      </article>
-    `;
-  }
-
-  function renderSideLinks(root, list) {
-    if (!root) {
-      return;
+  function render() {
+    preview.clear();
+    const query = search.value.trim().normalize("NFKC").toLowerCase();
+    const url = new URL(location.href);
+    for (const [key, value] of Object.entries({ ...filters, q: search.value.trim() })) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
     }
-
-    root.innerHTML = list
-      .map((post) => `
-        <a class="writing-side-item" href="post.html?slug=${encodeURIComponent(post.slug)}">
-          <span class="writing-side-item-category">${escapeHtml(post.category)}</span>
-          <strong>${escapeHtml(post.title)}</strong>
-          <small>${escapeHtml(formatDate(post.publish_date))}</small>
-        </a>
-      `)
-      .join("");
+    if (url.href !== location.href) history.replaceState(history.state, "", url);
+    controls.forEach(update => update());
+    const matches = posts.filter(post =>
+      (!filters.category || post.category === filters.category) &&
+      (!filters.year || formatDate(post.publish_date).startsWith(filters.year)) &&
+      [post.title, post.summary, post.category].join(" ").normalize("NFKC").toLowerCase().includes(query));
+    results.innerHTML = matches.length ? matches.map(entry).join("")
+      : posts.length ? '没有匹配的文章。<button type="button">清除筛选</button>' : "暂无文章";
   }
-
-  function renderStats(categories) {
-    if (!statsRoot) {
-      return;
-    }
-
-    statsRoot.innerHTML = categories
-      .filter((category) => category.id !== "all")
-      .map((category) => `
-        <li>
-          <button type="button" class="writing-meta-button" data-writing-category="${escapeHtml(category.id)}">
-            <span>${escapeHtml(category.label)}</span>
-            <strong>${posts.filter((post) => post.category === category.id).length}</strong>
-          </button>
-        </li>
-      `)
-      .join("");
-
-    statsRoot.querySelectorAll("[data-writing-category]").forEach((button) => {
-      button.addEventListener("click", () => {
-        currentCategory = button.getAttribute("data-writing-category") || "all";
-        renderWritingPage();
-      });
-    });
-  }
-
-  function renderCategoryNav(categories) {
-    if (!categoryNav) {
-      return;
-    }
-
-    categoryNav.innerHTML = categories
-      .map((category) => `
-        <button
-          class="writing-category-button${category.id === currentCategory ? " is-active" : ""}"
-          type="button"
-          data-writing-category="${escapeHtml(category.id)}"
-          aria-pressed="${String(category.id === currentCategory)}"
-        >
-          <span>${escapeHtml(category.label)}</span>
-          <small>${category.id === "all" ? posts.length : posts.filter((post) => post.category === category.id).length}</small>
-        </button>
-      `)
-      .join("");
-
-    categoryNav.querySelectorAll("[data-writing-category]").forEach((button) => {
-      button.addEventListener("click", () => {
-        currentCategory = button.getAttribute("data-writing-category") || "all";
-        renderWritingPage();
-      });
-    });
-  }
-
-  function renderSections(categories) {
-    if (!sectionsRoot) {
-      return;
-    }
-
-    const filtered = filterPosts();
-    const visibleCategories =
-      currentCategory === "all"
-        ? categories.filter((category) => category.id !== "all")
-        : categories.filter((category) => category.id === currentCategory);
-
-    const activeCategory = categories.find((category) => category.id === currentCategory) || categories[0];
-    if (pageTitle) {
-      pageTitle.textContent = activeCategory?.label || "全部";
-    }
-    if (pageLead) {
-      pageLead.textContent = activeCategory?.description || "这里展示所有已发布文章。";
-    }
-
-    sectionsRoot.innerHTML = visibleCategories
-      .map((category) => {
-        const categoryPosts = filtered.filter((post) => post.category === category.id);
-
-        return `
-          <section class="writing-section">
-            <header class="writing-section-head">
-              <div>
-                <h2>${escapeHtml(category.label)}</h2>
-              </div>
-            </header>
-            <div class="writing-card-list">
-              ${
-                categoryPosts.length
-                  ? categoryPosts.map((post) => createPostCard(post)).join("")
-                  : '<p class="writing-empty">这个分类下暂时没有符合筛选条件的文章。</p>'
-              }
-            </div>
-          </section>
-        `;
-      })
-      .join("");
-  }
-
-  function renderWritingPage() {
-    const categories = getCategories();
-    renderCategoryNav(categories);
-    renderStats(categories);
-    renderSections(categories);
-    renderSideLinks(recommendedRoot, posts.filter((post) => post.featured).slice(0, 4));
-    renderSideLinks(recentRoot, posts.slice(0, 4));
-  }
-
-  async function initWritingPage() {
+  async function load(rows) {
+    results.textContent = "正在加载…";
     try {
-      posts = await listPublishedPosts("id,slug,title,summary,category,cover_image_url,publish_date,featured");
-      if (signal.aborted) return;
-      renderWritingPage();
-    } catch (error) {
-      if (sectionsRoot) {
-        sectionsRoot.innerHTML = '<p class="writing-empty">文章列表暂时无法读取，请先完成 Supabase 配置。</p>';
-      }
+      posts = rows || await fetchRows();
+    } catch {
+      if (!signal.aborted) results.innerHTML = '文章加载失败。<button type="button">重试</button>';
+      return;
     }
-
-    if (searchInput) {
-      searchInput.addEventListener("input", () => {
-        currentQuery = searchInput.value.trim().toLowerCase();
-        renderWritingPage();
-      });
-    }
+    if (signal.aborted) return;
+    group(document.querySelector("#writingCategoryNav"), "category", new Set(posts.map(p => p.category).filter(Boolean)), "全部文章");
+    group(document.querySelector("#writingYears"), "year", new Set(posts.map(p => formatDate(p.publish_date).slice(0,4)).filter(Boolean)), "全部年份");
+    render();
+    if (history.state?.readingSlug) preview.restore(history.state.readingSlug, history.state.previewOpen);
+    restoreList(signal);
   }
-
-  initWritingPage();
+  results.addEventListener("click", event => {
+    if (!event.target.closest("#writingSections > button")) return;
+    if (!posts.length) return load();
+    search.value = filters.year = filters.category = "";
+    render();
+    search.focus();
+  }, { signal });
+  search.addEventListener("input", () => { if (posts.length) render(); }, { signal });
+  return load(prepared?.rows);
 }
 
 if (!document.querySelector(".zoey-header")) mountPage(new AbortController().signal);

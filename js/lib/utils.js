@@ -95,59 +95,6 @@ export function slugify(value) {
   return normalized || `post-${Date.now()}`;
 }
 
-function paragraphToHtml(paragraph) {
-  const trimmed = paragraph.trim();
-
-  if (!trimmed) {
-    return "";
-  }
-
-  if (/^###\s+/.test(trimmed)) {
-    return `<h4>${escapeHtml(trimmed.replace(/^###\s+/, ""))}</h4>`;
-  }
-
-  if (/^##\s+/.test(trimmed)) {
-    return `<h3>${escapeHtml(trimmed.replace(/^##\s+/, ""))}</h3>`;
-  }
-
-  if (/^#\s+/.test(trimmed)) {
-    return `<h2>${escapeHtml(trimmed.replace(/^#\s+/, ""))}</h2>`;
-  }
-
-  if (/^>\s+/.test(trimmed)) {
-    return `<blockquote><p>${escapeHtml(trimmed.replace(/^>\s+/, "")).replaceAll("\n", "<br>")}</p></blockquote>`;
-  }
-
-  if (/^-\s+/.test(trimmed)) {
-    const items = trimmed
-      .split("\n")
-      .map((line) => line.replace(/^-\s+/, "").trim())
-      .filter(Boolean)
-      .map((line) => `<li>${escapeHtml(line)}</li>`)
-      .join("");
-
-    return `<ul>${items}</ul>`;
-  }
-
-  return `<p>${escapeHtml(trimmed).replaceAll("\n", "<br>")}</p>`;
-}
-
-export function renderRichText(value) {
-  const content = String(value ?? "").trim();
-  if (!content) {
-    return '<p class="writing-empty">还没有写入正文。</p>';
-  }
-
-  if (/<[a-z][\s\S]*>/i.test(content)) {
-    return content;
-  }
-
-  return content
-    .split(/\n{2,}/)
-    .map((paragraph) => paragraphToHtml(paragraph))
-    .join("");
-}
-
 export function getSearchParam(name) {
   return new URL(window.location.href).searchParams.get(name);
 }

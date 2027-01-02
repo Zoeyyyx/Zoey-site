@@ -34,14 +34,11 @@ export async function listAdminPosts() {
   return readPages(baseOrderedQuery(supabase.from(TABLE).select("*")));
 }
 
-export async function getPublishedPostBySlug(slug) {
+export async function getPublishedPostBySlug(slug, signal) {
   const supabase = getSupabaseClient();
-  const { data, error } = await supabase
-    .from(TABLE)
-    .select("*")
-    .eq("slug", slug)
-    .eq("is_published", true)
-    .single();
+  const query = supabase.from(TABLE).select("*").eq("slug", slug).eq("is_published", true);
+  if (signal) query.abortSignal(signal);
+  const { data, error } = await query.single();
 
   if (error) {
     throw error;

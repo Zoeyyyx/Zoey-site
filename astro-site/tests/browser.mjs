@@ -24,7 +24,7 @@ function installSDK() {
     publish_date: date, created_at: date, published_at: date };
   const tables = {
     notes: [{...row, content:"本地测试"}],
-    posts: [{...row, slug:"story", category:"essay", summary:"摘要", content_html:"<p>正文样本</p>"}],
+    posts: [{...row, slug:"story", cover_image_url:"images/articles/northwest-sand/media/image19.jpeg", category:"essay", summary:"摘要", content_html:"<p>正文样本</p>"}],
     music_items: [{...row, artist:"Test"}],
     music_reviews: [{...row, slug:"review", review_body:"乐评样本"}],
     background_music_tracks: [1,2].map(i => ({...row, title:"Silent"+i, audio_url:"test"+i+".wav"})),
@@ -152,6 +152,11 @@ async function capture(browser, width, route, suffix = "", noJS = false) {
     assert.ok(info.overflow <= 0,name+" overflow");
     assert.ok(!info.clients || info.clients === 1,name+" duplicate client");
     if (admin(route)) assert.equal(info.path,base+route);
+    if (!noJS && route.startsWith("articles/")) {
+      const toc = page.locator(".subpage-sidebar-right .reader-index");
+      assert.equal(await toc.count(), 1);
+      assert.equal(await toc.evaluate(node => node.open), width >= 981);
+    }
     if (!noJS && route.startsWith("post.html")) assert.match(await page.locator("#postBody").innerText(),/正文样本/);
     if (!noJS && route.includes("?review=")) assert.match(await page.locator("#musicList").innerText(),/乐评样本/);
     if (noJS && !route) assert.ok(await page.locator(".hero-copy__title").isVisible());
@@ -161,7 +166,7 @@ async function capture(browser, width, route, suffix = "", noJS = false) {
     }
     if (!noJS && width === 390 && route === "writing.html") {
       const cover = await page.locator(".writing-card-cover").first().boundingBox();
-      assert.ok(cover.height >= 170, "collapsed mobile writing cover");
+      assert.ok(cover.height >= 60 && cover.height <= 90 && Math.abs(cover.width / cover.height - 1.5) < .02, "mobile preview size");
     }
     await page.screenshot({path:resolve(output,name+".png")});
     if (!route && !noJS) {
@@ -213,6 +218,30 @@ async function interactions(browser) {
     await page.waitForSelector(".writing-card-link",{state:"detached"});
     await page.fill("#writingSearchInput","摘要");
     await page.waitForSelector(".writing-card-link");
+    if (!i) {
+      await page.click("#writingYears [data-writing-year='2026']");
+      await page.locator(".writing-card-link").hover();
+      await page.waitForSelector("#writingInfo .preview-stats");
+      await page.locator("#writingSearchInput").hover();
+      assert.ok(await page.locator("#writingInfo .preview-stats").isVisible());
+      const beforeArticle = await stats();
+      await page.click(".writing-card-link");
+      await page.waitForSelector(".journal-flight", { state:"attached" });
+      await page.click("#postCover img");
+      await page.waitForSelector(".reader-zoom[open]");
+      await page.keyboard.press("Escape");
+      await page.waitForSelector(".reader-zoom[open]", {state:"detached"});
+      assert.equal(await page.locator(".reader-index").count(), 0);
+      await page.waitForSelector("#writingInfo .preview-stats");
+      await page.click(".reader-back");
+      await page.waitForSelector(".writing-card-link");
+      assert.equal(await page.inputValue("#writingSearchInput"), "摘要");
+      assert.equal(await page.getAttribute("#writingYears [aria-pressed=true]", "value"), "2026");
+      await page.waitForSelector(".writing-card[data-selected]");
+      const afterArticle = await stats();
+      assert.equal(afterArticle.players, beforeArticle.players);
+      assert.ok(!afterArticle.paused && afterArticle.time > beforeArticle.time);
+    }
     await go("gallery");
     await page.click(".album-hit");
     await page.click("[data-viewer-next]");
@@ -248,7 +277,7 @@ async function interactions(browser) {
   await page.context().close();
 
   const mobile = await open(browser,390,"",{touch:true});
-  await mobile.tap(".global-header-menu");
+  await mobile.tap(".menu-toggle");
   await mobile.screenshot({path:resolve(output,"state-menu.png")});
   await mobile.tap("header [data-nav-id=gallery]");
   await mobile.tap(".album-hit");

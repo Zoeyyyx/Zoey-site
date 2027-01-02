@@ -1,0 +1,255 @@
+{
+ "errors": [
+  "Failed to load resource: net::ERR_FAILED"
+ ],
+ "external": [
+  "fonts.googleapis.com"
+ ],
+ "status": 200,
+ "url": "/Zoey-site/articles/northwest-sand-part-1.html",
+ "info": {
+  "text": "Zoey\nNOTES, WORKS, FRAGMENTS\n碎碎念\nNOTES\n视觉\nVISUAL\n音乐\nMUSIC\n文章\nWRITING\n探索\nEXPLORE\n\nOBSERVATIONS / ROAD JOURNAL\n\n",
+  "wide": 753,
+  "perf": {
+   "cls": 0,
+   "long": [
+    68
+   ],
+   "lcp": [
+    180,
+    ""
+   ]
+  },
+  "load": 175.19999999925494,
+  "paint": [
+   180,
+   180
+  ],
+  "res": [
+   [
+    "/Zoey-site/css/style.css",
+    895,
+    595,
+    10
+   ],
+   [
+    "/Zoey-site/images/articles/northwest-sand/media/image19.jpeg",
+    126923,
+    126623,
+    11
+   ],
+   [
+    "/Zoey-site/js/main.js",
+    624,
+    324,
+    12
+   ],
+   [
+    "/Zoey-site/css/base.css",
+    988,
+    688,
+    7
+   ],
+   [
+    "/Zoey-site/css/shared.css",
+    1759,
+    1459,
+    9
+   ],
+   [
+    "/Zoey-site/css/layout.css",
+    2708,
+    2408,
+    10
+   ],
+   [
+    "/Zoey-site/css/sidebar.css",
+    2001,
+    1701,
+    11
+   ],
+   [
+    "/Zoey-site/css/components.css",
+    2241,
+    1941,
+    12
+   ],
+   [
+    "/Zoey-site/css/header.css",
+    2570,
+    2270,
+    12
+   ],
+   [
+    "/Zoey-site/css/home.css",
+    5845,
+    5545,
+    13
+   ],
+   [
+    "/Zoey-site/css/pages/notes.css",
+    6102,
+    5802,
+    14
+   ],
+   [
+    "/Zoey-site/css/pages/writing.css",
+    3061,
+    2761,
+    12
+   ],
+   [
+    "/Zoey-site/css/pages/tools.css",
+    1334,
+    1034,
+    14
+   ],
+   [
+    "/Zoey-site/css/pages/gallery.css",
+    3138,
+    2838,
+    15
+   ],
+   [
+    "/Zoey-site/css/admin.css",
+    4776,
+    4476,
+    16
+   ],
+   [
+    "/Zoey-site/css/theme.css",
+    26445,
+    26145,
+    19
+   ],
+   [
+    "/Zoey-site/js/components/global-header.js",
+    2157,
+    1857,
+    14
+   ],
+   [
+    "/Zoey-site/js/components/sidebar.js",
+    1209,
+    909,
+    14
+   ],
+   [
+    "/Zoey-site/js/components/content-protection.js",
+    954,
+    654,
+    14
+   ],
+   [
+    "/Zoey-site/js/lib/site-config.js",
+    1065,
+    765,
+    4
+   ],
+   [
+    "/Zoey-site/assets/fonts/%E6%96%B9%E6%AD%A3%E5%B1%8F%E6%98%BE%E9%9B%85%E5%AE%8B.ttf",
+    2978868,
+    2978568,
+    100
+   ],
+   [
+    "/Zoey-site/images/articles/northwest-sand/media/image1.png",
+    515810,
+    515510,
+    11
+   ],
+   [
+    "/Zoey-site/images/articles/northwest-sand/media/image2.png",
+    250722,
+    250422,
+    9
+   ],
+   [
+    "/Zoey-site/images/articles/northwest-sand/media/image3.jpeg",
+    235435,
+    235135,
+    13
+   ],
+   [
+    "/Zoey-site/assets/brand/zoey-v2.2.svg",
+    865,
+    565,
+    12
+   ],
+   [
+    "/Zoey-site/assets/brand/zoey-v2.2.svg",
+    865,
+    565,
+    4
+   ],
+   [
+    "/Zoey-site/assets/brand/zoey-v2.2.ico",
+    42217,
+    41917,
+    4
+   ]
+  ],
+  "style": [
+   [
+    "topbar global-header",
+    "flex",
+    "fixed",
+    "Inter, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "16px",
+    "rgb(31, 45, 74)",
+    "1",
+    "matrix(1, 0, 0, 1, 0, 0)",
+    {
+     "x": 0,
+     "y": 0,
+     "width": 753,
+     "height": 88,
+     "top": 0,
+     "right": 753,
+     "bottom": 88,
+     "left": 0
+    }
+   ],
+   [
+    "global-header-menu",
+    "none",
+    "static",
+    "Inter, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "16px",
+    "rgb(47, 37, 28)",
+    "1",
+    "none",
+    {
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 0,
+     "left": 0
+    }
+   ],
+   [
+    "article-main",
+    "grid",
+    "static",
+    "Inter, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "16px",
+    "rgb(31, 45, 74)",
+    "1",
+    "none",
+    {
+     "x": 12,
+     "y": 88,
+     "width": 729,
+     "height": 7910.828125,
+     "top": 88,
+     "right": 741,
+     "bottom": 7998.828125,
+     "left": 12
+    }
+   ]
+  ]
+ }
+}

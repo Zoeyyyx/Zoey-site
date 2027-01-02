@@ -1,7 +1,7 @@
 import { listPublishedBackgroundMusicTracks } from "../services/music-service.js";
 
 const spectrum = {
-  bars: 12, width: 8, gap: 2, min: 3, radius: 0, color: "#91A9E3",
+  bars: 12, width: 8, gap: 2, min: 3, radius: 0, color: "--brand",
   fft: 4096, low: 45, high: 13000, attack: 32, release: 160, gain: 1.12,
 };
 const fallback = {
@@ -20,7 +20,9 @@ function meter(audio, canvas) {
   if (!pen?.roundRect) return async () => {};
   let context, analyser, bins, bands, frame, last, barStep, inset, height;
   const heights = new Float32Array(cfg.bars).fill(cfg.min);
+  let ink;
   function resize() {
+    ink = getComputedStyle(canvas).getPropertyValue(cfg.color).trim();
     const width = canvas.clientWidth;
     height = canvas.clientHeight;
     const count = Math.min(cfg.bars, Math.floor((width + cfg.gap) / (cfg.width + cfg.gap)));
@@ -46,7 +48,7 @@ function meter(audio, canvas) {
     const playing = analyser && !audio.paused && !audio.ended && context.state === "running";
     if (playing) analyser.getByteFrequencyData(bins);
     pen.clearRect(0,0,canvas.width,canvas.height);
-    pen.fillStyle = cfg.color;
+    pen.fillStyle = ink;
     let settling = false;
     const active = playing || heights.some(height => height > cfg.min);
     bands.forEach(([lo,hi], i) => {
@@ -94,6 +96,42 @@ function meter(audio, canvas) {
     context.onstatechange = schedule;
     resize();
   };
+}
+
+function showPlaybackHint(root, audio) {
+  const hint = root.querySelector(".sound-invite");
+  const key = "zoey:playback-hint:v1";
+  if (!hint || new URLSearchParams(location.search).get("design") === "1") return;
+  try { if (sessionStorage.getItem(key)) return; } catch { /* Private browsing. */ }
+  const controller = new AbortController();
+  const {signal} = controller;
+  const nav = document.getElementById("site-nav");
+  function position() {
+    const space = (nav?.getBoundingClientRect().left || 0) - root.getBoundingClientRect().right;
+    hint.classList.toggle("below", space < hint.offsetWidth + 24);
+  }
+  let timer;
+  function dismiss() {
+    clearTimeout(timer);
+    controller.abort();
+    hint.classList.remove("is-visible");
+    setTimeout(() => { hint.hidden = true; }, 250);
+  }
+  timer = setTimeout(() => {
+    if (!audio.paused || !root.isConnected || !root.querySelector(".nav-sound-tip").hidden) return dismiss();
+    hint.hidden = false;
+    position();
+    hint.classList.add("is-visible");
+    try { sessionStorage.setItem(key, "1"); } catch { /* Session storage unavailable. */ }
+    window.addEventListener("resize", position, {signal});
+    timer = setTimeout(dismiss, 5000);
+  }, 950);
+  audio.addEventListener("play", dismiss, {signal});
+  root.addEventListener("click", dismiss, {signal});
+  document.addEventListener("astro:before-swap", dismiss, {signal});
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") dismiss();
+  }, {signal});
 }
 
 async function createPlayer() {
@@ -179,6 +217,7 @@ async function createPlayer() {
   audio.addEventListener("ended", () => step(1));
   let tipTimer, gesture, swipeAt = -Infinity;
   toggle.addEventListener("pointerenter", event => {
+    if (root.querySelector(".sound-invite.is-visible")) return;
     if (event.pointerType === "mouse") tipTimer = setTimeout(() => { tip.hidden = false; }, 800);
   });
   toggle.addEventListener("pointerleave", () => {
@@ -225,6 +264,7 @@ async function createPlayer() {
     step(event.key === "ArrowLeft" ? -1 : 1);
   });
   toggle.disabled = false;
+  showPlaybackHint(root, audio);
   paint();
   return {audio, step, seek, button:toggle, get track() { return queue[index]; }};
 }

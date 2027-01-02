@@ -1,0 +1,177 @@
+{
+ "errors": [],
+ "external": [
+  "cdn.jsdelivr.net"
+ ],
+ "status": 200,
+ "url": "/Zoey-site/admin/music.html",
+ "info": {
+  "text": "Z\nZoey\n总览\n碎碎念\n视觉\n音乐\n文章\n退出\n音乐\n曲目\n专辑\n背景音乐\n乐评\n新建曲目\n全部曲目\n原创\n收藏\n\n暂无内容\n\n识别截图\n标题\n音乐人\n发布日期\n专辑\n封面\n音频\n更多\n原创\n背景音乐\n立即发布\n写乐",
+  "wide": 1024,
+  "perf": {
+   "cls": 0.008697827657063801,
+   "long": [],
+   "lcp": [
+    68,
+    null
+   ]
+  },
+  "calls": [
+   "admin_users",
+   "music_items",
+   "background_music_tracks",
+   "music_reviews"
+  ],
+  "load": 77.59999999962747,
+  "paint": [
+   68,
+   68
+  ],
+  "res": [
+   [
+    "/Zoey-site/css/studio.css",
+    4369,
+    4069,
+    9
+   ],
+   [
+    "/Zoey-site/js/lib/runtime-config.js",
+    623,
+    323,
+    11
+   ],
+   [
+    "/Zoey-site/js/admin/music.js",
+    7482,
+    7182,
+    12
+   ],
+   [
+    "/Zoey-site/js/admin/discography.js",
+    4245,
+    3945,
+    9
+   ],
+   [
+    "/Zoey-site/js/admin/catalog.js",
+    1706,
+    1406,
+    8
+   ],
+   [
+    "/Zoey-site/js/components/admin-nav.js",
+    2243,
+    1943,
+    9
+   ],
+   [
+    "/Zoey-site/js/admin/shared.js",
+    2125,
+    1825,
+    9
+   ],
+   [
+    "/Zoey-site/js/lib/utils.js",
+    1695,
+    1395,
+    10
+   ],
+   [
+    "/Zoey-site/js/admin/music-review-autofill.js",
+    3096,
+    2796,
+    10
+   ],
+   [
+    "/Zoey-site/js/services/music-service.js",
+    1799,
+    1499,
+    11
+   ],
+   [
+    "/Zoey-site/js/services/storage.js",
+    2247,
+    1947,
+    11
+   ],
+   [
+    "/Zoey-site/js/admin/writing.js",
+    2159,
+    1859,
+    8
+   ],
+   [
+    "/Zoey-site/js/lib/auth.js",
+    944,
+    644,
+    8
+   ],
+   [
+    "/Zoey-site/js/lib/supabase-client.js",
+    1214,
+    914,
+    7
+   ],
+   [
+    "/Zoey-site/assets/brand/zoey-v2.2.svg",
+    865,
+    565,
+    3
+   ],
+   [
+    "/Zoey-site/assets/brand/zoey-v2.2.ico",
+    42217,
+    41917,
+    3
+   ]
+  ],
+  "style": [
+   [
+    "topbar admin-topbar",
+    "flex",
+    "fixed",
+    "Inter, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "14px",
+    "rgb(25, 29, 37)",
+    "1",
+    "none",
+    "0px",
+    "0px",
+    "21.7px",
+    {
+     "x": 0,
+     "y": 0,
+     "width": 76,
+     "height": 900,
+     "top": 0,
+     "right": 76,
+     "bottom": 900,
+     "left": 0
+    }
+   ],
+   [
+    "subpage-main admin-main",
+    "block",
+    "static",
+    "Inter, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "14px",
+    "rgb(25, 29, 37)",
+    "1",
+    "none",
+    "0px",
+    "0px",
+    "21.7px",
+    {
+     "x": 76,
+     "y": 0,
+     "width": 948,
+     "height": 682.75,
+     "top": 0,
+     "right": 1024,
+     "bottom": 682.75,
+     "left": 76
+    }
+   ]
+  ]
+ }
+}

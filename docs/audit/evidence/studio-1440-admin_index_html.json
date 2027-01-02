@@ -1,0 +1,326 @@
+{
+ "errors": [],
+ "external": [
+  "cdn.jsdelivr.net"
+ ],
+ "status": 200,
+ "url": "/Zoey-site/admin/index.html",
+ "info": {
+  "text": "Z\nZoey\n总览\n碎碎念\n视觉\n音乐\n文章\n退出\n内容总览\n1\n\n碎碎念\n\n0\n\n文章\n\n0\n\n视觉\n\n0\n\n音乐\n\n0\n\n草稿\n\n首页预览画册\n自动展示\n指定画册\n应用到首页\n查看首页 ↗\n首页封面\n封面\n上传并应用",
+  "wide": 1440,
+  "perf": {
+   "cls": 0.22003596703800155,
+   "long": [],
+   "lcp": [
+    236,
+    ""
+   ]
+  },
+  "calls": [
+   "admin_users",
+   "gallery_albums",
+   "gallery_items",
+   "site_settings",
+   "site_settings",
+   "notes",
+   "posts",
+   "gallery_items",
+   "music_items"
+  ],
+  "load": 88.70000000111759,
+  "paint": [
+   60,
+   60
+  ],
+  "res": [
+   [
+    "/Zoey-site/css/studio.css",
+    4369,
+    4069,
+    12
+   ],
+   [
+    "/Zoey-site/js/lib/runtime-config.js",
+    623,
+    323,
+    11
+   ],
+   [
+    "/Zoey-site/js/admin/dashboard.js",
+    3794,
+    3494,
+    11
+   ],
+   [
+    "/Zoey-site/js/admin/home-albums.js",
+    2033,
+    1733,
+    8
+   ],
+   [
+    "/Zoey-site/js/services/notes-service.js",
+    1552,
+    1252,
+    8
+   ],
+   [
+    "/Zoey-site/js/services/posts-service.js",
+    977,
+    677,
+    9
+   ],
+   [
+    "/Zoey-site/js/services/gallery-service.js",
+    963,
+    663,
+    9
+   ],
+   [
+    "/Zoey-site/js/services/music-service.js",
+    1799,
+    1499,
+    10
+   ],
+   [
+    "/Zoey-site/js/services/site-settings-service.js",
+    1107,
+    807,
+    9
+   ],
+   [
+    "/Zoey-site/js/services/storage.js",
+    2247,
+    1947,
+    11
+   ],
+   [
+    "/Zoey-site/js/admin/shared.js",
+    2125,
+    1825,
+    11
+   ],
+   [
+    "/Zoey-site/js/lib/home-albums.js",
+    947,
+    647,
+    13
+   ],
+   [
+    "/Zoey-site/app/gallery-data.js",
+    1878,
+    1578,
+    13
+   ],
+   [
+    "/Zoey-site/app/gallery-images.js",
+    1645,
+    1345,
+    13
+   ],
+   [
+    "/Zoey-site/js/lib/supabase-client.js",
+    1214,
+    914,
+    11
+   ],
+   [
+    "/Zoey-site/js/lib/utils.js",
+    1695,
+    1395,
+    13
+   ],
+   [
+    "/Zoey-site/js/admin/catalog.js",
+    1706,
+    1406,
+    13
+   ],
+   [
+    "/Zoey-site/js/components/admin-nav.js",
+    2243,
+    1943,
+    25
+   ],
+   [
+    "/Zoey-site/js/lib/auth.js",
+    944,
+    644,
+    27
+   ],
+   [
+    "/Zoey-site/app/published.js",
+    996,
+    696,
+    11
+   ],
+   [
+    "/Zoey-site/assets/images/home-hero.svg",
+    1298,
+    998,
+    3
+   ],
+   [
+    "/Zoey-site/assets/brand/zoey-v2.2.svg",
+    865,
+    565,
+    3
+   ],
+   [
+    "/Zoey-site/assets/brand/zoey-v2.2.ico",
+    42217,
+    41917,
+    3
+   ]
+  ],
+  "style": [
+   [
+    "topbar admin-topbar",
+    "flex",
+    "fixed",
+    "Inter, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "14px",
+    "rgb(25, 29, 37)",
+    "1",
+    "none",
+    "0px",
+    "0px",
+    "21.7px",
+    {
+     "x": 0,
+     "y": 0,
+     "width": 76,
+     "height": 900,
+     "top": 0,
+     "right": 76,
+     "bottom": 900,
+     "left": 0
+    }
+   ],
+   [
+    "subpage-main admin-main",
+    "block",
+    "static",
+    "Inter, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "14px",
+    "rgb(25, 29, 37)",
+    "1",
+    "none",
+    "0px",
+    "0px",
+    "21.7px",
+    {
+     "x": 76,
+     "y": 0,
+     "width": 1364,
+     "height": 1046.625,
+     "top": 0,
+     "right": 1440,
+     "bottom": 1046.625,
+     "left": 76
+    }
+   ]
+  ]
+ },
+ "coverage": [
+  [
+   "/Zoey-site/css/studio.css",
+   14728,
+   5951
+  ],
+  [
+   "/Zoey-site/js/lib/runtime-config.js",
+   323,
+   323
+  ],
+  [
+   "/Zoey-site/js/admin/dashboard.js",
+   11315,
+   4694
+  ],
+  [
+   "/Zoey-site/js/admin/home-albums.js",
+   4349,
+   1810
+  ],
+  [
+   "/Zoey-site/js/services/notes-service.js",
+   3516,
+   779
+  ],
+  [
+   "/Zoey-site/js/services/posts-service.js",
+   2263,
+   480
+  ],
+  [
+   "/Zoey-site/js/services/gallery-service.js",
+   2046,
+   496
+  ],
+  [
+   "/Zoey-site/js/services/site-settings-service.js",
+   807,
+   472
+  ],
+  [
+   "/Zoey-site/js/services/music-service.js",
+   7872,
+   737
+  ],
+  [
+   "/Zoey-site/js/services/storage.js",
+   3715,
+   690
+  ],
+  [
+   "/Zoey-site/js/admin/shared.js",
+   3822,
+   1183
+  ],
+  [
+   "/Zoey-site/js/lib/supabase-client.js",
+   914,
+   618
+  ],
+  [
+   "/Zoey-site/js/lib/home-albums.js",
+   1515,
+   172
+  ],
+  [
+   "/Zoey-site/app/gallery-data.js",
+   4129,
+   2243
+  ],
+  [
+   "/Zoey-site/app/gallery-images.js",
+   3253,
+   376
+  ],
+  [
+   "/Zoey-site/js/admin/catalog.js",
+   2508,
+   915
+  ],
+  [
+   "/Zoey-site/js/lib/utils.js",
+   4272,
+   145
+  ],
+  [
+   "/Zoey-site/js/components/admin-nav.js",
+   4179,
+   3682
+  ],
+  [
+   "/Zoey-site/app/published.js",
+   696,
+   511
+  ],
+  [
+   "/Zoey-site/js/lib/auth.js",
+   2071,
+   1024
+  ]
+ ]
+}

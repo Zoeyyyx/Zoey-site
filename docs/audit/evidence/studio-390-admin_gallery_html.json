@@ -1,0 +1,218 @@
+{
+ "errors": [],
+ "external": [
+  "cdn.jsdelivr.net"
+ ],
+ "status": 200,
+ "url": "/Zoey-site/admin/gallery.html",
+ "info": {
+  "text": "Z\n视觉\n系列\n0\n单件作品\n0\n导入文件夹\n新建系列\n全部分类\n摄影\n绘画\n设计\n手稿\n全部状态\n草稿\n已发布\n\n暂无内容\n\n基本信息\n画册名称\n分类\n摄影\n绘画\n设计\n手稿\n创作日期\n创作地点\n系列与说明\n摄影参数\n",
+  "wide": 390,
+  "perf": {
+   "cls": 0.00028845505923738666,
+   "long": [],
+   "lcp": [
+    52,
+    "admin-notice"
+   ]
+  },
+  "calls": [
+   "admin_users",
+   "gallery_albums",
+   "gallery_items"
+  ],
+  "load": 102.90000000037253,
+  "paint": [
+   52,
+   52
+  ],
+  "res": [
+   [
+    "/Zoey-site/css/admin-gallery.css",
+    3590,
+    3290,
+    10
+   ],
+   [
+    "/Zoey-site/js/lib/runtime-config.js",
+    623,
+    323,
+    13
+   ],
+   [
+    "/Zoey-site/css/studio.css",
+    4369,
+    4069,
+    14
+   ],
+   [
+    "/Zoey-site/js/admin/gallery.js",
+    9444,
+    9144,
+    14
+   ],
+   [
+    "/Zoey-site/js/lib/photo-import.js",
+    3352,
+    3052,
+    6
+   ],
+   [
+    "/Zoey-site/js/admin/catalog.js",
+    1706,
+    1406,
+    13
+   ],
+   [
+    "/Zoey-site/js/components/admin-nav.js",
+    2243,
+    1943,
+    13
+   ],
+   [
+    "/Zoey-site/js/lib/supabase-client.js",
+    1214,
+    914,
+    12
+   ],
+   [
+    "/Zoey-site/js/lib/gallery-image.js",
+    1319,
+    1019,
+    13
+   ],
+   [
+    "/Zoey-site/js/lib/auth.js",
+    944,
+    644,
+    14
+   ],
+   [
+    "/Zoey-site/js/admin/shared.js",
+    2125,
+    1825,
+    14
+   ],
+   [
+    "/Zoey-site/js/lib/utils.js",
+    1695,
+    1395,
+    17
+   ],
+   [
+    "/Zoey-site/js/services/gallery-album-service.js",
+    1357,
+    1057,
+    18
+   ],
+   [
+    "/Zoey-site/js/services/gallery-service.js",
+    963,
+    663,
+    18
+   ],
+   [
+    "/Zoey-site/js/services/storage.js",
+    2247,
+    1947,
+    18
+   ],
+   [
+    "/Zoey-site/js/admin/gallery-publication.js",
+    2402,
+    2102,
+    18
+   ],
+   [
+    "/Zoey-site/js/admin/gallery-photo-import.js",
+    5763,
+    5463,
+    18
+   ],
+   [
+    "/Zoey-site/js/services/gallery-media.js",
+    1733,
+    1433,
+    21
+   ],
+   [
+    "/Zoey-site/js/admin/gallery-upload.js",
+    3324,
+    3024,
+    21
+   ],
+   [
+    "/Zoey-site/js/admin/photo-order.js",
+    1469,
+    1169,
+    4
+   ],
+   [
+    "/Zoey-site/js/admin/folders.js",
+    1044,
+    744,
+    4
+   ],
+   [
+    "/Zoey-site/assets/brand/zoey-v2.2.svg",
+    865,
+    565,
+    3
+   ],
+   [
+    "/Zoey-site/assets/brand/zoey-v2.2.ico",
+    42217,
+    41917,
+    4
+   ]
+  ],
+  "style": [
+   [
+    "topbar admin-topbar",
+    "flex",
+    "sticky",
+    "Inter, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "14px",
+    "rgb(25, 29, 37)",
+    "1",
+    "none",
+    "0px",
+    "0px",
+    "21.7px",
+    {
+     "x": 0,
+     "y": 0,
+     "width": 390,
+     "height": 66,
+     "top": 0,
+     "right": 390,
+     "bottom": 66,
+     "left": 0
+    }
+   ],
+   [
+    "subpage-main admin-main gallery-admin",
+    "block",
+    "static",
+    "Inter, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "14px",
+    "rgb(25, 29, 37)",
+    "1",
+    "none",
+    "0px",
+    "0px",
+    "21.7px",
+    {
+     "x": 0,
+     "y": 66,
+     "width": 390,
+     "height": 1520.640625,
+     "top": 66,
+     "right": 390,
+     "bottom": 1586.640625,
+     "left": 0
+    }
+   ]
+  ]
+ }
+}

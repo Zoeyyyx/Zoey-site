@@ -81,7 +81,7 @@ function coverColor(image, path) {
     }
   }
   const hue = Math.round(Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
-  const color = x || y ? `hsl(${hue} 50% 85%)` : '#eceae5';
+  const color = x || y ? `hsl(${hue} 50% 85%)` : 'var(--surface-light)';
   if (coverColors.size >= 128) coverColors.delete(coverColors.keys().next().value);
   coverColors.set(path, color);
   return color;
@@ -102,7 +102,7 @@ function createCover(album, observer) {
     </span>`;
   const mat = button.querySelector('.album-mat');
   if (album.binding_color && CSS.supports('color', album.binding_color)) {
-    mat.style.setProperty('--album-mat-color', `color-mix(in oklab, ${album.binding_color} 24%, #f7efd9)`);
+    mat.style.setProperty('--album-mat-color', `color-mix(in oklab, ${album.binding_color} 24%, var(--surface-subtle))`);
   }
 
   const art = button.querySelector('.album-art');

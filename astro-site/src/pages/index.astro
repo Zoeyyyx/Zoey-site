@@ -8,12 +8,20 @@ import '../styles/creation-calendar.css';
 import '../styles/photo-music.css';
 import ZoeyCat from '../components/ZoeyCat.astro';
 import Layout from '../layouts/Layout.astro';
+
+// Match the editor's crop on first paint, before the client controller starts.
+const layout = JSON.parse(applied);
+function focus(mode: string) {
+  const cover = { ...layout.base.cover, ...layout[mode].cover };
+  return (cover['object-position-x'] ?? '50%') + ' ' + (cover['object-position-y'] ?? '50%');
+}
 ---
 <Layout page="home" title="Zoey | 个人网站" description="Zoey 的个人网站首页，收纳碎碎念、文章、音乐、视觉与工具。">
 
   <main data-layout={applied} class="home-page">
-    <section class="home-hero hero" data-design-id="hero" aria-label="Zoey 世界入口">
-      <Image src={hero} widths={[960, 1280, 1600, 1920, 2400]} sizes="(max-width: 760px) max(818px, calc(177.78svh - 400px)), 100vw" format="webp" quality={88} loading="eager" fetchpriority="high" data-original="1777042374229-home-hero.jpg" class="hero-cover hero-visual__image" data-design-id="cover" id="homeHeroImage" alt="" />
+    <section class="home-hero hero" data-design-id="hero" aria-label="Zoey 世界入口"
+      style={{ '--focus-desktop': focus('desktop'), '--focus-tablet': focus('tablet'), '--focus-mobile': focus('mobile') }}>
+      <Image src={hero} widths={[960, 1120, 1280, 1440, 1600, 1920, 2400]} sizes="(max-width: 760px) max(818px, calc(177.78svh - 428px)), max(100vw, 818px, calc(177.78svh - 357px))" format="webp" quality={80} loading="eager" fetchpriority="high" data-original="1777042374229-home-hero.jpg" class="hero-cover hero-visual__image" data-design-id="cover" id="homeHeroImage" alt="" />
       <div class="hero-overlay" aria-hidden="true"></div>
       <div class="hero-content hero-copy" data-design-id="copy" id="homeHeroCopy">
         <p class="hero-copy__kicker" data-design-id="kicker">Opening Frame / Zoey Site</p>

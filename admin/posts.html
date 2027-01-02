@@ -88,6 +88,7 @@
             </div>
             <div class="admin-form-actions">
               <button class="admin-primary-button" type="submit">保存</button>
+              <button class="admin-secondary-button" id="shareRecord" type="button">独立分享</button>
               <button class="admin-danger-button" id="deleteRecord" type="button">删除</button>
             </div>
           </form>
@@ -95,6 +96,21 @@
       </section>
     </main>
   </div>
+  <dialog id="articleShare" aria-labelledby="shareTitle">
+    <form method="dialog"><button class="admin-secondary-button">关闭</button></form>
+    <h2 id="shareTitle">独立分享</h2>
+    <p>仅使用已保存的版本，包括草稿。链接默认长期有效，持有者均可阅读。生成、更新前请核对署名、联系方式、图片水印及其他个人信息。</p>
+    <div class="share-actions">
+      <button class="admin-primary-button" data-share="copy">生成或复制链接</button>
+      <button class="admin-secondary-button" data-share="preview">预览</button>
+      <button class="admin-secondary-button" data-share="update">更新快照</button>
+      <button class="admin-secondary-button" data-share="rotate">重新生成</button>
+      <button class="admin-danger-button" data-share="revoke">撤销分享</button>
+    </div>
+    <output aria-live="polite"></output>
+    <input readonly hidden aria-label="分享链接">
+    <a hidden target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">打开独立阅读页 ↗</a>
+  </dialog>
   <script src="../js/lib/runtime-config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script type="module" src="../js/admin/posts.js"></script>

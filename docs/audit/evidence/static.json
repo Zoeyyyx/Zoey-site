@@ -1,0 +1,3652 @@
+{
+ "css": {
+  "astro-site/public/app/site.css": {
+   "rules": 0,
+   "imp": 0,
+   "hidden": 0,
+   "inline": 0
+  },
+  "astro-site/public/app/turntable.css": {
+   "rules": 53,
+   "imp": 1,
+   "hidden": 0,
+   "inline": 0
+  },
+  "astro-site/src/dev/design-editor/editor.css": {
+   "rules": 56,
+   "imp": 0,
+   "hidden": 1,
+   "inline": 0
+  },
+  "astro-site/src/styles/album-viewer.css": {
+   "rules": 37,
+   "imp": 0,
+   "hidden": 3,
+   "inline": 0
+  },
+  "astro-site/src/styles/creation-calendar.css": {
+   "rules": 35,
+   "imp": 0,
+   "hidden": 0,
+   "inline": 0
+  },
+  "astro-site/src/styles/gallery.css": {
+   "rules": 74,
+   "imp": 1,
+   "hidden": 1,
+   "inline": 0
+  },
+  "astro-site/src/styles/home-record.css": {
+   "rules": 81,
+   "imp": 0,
+   "hidden": 1,
+   "inline": 0
+  },
+  "astro-site/src/styles/navigation.css": {
+   "rules": 44,
+   "imp": 1,
+   "hidden": 2,
+   "inline": 0
+  },
+  "astro-site/src/styles/photo-music.css": {
+   "rules": 59,
+   "imp": 1,
+   "hidden": 1,
+   "inline": 0
+  },
+  "browser-extension/popup.css": {
+   "rules": 27,
+   "imp": 0,
+   "hidden": 1,
+   "inline": 0
+  },
+  "css/admin-gallery.css": {
+   "rules": 135,
+   "imp": 1,
+   "hidden": 7,
+   "inline": 0
+  },
+  "css/admin.css": {
+   "rules": 127,
+   "imp": 0,
+   "hidden": 0,
+   "inline": 0
+  },
+  "css/base.css": {
+   "rules": 10,
+   "imp": 0,
+   "hidden": 0,
+   "inline": 0
+  },
+  "css/components.css": {
+   "rules": 68,
+   "imp": 0,
+   "hidden": 0,
+   "inline": 0
+  },
+  "css/header.css": {
+   "rules": 57,
+   "imp": 0,
+   "hidden": 4,
+   "inline": 0
+  },
+  "css/home.css": {
+   "rules": 193,
+   "imp": 0,
+   "hidden": 0,
+   "inline": 0
+  },
+  "css/layout.css": {
+   "rules": 78,
+   "imp": 0,
+   "hidden": 0,
+   "inline": 0
+  },
+  "css/pages/gallery.css": {
+   "rules": 121,
+   "imp": 1,
+   "hidden": 1,
+   "inline": 0
+  },
+  "css/pages/notes.css": {
+   "rules": 217,
+   "imp": 0,
+   "hidden": 3,
+   "inline": 0
+  },
+  "css/pages/tools.css": {
+   "rules": 27,
+   "imp": 0,
+   "hidden": 0,
+   "inline": 0
+  },
+  "css/pages/writing.css": {
+   "rules": 91,
+   "imp": 0,
+   "hidden": 0,
+   "inline": 0
+  },
+  "css/shared.css": {
+   "rules": 9,
+   "imp": 4,
+   "hidden": 0,
+   "inline": 0
+  },
+  "css/sidebar.css": {
+   "rules": 43,
+   "imp": 0,
+   "hidden": 3,
+   "inline": 0
+  },
+  "css/studio.css": {
+   "rules": 172,
+   "imp": 1,
+   "hidden": 7,
+   "inline": 0
+  },
+  "css/style.css": {
+   "rules": 0,
+   "imp": 0,
+   "hidden": 0,
+   "inline": 0
+  },
+  "css/theme.css": {
+   "rules": 949,
+   "imp": 0,
+   "hidden": 18,
+   "inline": 0
+  }
+ },
+ "media": {
+  "(prefers-reduced-motion:reduce)": 4,
+  "(hover: none), (max-width: 640px)": 1,
+  "(prefers-reduced-motion: reduce)": 14,
+  "(max-width: 640px)": 18,
+  "(max-width: 760px)": 9,
+  "(hover: hover)": 1,
+  "(max-width: 980px)": 16,
+  "(max-width: 340px)": 1,
+  "(min-width: 1281px)": 1,
+  "(max-width:1024px)": 1,
+  "(max-width:1100px)": 1,
+  "(max-width:760px)": 1,
+  "(761px <= width <= 1024px)": 1,
+  "(width <= 760px)": 1,
+  "(641px <= width <= 1024px)": 1,
+  "(641px <= width <= 850px)": 1,
+  "(641px <= width <= 760px)": 1,
+  "(max-width: 390px)": 1,
+  "(min-width: 1200px)": 1,
+  "(max-width: 480px)": 1,
+  "(max-width: 680px)": 3,
+  "(pointer:coarse)": 1,
+  "(max-width: 1180px)": 4,
+  "(max-width: 1200px)": 1,
+  "(max-width: 1400px)": 1,
+  "(max-width: 720px)": 2,
+  "(max-width: 1360px)": 1,
+  "(max-width: 1280px)": 4,
+  "(max-width: 1100px)": 2,
+  "(max-width:800px)": 3,
+  "(min-width:801px)": 2,
+  "(max-width:550px)": 1,
+  "(max-width:600px)": 1,
+  "(max-width: 900px)": 1,
+  "(max-width: 520px)": 2,
+  "(min-width: 641px)": 1,
+  "(max-width: 1024px)": 4,
+  "(max-height: 900px)": 1,
+  "(min-width: 1025px)": 2,
+  "(min-width: 761px) and (max-width: 1100px)": 1,
+  "(min-width: 761px) and (max-width: 1024px)": 1,
+  "(min-width: 641px) and (max-width: 1024px)": 1,
+  "(min-width: 761px) and (max-width: 900px)": 1
+ },
+ "dup": [],
+ "repeat": [
+  [
+   "astro-site/src/dev/design-editor/editor.css",
+   135,
+   268,
+   "#stage"
+  ],
+  [
+   "astro-site/src/dev/design-editor/editor.css",
+   89,
+   274,
+   "aside"
+  ],
+  [
+   "astro-site/src/styles/creation-calendar.css",
+   31,
+   45,
+   ".creation-calendar__months"
+  ],
+  [
+   "astro-site/src/styles/home-record.css",
+   79,
+   89,
+   ".record-deck"
+  ],
+  [
+   "astro-site/src/styles/navigation.css",
+   116,
+   176,
+   ".nav-sound button"
+  ],
+  [
+   "css/admin-gallery.css",
+   622,
+   756,
+   ".gallery-admin .photo-grid li"
+  ],
+  [
+   "css/home.css",
+   688,
+   1042,
+   ".home-random-quote"
+  ],
+  [
+   "css/layout.css",
+   80,
+   84,
+   ".subpage-main"
+  ],
+  [
+   "css/pages/gallery.css",
+   642,
+   650,
+   "(max-width: 760px) .analysis-stage"
+  ],
+  [
+   "css/studio.css",
+   14,
+   57,
+   ".admin-danger-button"
+  ],
+  [
+   "css/studio.css",
+   78,
+   102,
+   ".admin-main .gallery-fields label"
+  ],
+  [
+   "css/studio.css",
+   147,
+   149,
+   "#galleryIndex .gallery-check input"
+  ],
+  [
+   "css/theme.css",
+   2,
+   718,
+   ":root"
+  ],
+  [
+   "css/theme.css",
+   47,
+   740,
+   "body:not([data-page=\"admin\"])"
+  ],
+  [
+   "css/theme.css",
+   97,
+   796,
+   ".global-header-brand-mark"
+  ],
+  [
+   "css/theme.css",
+   109,
+   820,
+   ".global-header-brand-copy strong"
+  ],
+  [
+   "css/theme.css",
+   122,
+   846,
+   ".global-header-link"
+  ],
+  [
+   "css/theme.css",
+   127,
+   865,
+   ".global-header-link::before"
+  ],
+  [
+   "css/theme.css",
+   158,
+   879,
+   ".global-header-link.is-active::after"
+  ],
+  [
+   "css/theme.css",
+   135,
+   891,
+   ".global-header-icon"
+  ],
+  [
+   "css/theme.css",
+   168,
+   925,
+   ".global-header-tooltip"
+  ],
+  [
+   "css/theme.css",
+   367,
+   929,
+   "body[data-page=\"home\"]"
+  ],
+  [
+   "css/theme.css",
+   383,
+   940,
+   "body[data-page=\"home\"] .home-hero"
+  ],
+  [
+   "css/theme.css",
+   393,
+   954,
+   "body[data-page=\"home\"] .home-hero::before"
+  ],
+  [
+   "css/theme.css",
+   404,
+   958,
+   "body[data-page=\"home\"] .home-hero::after"
+  ],
+  [
+   "css/theme.css",
+   408,
+   1020,
+   "body[data-page=\"home\"] .hero-copy"
+  ],
+  [
+   "css/theme.css",
+   425,
+   1036,
+   "body[data-page=\"home\"] .hero-copy::before"
+  ],
+  [
+   "css/theme.css",
+   429,
+   1040,
+   "body[data-page=\"home\"] .hero-copy::after"
+  ],
+  [
+   "css/theme.css",
+   433,
+   1055,
+   "body[data-page=\"home\"] .hero-copy__kicker"
+  ],
+  [
+   "css/theme.css",
+   439,
+   1066,
+   "body[data-page=\"home\"] .hero-copy__title"
+  ],
+  [
+   "css/theme.css",
+   454,
+   1078,
+   "body[data-page=\"home\"] .hero-copy__title span"
+  ],
+  [
+   "css/theme.css",
+   450,
+   1082,
+   "body[data-page=\"home\"] .hero-copy__title span:first-child"
+  ],
+  [
+   "css/theme.css",
+   459,
+   1086,
+   "body[data-page=\"home\"] .hero-copy__desc,\nbody[data-page=\"home\"] .hero-copy__lead"
+  ],
+  [
+   "css/theme.css",
+   468,
+   1099,
+   "body[data-page=\"home\"] .hero-copy__lead"
+  ],
+  [
+   "css/theme.css",
+   472,
+   1103,
+   "body[data-page=\"home\"] .hero-copy__actions"
+  ],
+  [
+   "css/theme.css",
+   479,
+   1109,
+   "body[data-page=\"home\"] .hero-copy__primary,\nbody[data-page=\"home\"] .hero-copy__secondary"
+  ],
+  [
+   "css/theme.css",
+   488,
+   1128,
+   "body[data-page=\"home\"] .hero-copy__primary"
+  ],
+  [
+   "css/theme.css",
+   494,
+   1136,
+   "body[data-page=\"home\"] .hero-copy__secondary"
+  ],
+  [
+   "css/theme.css",
+   500,
+   1149,
+   "body[data-page=\"home\"] .hero-visual"
+  ],
+  [
+   "css/theme.css",
+   512,
+   1162,
+   "body[data-page=\"home\"] .hero-visual::before"
+  ],
+  [
+   "css/theme.css",
+   517,
+   1174,
+   "body[data-page=\"home\"] .hero-visual::after"
+  ],
+  [
+   "css/theme.css",
+   528,
+   1178,
+   "body[data-page=\"home\"] .hero-visual__image"
+  ],
+  [
+   "css/theme.css",
+   533,
+   1193,
+   "body[data-page=\"home\"] .home-scroll-layer"
+  ],
+  [
+   "css/theme.css",
+   540,
+   1204,
+   "body[data-page=\"home\"] .home-scroll-layer::before"
+  ],
+  [
+   "css/theme.css",
+   577,
+   1287,
+   "body[data-page=\"home\"] .home-first-row__visual::after"
+  ],
+  [
+   "css/theme.css",
+   636,
+   1563,
+   "body[data-page=\"home\"] .home-footer"
+  ],
+  [
+   "css/theme.css",
+   1757,
+   1761,
+   "(max-width: 640px) body[data-page=\"home\"] .home-footer"
+  ],
+  [
+   "css/theme.css",
+   718,
+   1927,
+   ":root"
+  ],
+  [
+   "css/theme.css",
+   934,
+   1965,
+   "body[data-page=\"home\"] .home-page"
+  ],
+  [
+   "css/theme.css",
+   940,
+   1969,
+   "body[data-page=\"home\"] .home-hero"
+  ],
+  [
+   "css/theme.css",
+   1020,
+   1977,
+   "body[data-page=\"home\"] .hero-copy"
+  ],
+  [
+   "css/theme.css",
+   1066,
+   1982,
+   "body[data-page=\"home\"] .hero-copy__title"
+  ],
+  [
+   "css/theme.css",
+   1078,
+   1990,
+   "body[data-page=\"home\"] .hero-copy__title span"
+  ],
+  [
+   "css/theme.css",
+   1055,
+   1995,
+   "body[data-page=\"home\"] .hero-copy__kicker"
+  ],
+  [
+   "css/theme.css",
+   1086,
+   1999,
+   "body[data-page=\"home\"] .hero-copy__desc,\nbody[data-page=\"home\"] .hero-copy__lead"
+  ],
+  [
+   "css/theme.css",
+   1099,
+   2006,
+   "body[data-page=\"home\"] .hero-copy__lead"
+  ],
+  [
+   "css/theme.css",
+   1040,
+   2010,
+   "body[data-page=\"home\"] .hero-copy::after"
+  ],
+  [
+   "css/theme.css",
+   1103,
+   2014,
+   "body[data-page=\"home\"] .hero-copy__actions"
+  ],
+  [
+   "css/theme.css",
+   962,
+   2019,
+   "body[data-page=\"home\"] .home-hero__inner"
+  ],
+  [
+   "css/theme.css",
+   1193,
+   2030,
+   "body[data-page=\"home\"] .home-scroll-layer"
+  ],
+  [
+   "css/theme.css",
+   1216,
+   2038,
+   "body[data-page=\"home\"] .home-section.recent"
+  ],
+  [
+   "css/theme.css",
+   1221,
+   2043,
+   "body[data-page=\"home\"] .home-section.recent > .home-section-heading"
+  ],
+  [
+   "css/theme.css",
+   1229,
+   2047,
+   "body[data-page=\"home\"] .home-section.recent .section-label"
+  ],
+  [
+   "css/theme.css",
+   1237,
+   2053,
+   "body[data-page=\"home\"] .home-section.recent h2"
+  ],
+  [
+   "css/theme.css",
+   1257,
+   2058,
+   "body[data-page=\"home\"] .home-section.recent > .home-section-heading > p"
+  ],
+  [
+   "css/theme.css",
+   1268,
+   2063,
+   "body[data-page=\"home\"] .home-first-row"
+  ],
+  [
+   "css/theme.css",
+   1308,
+   2076,
+   "body[data-page=\"home\"] .home-first-row__feature"
+  ],
+  [
+   "css/theme.css",
+   1321,
+   2082,
+   "body[data-page=\"home\"] .home-first-row__feature h3"
+  ],
+  [
+   "css/theme.css",
+   1331,
+   2087,
+   "body[data-page=\"home\"] .home-editorial-copy"
+  ],
+  [
+   "css/theme.css",
+   1339,
+   2092,
+   "body[data-page=\"home\"] .home-feature-footer"
+  ],
+  [
+   "css/theme.css",
+   1359,
+   2096,
+   "body[data-page=\"home\"] .home-first-row__links"
+  ],
+  [
+   "css/theme.css",
+   1365,
+   2104,
+   "body[data-page=\"home\"] .home-first-row__links-head .section-label"
+  ],
+  [
+   "css/theme.css",
+   1377,
+   2109,
+   "body[data-page=\"home\"] .home-first-row__link-item"
+  ],
+  [
+   "css/theme.css",
+   1388,
+   2116,
+   "body[data-page=\"home\"] .home-first-row__link-icon,\nbody[data-page=\"home\"] .home-first-row__link-icon svg"
+  ],
+  [
+   "css/theme.css",
+   1407,
+   2122,
+   "body[data-page=\"home\"] .home-first-row__link-copy"
+  ],
+  [
+   "css/theme.css",
+   1412,
+   2126,
+   "body[data-page=\"home\"] .home-first-row__link-copy strong"
+  ],
+  [
+   "css/theme.css",
+   1418,
+   2130,
+   "body[data-page=\"home\"] .home-first-row__link-copy span"
+  ],
+  [
+   "css/theme.css",
+   1608,
+   2140,
+   "(max-width: 1024px) body[data-page=\"home\"] .home-hero"
+  ],
+  [
+   "css/theme.css",
+   1615,
+   2152,
+   "(max-width: 1024px) body[data-page=\"home\"] .home-hero__inner"
+  ],
+  [
+   "css/theme.css",
+   1927,
+   2210,
+   ":root"
+  ],
+  [
+   "css/theme.css",
+   1969,
+   2214,
+   "body[data-page=\"home\"] .home-hero"
+  ],
+  [
+   "css/theme.css",
+   1995,
+   2307,
+   "body[data-page=\"home\"] .hero-copy__kicker"
+  ],
+  [
+   "css/theme.css",
+   1982,
+   2314,
+   "body[data-page=\"home\"] .hero-copy__title"
+  ],
+  [
+   "css/theme.css",
+   1990,
+   2321,
+   "body[data-page=\"home\"] .hero-copy__title span"
+  ],
+  [
+   "css/theme.css",
+   1999,
+   2325,
+   "body[data-page=\"home\"] .hero-copy__desc,\nbody[data-page=\"home\"] .hero-copy__lead"
+  ],
+  [
+   "css/theme.css",
+   1095,
+   2333,
+   "body[data-page=\"home\"] .hero-copy__desc"
+  ],
+  [
+   "css/theme.css",
+   2006,
+   2337,
+   "body[data-page=\"home\"] .hero-copy__lead"
+  ],
+  [
+   "css/theme.css",
+   2014,
+   2341,
+   "body[data-page=\"home\"] .hero-copy__actions"
+  ],
+  [
+   "css/theme.css",
+   1109,
+   2348,
+   "body[data-page=\"home\"] .hero-copy__primary,\nbody[data-page=\"home\"] .hero-copy__secondary"
+  ],
+  [
+   "css/theme.css",
+   2280,
+   2367,
+   "body[data-page=\"home\"] .hero-content"
+  ],
+  [
+   "css/theme.css",
+   2030,
+   2373,
+   "body[data-page=\"home\"] .home-scroll-layer"
+  ],
+  [
+   "css/theme.css",
+   2140,
+   2380,
+   "(max-width: 1024px) body[data-page=\"home\"] .home-hero"
+  ],
+  [
+   "css/theme.css",
+   2148,
+   2395,
+   "(max-width: 1024px) body[data-page=\"home\"] .home-scroll-layer"
+  ],
+  [
+   "css/theme.css",
+   1712,
+   2401,
+   "(max-width: 640px) body[data-page=\"home\"] .home-hero"
+  ],
+  [
+   "css/theme.css",
+   2043,
+   2438,
+   "body[data-page=\"home\"] .home-section.recent > .home-section-heading"
+  ],
+  [
+   "css/theme.css",
+   2047,
+   2452,
+   "body[data-page=\"home\"] .home-section.recent .section-label"
+  ],
+  [
+   "css/theme.css",
+   2053,
+   2462,
+   "body[data-page=\"home\"] .home-section.recent h2"
+  ],
+  [
+   "css/theme.css",
+   1246,
+   2472,
+   "body[data-page=\"home\"] .home-section.recent h2::after"
+  ],
+  [
+   "css/theme.css",
+   2438,
+   2639,
+   "body[data-page=\"home\"] .home-section.recent > .home-section-heading"
+  ],
+  [
+   "css/theme.css",
+   3616,
+   3694,
+   "body[data-page=\"gallery\"] .visual-grid"
+  ],
+  [
+   "css/theme.css",
+   3620,
+   3752,
+   "body[data-page=\"gallery\"] .visual-work-media"
+  ],
+  [
+   "css/theme.css",
+   3624,
+   3822,
+   "body[data-page=\"gallery\"] .visual-lightbox-dialog"
+  ],
+  [
+   "css/theme.css",
+   1780,
+   3892,
+   "body[data-page=\"gallery\"] .visual-lightbox-close"
+  ],
+  [
+   "css/theme.css",
+   3694,
+   3904,
+   "body[data-page=\"gallery\"] .visual-grid"
+  ],
+  [
+   "css/theme.css",
+   3914,
+   3929,
+   "body[data-page=\"gallery\"] .visual-work:nth-child(6n + 1),\nbody[data-page=\"gallery\"] .visual-work:nth-child(6n + 5)"
+  ],
+  [
+   "css/theme.css",
+   3919,
+   3934,
+   "body[data-page=\"gallery\"] .visual-work:nth-child(6n + 3)"
+  ],
+  [
+   "css/theme.css",
+   3716,
+   3938,
+   "body[data-page=\"gallery\"] .visual-work-hitarea"
+  ],
+  [
+   "css/theme.css",
+   3726,
+   3945,
+   "body[data-page=\"gallery\"] .visual-work-hitarea::before"
+  ],
+  [
+   "css/theme.css",
+   3745,
+   3949,
+   "body[data-page=\"gallery\"] .visual-work-hitarea:hover,\nbody[data-page=\"gallery\"] .visual-work-hitarea:focus-visible"
+  ],
+  [
+   "css/theme.css",
+   3771,
+   3966,
+   "body[data-page=\"gallery\"] .visual-work img"
+  ],
+  [
+   "css/theme.css",
+   3782,
+   3977,
+   "body[data-page=\"gallery\"] .visual-work-hitarea:hover img,\nbody[data-page=\"gallery\"] .visual-work-hitarea:focus-visible img"
+  ],
+  [
+   "css/theme.css",
+   3788,
+   3983,
+   "body[data-page=\"gallery\"] .visual-work-meta"
+  ],
+  [
+   "css/theme.css",
+   3794,
+   3989,
+   "body[data-page=\"gallery\"] .visual-work-title"
+  ],
+  [
+   "css/theme.css",
+   3800,
+   3995,
+   "body[data-page=\"gallery\"] .visual-work-desc"
+  ],
+  [
+   "css/theme.css",
+   3810,
+   4004,
+   "body[data-page=\"gallery\"] .visual-lightbox"
+  ],
+  [
+   "css/theme.css",
+   3822,
+   4008,
+   "body[data-page=\"gallery\"] .visual-lightbox-dialog"
+  ],
+  [
+   "css/theme.css",
+   3836,
+   4086,
+   "body[data-page=\"gallery\"] .visual-lightbox-layout"
+  ],
+  [
+   "css/theme.css",
+   3841,
+   4091,
+   "body[data-page=\"gallery\"] .visual-lightbox-media"
+  ],
+  [
+   "css/theme.css",
+   3857,
+   4100,
+   "body[data-page=\"gallery\"] .visual-lightbox-copy"
+  ],
+  [
+   "css/theme.css",
+   3863,
+   4107,
+   "body[data-page=\"gallery\"] .visual-lightbox-kicker"
+  ],
+  [
+   "css/theme.css",
+   3878,
+   4112,
+   "body[data-page=\"gallery\"] .visual-lightbox-title"
+  ],
+  [
+   "css/theme.css",
+   3904,
+   4179,
+   "body[data-page=\"gallery\"] .visual-grid"
+  ],
+  [
+   "css/theme.css",
+   4004,
+   4376,
+   "body[data-page=\"gallery\"] .visual-lightbox"
+  ],
+  [
+   "css/theme.css",
+   3815,
+   4382,
+   "body[data-page=\"gallery\"] .visual-lightbox-backdrop"
+  ],
+  [
+   "css/theme.css",
+   1771,
+   4429,
+   "body[data-page=\"gallery\"] .visual-reader-title"
+  ],
+  [
+   "css/theme.css",
+   4091,
+   4532,
+   "body[data-page=\"gallery\"] .visual-lightbox-media"
+  ],
+  [
+   "css/theme.css",
+   3851,
+   4542,
+   "body[data-page=\"gallery\"] .visual-lightbox-media img"
+  ],
+  [
+   "css/theme.css",
+   4100,
+   4549,
+   "body[data-page=\"gallery\"] .visual-lightbox-copy"
+  ],
+  [
+   "css/theme.css",
+   4107,
+   4558,
+   "body[data-page=\"gallery\"] .visual-lightbox-kicker"
+  ],
+  [
+   "css/theme.css",
+   3872,
+   4563,
+   "body[data-page=\"gallery\"] .visual-lightbox-index"
+  ],
+  [
+   "css/theme.css",
+   4112,
+   4568,
+   "body[data-page=\"gallery\"] .visual-lightbox-title"
+  ],
+  [
+   "css/theme.css",
+   4046,
+   4580,
+   "body[data-page=\"gallery\"] .visual-lightbox-paper.is-turning-next"
+  ],
+  [
+   "css/theme.css",
+   4050,
+   4584,
+   "body[data-page=\"gallery\"] .visual-lightbox-paper.is-turning-prev"
+  ],
+  [
+   "css/theme.css",
+   4117,
+   4616,
+   "body[data-page=\"gallery\"] .visual-lightbox-nav"
+  ],
+  [
+   "css/theme.css",
+   4136,
+   4627,
+   "body[data-page=\"gallery\"] .visual-lightbox-nav--prev"
+  ],
+  [
+   "css/theme.css",
+   4140,
+   4631,
+   "body[data-page=\"gallery\"] .visual-lightbox-nav--next"
+  ],
+  [
+   "css/theme.css",
+   3892,
+   4635,
+   "body[data-page=\"gallery\"] .visual-lightbox-close"
+  ],
+  [
+   "css/theme.css",
+   4183,
+   4789,
+   "body[data-page=\"gallery\"] .visual-selector"
+  ],
+  [
+   "css/theme.css",
+   4221,
+   4797,
+   "body[data-page=\"gallery\"] .visual-selector-head h2"
+  ],
+  [
+   "css/theme.css",
+   4237,
+   4801,
+   "body[data-page=\"gallery\"] .visual-cover-track"
+  ],
+  [
+   "css/theme.css",
+   4246,
+   4806,
+   "body[data-page=\"gallery\"] .visual-cover"
+  ],
+  [
+   "css/theme.css",
+   4277,
+   4833,
+   "body[data-page=\"gallery\"] .visual-cover.is-active"
+  ],
+  [
+   "css/theme.css",
+   4285,
+   4852,
+   "body[data-page=\"gallery\"] .visual-cover-bookmark"
+  ],
+  [
+   "css/theme.css",
+   4295,
+   4861,
+   "body[data-page=\"gallery\"] .visual-cover-art"
+  ],
+  [
+   "css/theme.css",
+   4312,
+   4887,
+   "body[data-page=\"gallery\"] .visual-cover-title,\nbody[data-page=\"gallery\"] .visual-cover-meta"
+  ],
+  [
+   "css/theme.css",
+   4322,
+   4895,
+   "body[data-page=\"gallery\"] .visual-cover-title"
+  ],
+  [
+   "css/theme.css",
+   4330,
+   4902,
+   "body[data-page=\"gallery\"] .visual-cover-meta"
+  ],
+  [
+   "css/theme.css",
+   4457,
+   4908,
+   "body[data-page=\"gallery\"] .visual-book-stage"
+  ],
+  [
+   "css/theme.css",
+   4489,
+   4917,
+   "body[data-page=\"gallery\"] .visual-book"
+  ],
+  [
+   "css/theme.css",
+   4515,
+   4922,
+   "body[data-page=\"gallery\"] .visual-book-page"
+  ],
+  [
+   "css/theme.css",
+   4524,
+   4950,
+   "body[data-page=\"gallery\"] .visual-book-page--image"
+  ],
+  [
+   "css/theme.css",
+   4528,
+   4958,
+   "body[data-page=\"gallery\"] .visual-book-page--copy"
+  ],
+  [
+   "css/theme.css",
+   4650,
+   5100,
+   "(max-width: 980px) body[data-page=\"gallery\"] .visual-cover"
+  ],
+  [
+   "css/theme.css",
+   4659,
+   5117,
+   "(max-width: 980px) body[data-page=\"gallery\"] .visual-book-stage"
+  ],
+  [
+   "css/theme.css",
+   4680,
+   5123,
+   "(max-width: 640px) body[data-page=\"gallery\"] .visual-selector"
+  ],
+  [
+   "css/theme.css",
+   4684,
+   5127,
+   "(max-width: 640px) body[data-page=\"gallery\"] .visual-cover"
+  ],
+  [
+   "css/theme.css",
+   4179,
+   5171,
+   "body[data-page=\"gallery\"] .visual-grid"
+  ],
+  [
+   "css/theme.css",
+   4789,
+   5175,
+   "body[data-page=\"gallery\"] .visual-selector"
+  ],
+  [
+   "css/theme.css",
+   4200,
+   5185,
+   "body[data-page=\"gallery\"] .visual-selector::after"
+  ],
+  [
+   "css/theme.css",
+   4209,
+   5189,
+   "body[data-page=\"gallery\"] .visual-selector-head"
+  ],
+  [
+   "css/theme.css",
+   4801,
+   5199,
+   "body[data-page=\"gallery\"] .visual-cover-track"
+  ],
+  [
+   "css/theme.css",
+   4806,
+   5207,
+   "body[data-page=\"gallery\"] .visual-cover"
+  ],
+  [
+   "css/theme.css",
+   4833,
+   5225,
+   "body[data-page=\"gallery\"] .visual-cover.is-active"
+  ],
+  [
+   "css/theme.css",
+   4861,
+   5233,
+   "body[data-page=\"gallery\"] .visual-cover-art"
+  ],
+  [
+   "css/theme.css",
+   4305,
+   5238,
+   "body[data-page=\"gallery\"] .visual-cover-art img,\nbody[data-page=\"gallery\"] .visual-cover-art .visual-work-placeholder"
+  ],
+  [
+   "css/theme.css",
+   4341,
+   5246,
+   "body[data-page=\"gallery\"] .visual-selector-foot"
+  ],
+  [
+   "css/theme.css",
+   4532,
+   5255,
+   "body[data-page=\"gallery\"] .visual-lightbox-media"
+  ],
+  [
+   "css/theme.css",
+   4542,
+   5270,
+   "body[data-page=\"gallery\"] .visual-lightbox-media img"
+  ],
+  [
+   "css/theme.css",
+   4616,
+   5293,
+   "body[data-page=\"gallery\"] .visual-lightbox-nav"
+  ],
+  [
+   "css/theme.css",
+   4627,
+   5302,
+   "body[data-page=\"gallery\"] .visual-lightbox-nav--prev"
+  ],
+  [
+   "css/theme.css",
+   4631,
+   5306,
+   "body[data-page=\"gallery\"] .visual-lightbox-nav--next"
+  ],
+  [
+   "css/theme.css",
+   4966,
+   5355,
+   "body[data-page=\"gallery\"] .visual-turn-page"
+  ],
+  [
+   "css/theme.css",
+   5035,
+   5375,
+   "body[data-page=\"gallery\"] .visual-turn-page.is-flipping-next"
+  ],
+  [
+   "css/theme.css",
+   5041,
+   5379,
+   "body[data-page=\"gallery\"] .visual-turn-page.is-flipping-prev"
+  ],
+  [
+   "css/theme.css",
+   5066,
+   5384,
+   "visual-page-turn-next 0%"
+  ],
+  [
+   "css/theme.css",
+   5076,
+   5403,
+   "visual-page-turn-next 100%"
+  ],
+  [
+   "css/theme.css",
+   5083,
+   5412,
+   "visual-page-turn-prev 0%"
+  ],
+  [
+   "css/theme.css",
+   5093,
+   5431,
+   "visual-page-turn-prev 100%"
+  ],
+  [
+   "css/theme.css",
+   4646,
+   5459,
+   "(max-width: 980px) body[data-page=\"gallery\"] .visual-selector"
+  ],
+  [
+   "css/theme.css",
+   5127,
+   5471,
+   "(max-width: 640px) body[data-page=\"gallery\"] .visual-cover"
+  ],
+  [
+   "css/theme.css",
+   5136,
+   5480,
+   "(max-width: 640px) body[data-page=\"gallery\"] .visual-cover.is-active"
+  ],
+  [
+   "css/theme.css",
+   4376,
+   5496,
+   "body[data-page=\"gallery\"] .visual-lightbox"
+  ],
+  [
+   "css/theme.css",
+   4382,
+   5512,
+   "body[data-page=\"gallery\"] .visual-lightbox-backdrop"
+  ],
+  [
+   "css/theme.css",
+   4389,
+   5518,
+   "body[data-page=\"gallery\"] .visual-lightbox-dialog.visual-reader"
+  ],
+  [
+   "css/theme.css",
+   4403,
+   5534,
+   "body[data-page=\"gallery\"] .visual-reader-head"
+  ],
+  [
+   "css/theme.css",
+   4416,
+   5550,
+   "body[data-page=\"gallery\"] .visual-reader-tools"
+  ],
+  [
+   "css/theme.css",
+   4422,
+   5556,
+   "body[data-page=\"gallery\"] .visual-reader-tools span"
+  ],
+  [
+   "css/theme.css",
+   4429,
+   5617,
+   "body[data-page=\"gallery\"] .visual-reader-title"
+  ],
+  [
+   "css/theme.css",
+   4908,
+   5636,
+   "body[data-page=\"gallery\"] .visual-book-stage"
+  ],
+  [
+   "css/theme.css",
+   4467,
+   5667,
+   "body[data-page=\"gallery\"] .visual-book-stack"
+  ],
+  [
+   "css/theme.css",
+   4479,
+   5711,
+   "body[data-page=\"gallery\"] .visual-book-stack--left"
+  ],
+  [
+   "css/theme.css",
+   4484,
+   5716,
+   "body[data-page=\"gallery\"] .visual-book-stack--right"
+  ],
+  [
+   "css/theme.css",
+   4917,
+   5721,
+   "body[data-page=\"gallery\"] .visual-book"
+  ],
+  [
+   "css/theme.css",
+   4504,
+   5737,
+   "body[data-page=\"gallery\"] .visual-book::before"
+  ],
+  [
+   "css/theme.css",
+   4922,
+   5752,
+   "body[data-page=\"gallery\"] .visual-book-page"
+  ],
+  [
+   "css/theme.css",
+   4950,
+   5765,
+   "body[data-page=\"gallery\"] .visual-book-page--image"
+  ],
+  [
+   "css/theme.css",
+   4958,
+   5771,
+   "body[data-page=\"gallery\"] .visual-book-page--copy"
+  ],
+  [
+   "css/theme.css",
+   5255,
+   5797,
+   "body[data-page=\"gallery\"] .visual-lightbox-media"
+  ],
+  [
+   "css/theme.css",
+   5270,
+   5812,
+   "body[data-page=\"gallery\"] .visual-lightbox-media img"
+  ],
+  [
+   "css/theme.css",
+   4549,
+   5820,
+   "body[data-page=\"gallery\"] .visual-lightbox-copy"
+  ],
+  [
+   "css/theme.css",
+   4558,
+   5832,
+   "body[data-page=\"gallery\"] .visual-lightbox-kicker"
+  ],
+  [
+   "css/theme.css",
+   4568,
+   5847,
+   "body[data-page=\"gallery\"] .visual-lightbox-title"
+  ],
+  [
+   "css/theme.css",
+   4575,
+   5856,
+   "body[data-page=\"gallery\"] .visual-lightbox-date,\nbody[data-page=\"gallery\"] .visual-lightbox-desc"
+  ],
+  [
+   "css/theme.css",
+   3886,
+   5867,
+   "body[data-page=\"gallery\"] .visual-lightbox-desc"
+  ],
+  [
+   "css/theme.css",
+   4635,
+   5880,
+   "body[data-page=\"gallery\"] .visual-lightbox-close"
+  ],
+  [
+   "css/theme.css",
+   5293,
+   5899,
+   "body[data-page=\"gallery\"] .visual-lightbox-nav"
+  ],
+  [
+   "css/theme.css",
+   5302,
+   5917,
+   "body[data-page=\"gallery\"] .visual-lightbox-nav--prev"
+  ],
+  [
+   "css/theme.css",
+   5306,
+   5921,
+   "body[data-page=\"gallery\"] .visual-lightbox-nav--next"
+  ],
+  [
+   "css/theme.css",
+   5274,
+   5925,
+   "body[data-page=\"gallery\"] .visual-reader-hit"
+  ],
+  [
+   "css/theme.css",
+   4449,
+   5932,
+   "body[data-page=\"gallery\"] .visual-reader-hint"
+  ],
+  [
+   "css/theme.css",
+   5355,
+   5956,
+   "body[data-page=\"gallery\"] .visual-turn-page"
+  ],
+  [
+   "css/theme.css",
+   5363,
+   5978,
+   "body[data-page=\"gallery\"] .visual-turn-page::before"
+  ],
+  [
+   "css/theme.css",
+   4988,
+   5990,
+   "body[data-page=\"gallery\"] .visual-turn-page::after"
+  ],
+  [
+   "css/theme.css",
+   4999,
+   6002,
+   "body[data-page=\"gallery\"] .visual-turn-page-inner"
+  ],
+  [
+   "css/theme.css",
+   5008,
+   6010,
+   "body[data-page=\"gallery\"] .visual-turn-page-media"
+  ],
+  [
+   "css/theme.css",
+   5015,
+   6022,
+   "body[data-page=\"gallery\"] .visual-turn-page-media img,\nbody[data-page=\"gallery\"] .visual-turn-page-media .visual-work-placeholder"
+  ],
+  [
+   "css/theme.css",
+   5375,
+   6033,
+   "body[data-page=\"gallery\"] .visual-turn-page.is-flipping-next"
+  ],
+  [
+   "css/theme.css",
+   5379,
+   6039,
+   "body[data-page=\"gallery\"] .visual-turn-page.is-flipping-prev"
+  ],
+  [
+   "css/theme.css",
+   5496,
+   6170,
+   "body[data-page=\"gallery\"] .visual-lightbox"
+  ],
+  [
+   "css/theme.css",
+   5512,
+   6185,
+   "body[data-page=\"gallery\"] .visual-lightbox-backdrop"
+  ],
+  [
+   "css/theme.css",
+   1767,
+   6206,
+   "body[data-page=\"gallery\"] .visual-flow-head"
+  ],
+  [
+   "css/theme.css",
+   5617,
+   6224,
+   "body[data-page=\"gallery\"] .visual-reader-title"
+  ],
+  [
+   "css/theme.css",
+   5628,
+   6234,
+   "body[data-page=\"gallery\"] .visual-reader-count"
+  ],
+  [
+   "css/theme.css",
+   5880,
+   6242,
+   "body[data-page=\"gallery\"] .visual-lightbox-close"
+  ],
+  [
+   "css/theme.css",
+   1784,
+   6269,
+   "body[data-page=\"gallery\"] .visual-flow-thumbs"
+  ],
+  [
+   "css/theme.css",
+   1798,
+   6285,
+   "body[data-page=\"gallery\"] .visual-flow-thumb"
+  ],
+  [
+   "css/theme.css",
+   1809,
+   6318,
+   "body[data-page=\"gallery\"] .visual-flow-thumb.is-active"
+  ],
+  [
+   "css/theme.css",
+   1814,
+   6339,
+   "body[data-page=\"gallery\"] .visual-flow-list"
+  ],
+  [
+   "css/theme.css",
+   1835,
+   6377,
+   "body[data-page=\"gallery\"] .visual-flow-media"
+  ],
+  [
+   "css/theme.css",
+   1867,
+   6422,
+   "body[data-page=\"gallery\"] .visual-flow-info h3"
+  ],
+  [
+   "css/theme.css",
+   1872,
+   6479,
+   "(max-width: 980px) body[data-page=\"gallery\"] .visual-reader-title"
+  ],
+  [
+   "css/theme.css",
+   1876,
+   6489,
+   "(max-width: 980px) body[data-page=\"gallery\"] .visual-flow-thumbs"
+  ],
+  [
+   "css/theme.css",
+   1888,
+   6506,
+   "(max-width: 980px) body[data-page=\"gallery\"] .visual-flow-item"
+  ],
+  [
+   "css/theme.css",
+   1899,
+   6518,
+   "(max-width: 640px) body[data-page=\"gallery\"] .visual-flow-head"
+  ],
+  [
+   "css/theme.css",
+   1903,
+   6536,
+   "(max-width: 640px) body[data-page=\"gallery\"] .visual-flow-media img,\n  body[data-page=\"gallery\"] .visual-flow-media .visual-flow-placeholder"
+  ],
+  [
+   "css/theme.css",
+   1908,
+   6541,
+   "(max-width: 640px) body[data-page=\"gallery\"] .visual-flow-info h3"
+  ],
+  [
+   "css/theme.css",
+   6190,
+   6547,
+   "body[data-page=\"gallery\"] .visual-lightbox-dialog.visual-flow-reader"
+  ],
+  [
+   "css/theme.css",
+   6242,
+   6552,
+   "body[data-page=\"gallery\"] .visual-lightbox-close"
+  ],
+  [
+   "css/theme.css",
+   6206,
+   6556,
+   "body[data-page=\"gallery\"] .visual-flow-head"
+  ],
+  [
+   "css/theme.css",
+   6215,
+   6564,
+   "body[data-page=\"gallery\"] .visual-flow-head::after"
+  ],
+  [
+   "css/theme.css",
+   6224,
+   6568,
+   "body[data-page=\"gallery\"] .visual-reader-title"
+  ],
+  [
+   "css/theme.css",
+   6269,
+   6577,
+   "body[data-page=\"gallery\"] .visual-flow-thumbs"
+  ],
+  [
+   "css/theme.css",
+   1791,
+   6584,
+   "body[data-page=\"gallery\"] .visual-flow-thumbs::before,\nbody[data-page=\"gallery\"] .visual-flow-thumbs::after"
+  ],
+  [
+   "css/theme.css",
+   6285,
+   6591,
+   "body[data-page=\"gallery\"] .visual-flow-thumb"
+  ],
+  [
+   "css/theme.css",
+   6318,
+   6602,
+   "body[data-page=\"gallery\"] .visual-flow-thumb.is-active"
+  ],
+  [
+   "css/theme.css",
+   6339,
+   6607,
+   "body[data-page=\"gallery\"] .visual-flow-list"
+  ],
+  [
+   "css/theme.css",
+   1821,
+   6614,
+   "body[data-page=\"gallery\"] .visual-flow-item,\nbody[data-page=\"gallery\"] .visual-flow-item:first-child"
+  ],
+  [
+   "css/theme.css",
+   1831,
+   6628,
+   "body[data-page=\"gallery\"] .visual-flow-item.is-active"
+  ],
+  [
+   "css/theme.css",
+   6377,
+   6632,
+   "body[data-page=\"gallery\"] .visual-flow-media"
+  ],
+  [
+   "css/theme.css",
+   1841,
+   6642,
+   "body[data-page=\"gallery\"] .visual-flow-media img"
+  ],
+  [
+   "css/theme.css",
+   1855,
+   6656,
+   "body[data-page=\"gallery\"] .visual-flow-item.is-active .visual-flow-media img"
+  ],
+  [
+   "css/theme.css",
+   1860,
+   6661,
+   "body[data-page=\"gallery\"] .visual-flow-media .visual-flow-placeholder"
+  ],
+  [
+   "css/theme.css",
+   6394,
+   6668,
+   "body[data-page=\"gallery\"] .visual-flow-info"
+  ],
+  [
+   "css/theme.css",
+   6422,
+   6673,
+   "body[data-page=\"gallery\"] .visual-flow-info h3"
+  ],
+  [
+   "css/theme.css",
+   6475,
+   6678,
+   "(max-width: 980px) body[data-page=\"gallery\"] .visual-lightbox-dialog.visual-flow-reader"
+  ],
+  [
+   "css/theme.css",
+   6489,
+   6683,
+   "(max-width: 980px) body[data-page=\"gallery\"] .visual-flow-thumbs"
+  ],
+  [
+   "css/theme.css",
+   1882,
+   6689,
+   "(max-width: 980px) body[data-page=\"gallery\"] .visual-flow-thumbs::before,\n  body[data-page=\"gallery\"] .visual-flow-thumbs::after"
+  ],
+  [
+   "css/theme.css",
+   1892,
+   6705,
+   "(max-width: 980px) body[data-page=\"gallery\"] .visual-flow-media"
+  ],
+  [
+   "css/theme.css",
+   6512,
+   6712,
+   "(max-width: 980px) body[data-page=\"gallery\"] .visual-flow-info"
+  ],
+  [
+   "css/theme.css",
+   6518,
+   6718,
+   "(max-width: 640px) body[data-page=\"gallery\"] .visual-flow-head"
+  ],
+  [
+   "css/theme.css",
+   6536,
+   6723,
+   "(max-width: 640px) body[data-page=\"gallery\"] .visual-flow-media img,\n  body[data-page=\"gallery\"] .visual-flow-media .visual-flow-placeholder"
+  ],
+  [
+   "css/theme.css",
+   1914,
+   6730,
+   "(prefers-reduced-motion: reduce) body[data-page=\"gallery\"] .visual-flow-list,\n  body[data-page=\"gallery\"] .visual-flow-thumbs"
+  ],
+  [
+   "css/theme.css",
+   1919,
+   6735,
+   "(prefers-reduced-motion: reduce) body[data-page=\"gallery\"] .visual-flow-item,\n  body[data-page=\"gallery\"] .visual-flow-media img,\n  body[data-page=\"gallery\"] .visual-flow-thumb"
+  ],
+  [
+   "css/theme.css",
+   3277,
+   6753,
+   "body.site-section"
+  ],
+  [
+   "css/theme.css",
+   929,
+   6791,
+   "body[data-page=\"home\"]"
+  ],
+  [
+   "css/theme.css",
+   2038,
+   6796,
+   "body[data-page=\"home\"] .home-section.recent"
+  ],
+  [
+   "css/theme.css",
+   2639,
+   6801,
+   "body[data-page=\"home\"] .home-section.recent > .home-section-heading"
+  ],
+  [
+   "css/theme.css",
+   2643,
+   6806,
+   "body[data-page=\"home\"] .recent-main-grid"
+  ],
+  [
+   "css/theme.css",
+   2696,
+   6819,
+   "body[data-page=\"home\"] .activity-heatmap__plot"
+  ],
+  [
+   "css/theme.css",
+   2851,
+   6832,
+   "body[data-page=\"home\"] .activity-heatmap__footer"
+  ],
+  [
+   "css/theme.css",
+   3027,
+   6837,
+   "body[data-page=\"home\"] .home-quick-access"
+  ],
+  [
+   "css/theme.css",
+   3035,
+   6842,
+   "body[data-page=\"home\"] .home-quick-access__title"
+  ],
+  [
+   "css/theme.css",
+   3049,
+   6846,
+   "body[data-page=\"home\"] .home-quick-access__button"
+  ],
+  [
+   "css/theme.css",
+   1437,
+   6851,
+   "body[data-page=\"home\"] .section-grid"
+  ],
+  [
+   "css/theme.css",
+   1464,
+   6856,
+   "body[data-page=\"home\"] .section-grid__head h3"
+  ],
+  [
+   "css/theme.css",
+   1555,
+   6860,
+   "body[data-page=\"home\"] .section-grid__more"
+  ],
+  [
+   "css/theme.css",
+   1563,
+   6864,
+   "body[data-page=\"home\"] .home-footer"
+  ],
+  [
+   "css/theme.css",
+   1741,
+   6959,
+   "(max-width: 640px) body[data-page=\"home\"] .section-grid"
+  ],
+  [
+   "css/theme.css",
+   1746,
+   6964,
+   "(max-width: 640px) body[data-page=\"home\"] .section-grid__column"
+  ],
+  [
+   "css/theme.css",
+   1761,
+   6968,
+   "(max-width: 640px) body[data-page=\"home\"] .home-footer"
+  ],
+  [
+   "css/theme.css",
+   2792,
+   6978,
+   "body[data-page=\"home\"] .activity-heatmap__grid .activity-heatmap__cell::after"
+  ],
+  [
+   "css/theme.css",
+   2816,
+   6982,
+   "body[data-page=\"home\"] .activity-heatmap__grid .activity-heatmap__cell:is(:hover, :focus-visible)::after"
+  ],
+  [
+   "css/theme.css",
+   1574,
+   6997,
+   "body[data-page=\"home\"] .home-footer::before"
+  ],
+  [
+   "css/theme.css",
+   6875,
+   7006,
+   "body[data-page=\"home\"] .home-footer__meta"
+  ],
+  [
+   "css/theme.css",
+   6897,
+   7011,
+   "(min-width: 1025px) body[data-page=\"home\"] .hero-copy__title"
+  ],
+  [
+   "css/theme.css",
+   6902,
+   7015,
+   "(min-width: 1025px) body[data-page=\"home\"] .hero-copy__actions"
+  ],
+  [
+   "css/theme.css",
+   6968,
+   7028,
+   "(max-width: 640px) body[data-page=\"home\"] .home-footer"
+  ]
+ ],
+ "script": {
+  "astro-site/astro.config.mjs": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "astro-site/public/app/album-viewer.js": {
+   "listeners": 18,
+   "raf": 2,
+   "markers": []
+  },
+  "astro-site/public/app/creation-calendar.js": {
+   "listeners": 2,
+   "raf": 0,
+   "markers": []
+  },
+  "astro-site/public/app/deck.js": {
+   "listeners": 11,
+   "raf": 1,
+   "markers": []
+  },
+  "astro-site/public/app/gallery-data.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "astro-site/public/app/gallery-images.js": {
+   "listeners": 1,
+   "raf": 0,
+   "markers": []
+  },
+  "astro-site/public/app/gallery.js": {
+   "listeners": 11,
+   "raf": 0,
+   "markers": [
+    383
+   ]
+  },
+  "astro-site/public/app/home-layout.js": {
+   "listeners": 2,
+   "raf": 0,
+   "markers": []
+  },
+  "astro-site/public/app/home-nav.js": {
+   "listeners": 1,
+   "raf": 0,
+   "markers": []
+  },
+  "astro-site/public/app/home-previews.js": {
+   "listeners": 13,
+   "raf": 2,
+   "markers": []
+  },
+  "astro-site/public/app/home.js": {
+   "listeners": 1,
+   "raf": 2,
+   "markers": []
+  },
+  "astro-site/public/app/mini-deck.js": {
+   "listeners": 6,
+   "raf": 1,
+   "markers": []
+  },
+  "astro-site/public/app/notes.js": {
+   "listeners": 15,
+   "raf": 4,
+   "markers": []
+  },
+  "astro-site/public/app/photo-wall.js": {
+   "listeners": 3,
+   "raf": 1,
+   "markers": []
+  },
+  "astro-site/public/app/published.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "astro-site/public/app/site.js": {
+   "listeners": 3,
+   "raf": 0,
+   "markers": [
+    35
+   ]
+  },
+  "astro-site/scripts/legacy.mjs": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "astro-site/scripts/version-assets.mjs": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "astro-site/src/assets/cat/cat.js": {
+   "listeners": 7,
+   "raf": 2,
+   "markers": []
+  },
+  "astro-site/src/dev/design-editor/editor.js": {
+   "listeners": 11,
+   "raf": 3,
+   "markers": []
+  },
+  "astro-site/src/dev/design-editor/schema.mjs": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "astro-site/src/dev/design-editor/server.mjs": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "astro-site/src/dev/gallery-fixtures.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "browser-extension/content.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "browser-extension/popup.js": {
+   "listeners": 2,
+   "raf": 0,
+   "markers": []
+  },
+  "js/admin/catalog.js": {
+   "listeners": 1,
+   "raf": 0,
+   "markers": []
+  },
+  "js/admin/dashboard.js": {
+   "listeners": 3,
+   "raf": 0,
+   "markers": [
+    10,
+    26,
+    29,
+    33,
+    51,
+    56
+   ]
+  },
+  "js/admin/discography.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "js/admin/folders.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "js/admin/gallery-photo-import.js": {
+   "listeners": 13,
+   "raf": 0,
+   "markers": []
+  },
+  "js/admin/gallery-publication.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "js/admin/gallery-upload.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "js/admin/gallery.js": {
+   "listeners": 22,
+   "raf": 0,
+   "markers": []
+  },
+  "js/admin/home-albums.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "js/admin/login.js": {
+   "listeners": 1,
+   "raf": 0,
+   "markers": []
+  },
+  "js/admin/music-review-autofill.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "js/admin/music.js": {
+   "listeners": 17,
+   "raf": 0,
+   "markers": [
+    47,
+    48,
+    217,
+    225,
+    461,
+    467,
+    666,
+    672,
+    742,
+    760,
+    781
+   ]
+  },
+  "js/admin/notes.js": {
+   "listeners": 5,
+   "raf": 0,
+   "markers": []
+  },
+  "js/admin/photo-order.js": {
+   "listeners": 9,
+   "raf": 2,
+   "markers": []
+  },
+  "js/admin/posts.js": {
+   "listeners": 4,
+   "raf": 0,
+   "markers": []
+  },
+  "js/admin/shared.js": {
+   "listeners": 3,
+   "raf": 0,
+   "markers": []
+  },
+  "js/admin/writing.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "js/components/admin-nav.js": {
+   "listeners": 3,
+   "raf": 0,
+   "markers": []
+  },
+  "js/components/background-music.js": {
+   "listeners": 19,
+   "raf": 1,
+   "markers": []
+  },
+  "js/components/content-protection.js": {
+   "listeners": 3,
+   "raf": 0,
+   "markers": []
+  },
+  "js/components/global-header.js": {
+   "listeners": 3,
+   "raf": 0,
+   "markers": []
+  },
+  "js/components/sidebar.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "js/gallery-data.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "js/lib/auth.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "js/lib/gallery-image.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "js/lib/home-albums.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "js/lib/photo-import.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "js/lib/runtime-config.example.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "js/lib/runtime-config.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "js/lib/site-config.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "js/lib/supabase-client.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "js/lib/utils.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "js/main.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "js/notes-data.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "js/pages/gallery.js": {
+   "listeners": 7,
+   "raf": 3,
+   "markers": []
+  },
+  "js/pages/home.js": {
+   "listeners": 2,
+   "raf": 2,
+   "markers": []
+  },
+  "js/pages/music.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "js/pages/notes.js": {
+   "listeners": 15,
+   "raf": 4,
+   "markers": []
+  },
+  "js/pages/post.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "js/pages/writing.js": {
+   "listeners": 3,
+   "raf": 0,
+   "markers": []
+  },
+  "js/services/gallery-album-service.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "js/services/gallery-media.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "js/services/gallery-service.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "js/services/music-service.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "js/services/notes-service.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "js/services/posts-service.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "js/services/site-settings-service.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "js/services/storage.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "js/writing-data.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "scripts/export-x-posts-to-obsidian.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": [
+    11,
+    52,
+    55
+   ]
+  },
+  "scripts/migrate-content.js": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": [
+    19,
+    49,
+    53,
+    93,
+    421,
+    449,
+    472,
+    751,
+    752,
+    753,
+    754,
+    755,
+    757,
+    759
+   ]
+  },
+  "scripts/sync-public-header.mjs": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "supabase/functions/backfill-note-titles/index.ts": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "supabase/functions/generate-note-title/index.ts": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  },
+  "supabase/functions/import-x-manual/index.ts": {
+   "listeners": 0,
+   "raf": 0,
+   "markers": []
+  }
+ },
+ "error": [],
+ "unused": [
+  [
+   "astro-site/public/app/home.js",
+   265,
+   "resolveFeaturedStory",
+   "FunctionDeclaration"
+  ],
+  [
+   "astro-site/public/app/home.js",
+   331,
+   "renderSignalsGrid",
+   "FunctionDeclaration"
+  ],
+  [
+   "astro-site/public/app/notes.js",
+   881,
+   "getFilterSummary",
+   "FunctionDeclaration"
+  ],
+  [
+   "astro-site/public/app/notes.js",
+   893,
+   "latest",
+   "VariableDeclarator"
+  ],
+  [
+   "astro-site/public/app/notes.js",
+   894,
+   "currentMonth",
+   "VariableDeclarator"
+  ],
+  [
+   "astro-site/public/app/notes.js",
+   903,
+   "getRelatedNotes",
+   "FunctionDeclaration"
+  ],
+  [
+   "astro-site/src/dev/design-editor/editor.js",
+   22,
+   "scope",
+   "VariableDeclarator"
+  ],
+  [
+   "js/pages/home.js",
+   551,
+   "resolveFeaturedStory",
+   "FunctionDeclaration"
+  ],
+  [
+   "js/pages/home.js",
+   747,
+   "renderSignalsGrid",
+   "FunctionDeclaration"
+  ],
+  [
+   "js/pages/notes.js",
+   876,
+   "getFilterSummary",
+   "FunctionDeclaration"
+  ],
+  [
+   "js/pages/notes.js",
+   888,
+   "latest",
+   "VariableDeclarator"
+  ],
+  [
+   "js/pages/notes.js",
+   889,
+   "currentMonth",
+   "VariableDeclarator"
+  ],
+  [
+   "js/pages/notes.js",
+   898,
+   "getRelatedNotes",
+   "FunctionDeclaration"
+  ]
+ ],
+ "exports": [
+  [
+   "astro-site/public/app/deck.js",
+   8,
+   "deckMarkup"
+  ],
+  [
+   "astro-site/public/app/deck.js",
+   76,
+   "mountDeck"
+  ],
+  [
+   "js/admin/music-review-autofill.js",
+   240,
+   "generateNeteaseOutchain"
+  ],
+  [
+   "js/admin/shared.js",
+   31,
+   "bindSignOut"
+  ],
+  [
+   "js/admin/shared.js",
+   92,
+   "textPreview"
+  ],
+  [
+   "js/lib/auth.js",
+   58,
+   "getNextUrl"
+  ],
+  [
+   "js/lib/auth.js",
+   62,
+   "redirectToLogin"
+  ],
+  [
+   "js/lib/gallery-image.js",
+   58,
+   "makeThumbnail"
+  ],
+  [
+   "js/lib/photo-import.js",
+   8,
+   "photoNameOrder"
+  ],
+  [
+   "js/lib/site-config.js",
+   1,
+   "getSiteConfig"
+  ],
+  [
+   "js/lib/site-config.js",
+   5,
+   "getSiteBasePath"
+  ],
+  [
+   "js/lib/supabase-client.js",
+   3,
+   "getSupabaseConfig"
+  ],
+  [
+   "js/lib/supabase-client.js",
+   12,
+   "hasSupabaseConfig"
+  ],
+  [
+   "js/lib/utils.js",
+   69,
+   "formatMonthLabel"
+  ],
+  [
+   "js/lib/utils.js",
+   161,
+   "toggleHidden"
+  ],
+  [
+   "js/lib/utils.js",
+   167,
+   "createElementFromHtml"
+  ],
+  [
+   "js/lib/utils.js",
+   173,
+   "sortByDateDesc"
+  ]
+ ],
+ "edges": [
+  [
+   "astro-site/astro.config.mjs",
+   1,
+   "astro-site/src/dev/design-editor/server.mjs"
+  ],
+  [
+   "astro-site/astro.config.mjs",
+   3,
+   "astro-site/scripts/legacy.mjs"
+  ],
+  [
+   "astro-site/public/app/creation-calendar.js",
+   1,
+   "js/lib/utils.js"
+  ],
+  [
+   "astro-site/public/app/deck.js",
+   1,
+   "js/components/background-music.js"
+  ],
+  [
+   "astro-site/public/app/gallery-data.js",
+   1,
+   "astro-site/public/app/published.js"
+  ],
+  [
+   "astro-site/public/app/gallery-data.js",
+   2,
+   "js/lib/supabase-client.js"
+  ],
+  [
+   "astro-site/public/app/gallery-data.js",
+   3,
+   "js/lib/auth.js"
+  ],
+  [
+   "astro-site/public/app/gallery-data.js",
+   4,
+   "astro-site/public/app/gallery-images.js"
+  ],
+  [
+   "astro-site/public/app/gallery-images.js",
+   1,
+   "js/lib/supabase-client.js"
+  ],
+  [
+   "astro-site/public/app/gallery.js",
+   1,
+   "astro-site/public/app/gallery-images.js"
+  ],
+  [
+   "astro-site/public/app/gallery.js",
+   2,
+   "js/lib/auth.js"
+  ],
+  [
+   "astro-site/public/app/gallery.js",
+   3,
+   "js/lib/utils.js"
+  ],
+  [
+   "astro-site/public/app/gallery.js",
+   4,
+   "astro-site/public/app/album-viewer.js"
+  ],
+  [
+   "astro-site/public/app/gallery.js",
+   5,
+   "astro-site/public/app/gallery-data.js"
+  ],
+  [
+   "astro-site/public/app/home-previews.js",
+   1,
+   "js/lib/utils.js"
+  ],
+  [
+   "astro-site/public/app/home.js",
+   1,
+   "astro-site/public/app/home-previews.js"
+  ],
+  [
+   "astro-site/public/app/home.js",
+   2,
+   "astro-site/public/app/creation-calendar.js"
+  ],
+  [
+   "astro-site/public/app/home.js",
+   3,
+   "astro-site/public/app/home-nav.js"
+  ],
+  [
+   "astro-site/public/app/home.js",
+   4,
+   "astro-site/public/app/mini-deck.js"
+  ],
+  [
+   "astro-site/public/app/home.js",
+   5,
+   "astro-site/public/app/home-layout.js"
+  ],
+  [
+   "astro-site/public/app/home.js",
+   6,
+   "js/services/notes-service.js"
+  ],
+  [
+   "astro-site/public/app/home.js",
+   7,
+   "js/services/posts-service.js"
+  ],
+  [
+   "astro-site/public/app/home.js",
+   8,
+   "astro-site/public/app/gallery-data.js"
+  ],
+  [
+   "astro-site/public/app/home.js",
+   9,
+   "astro-site/public/app/published.js"
+  ],
+  [
+   "astro-site/public/app/home.js",
+   10,
+   "js/services/music-service.js"
+  ],
+  [
+   "astro-site/public/app/home.js",
+   11,
+   "js/services/site-settings-service.js"
+  ],
+  [
+   "astro-site/public/app/home.js",
+   12,
+   "js/lib/utils.js"
+  ],
+  [
+   "astro-site/public/app/mini-deck.js",
+   1,
+   "js/components/background-music.js"
+  ],
+  [
+   "astro-site/public/app/mini-deck.js",
+   2,
+   "astro-site/public/app/photo-wall.js"
+  ],
+  [
+   "astro-site/public/app/notes.js",
+   1,
+   "astro-site/public/app/published.js"
+  ],
+  [
+   "astro-site/public/app/notes.js",
+   2,
+   "js/services/notes-service.js"
+  ],
+  [
+   "astro-site/public/app/notes.js",
+   3,
+   "js/lib/utils.js"
+  ],
+  [
+   "astro-site/public/app/photo-wall.js",
+   1,
+   "astro-site/public/app/gallery-data.js"
+  ],
+  [
+   "astro-site/public/app/photo-wall.js",
+   2,
+   "astro-site/public/app/gallery-images.js"
+  ],
+  [
+   "astro-site/public/app/photo-wall.js",
+   4,
+   "js/services/site-settings-service.js"
+  ],
+  [
+   "astro-site/public/app/photo-wall.js",
+   5,
+   "js/lib/home-albums.js"
+  ],
+  [
+   "astro-site/public/app/site.js",
+   1,
+   "js/components/background-music.js"
+  ],
+  [
+   "astro-site/public/app/site.js",
+   2,
+   "js/components/global-header.js"
+  ],
+  [
+   "astro-site/public/app/site.js",
+   3,
+   "js/components/sidebar.js"
+  ],
+  [
+   "astro-site/public/app/site.js",
+   4,
+   "js/components/content-protection.js"
+  ],
+  [
+   "astro-site/public/app/site.js",
+   43,
+   "astro-site/public/app/home.js"
+  ],
+  [
+   "astro-site/public/app/site.js",
+   48,
+   "astro-site/public/app/notes.js"
+  ],
+  [
+   "astro-site/public/app/site.js",
+   48,
+   "astro-site/public/app/gallery.js"
+  ],
+  [
+   "astro-site/src/dev/design-editor/editor.js",
+   1,
+   "astro-site/src/dev/design-editor/schema.mjs"
+  ],
+  [
+   "astro-site/src/dev/design-editor/server.mjs",
+   2,
+   "astro-site/src/dev/design-editor/schema.mjs"
+  ],
+  [
+   "js/admin/catalog.js",
+   1,
+   "js/components/admin-nav.js"
+  ],
+  [
+   "js/admin/catalog.js",
+   2,
+   "js/admin/shared.js"
+  ],
+  [
+   "js/admin/dashboard.js",
+   1,
+   "js/admin/home-albums.js"
+  ],
+  [
+   "js/admin/dashboard.js",
+   2,
+   "js/services/notes-service.js"
+  ],
+  [
+   "js/admin/dashboard.js",
+   3,
+   "js/services/posts-service.js"
+  ],
+  [
+   "js/admin/dashboard.js",
+   4,
+   "js/services/gallery-service.js"
+  ],
+  [
+   "js/admin/dashboard.js",
+   5,
+   "js/services/music-service.js"
+  ],
+  [
+   "js/admin/dashboard.js",
+   6,
+   "js/services/site-settings-service.js"
+  ],
+  [
+   "js/admin/dashboard.js",
+   7,
+   "js/services/storage.js"
+  ],
+  [
+   "js/admin/dashboard.js",
+   8,
+   "js/admin/shared.js"
+  ],
+  [
+   "js/admin/discography.js",
+   1,
+   "js/admin/catalog.js"
+  ],
+  [
+   "js/admin/discography.js",
+   2,
+   "js/components/admin-nav.js"
+  ],
+  [
+   "js/admin/discography.js",
+   3,
+   "js/admin/shared.js"
+  ],
+  [
+   "js/admin/discography.js",
+   4,
+   "js/admin/writing.js"
+  ],
+  [
+   "js/admin/discography.js",
+   5,
+   "js/services/music-service.js"
+  ],
+  [
+   "js/admin/discography.js",
+   6,
+   "js/services/storage.js"
+  ],
+  [
+   "js/admin/discography.js",
+   7,
+   "js/admin/music-review-autofill.js"
+  ],
+  [
+   "js/admin/gallery-photo-import.js",
+   1,
+   "js/admin/photo-order.js"
+  ],
+  [
+   "js/admin/gallery-photo-import.js",
+   2,
+   "js/admin/folders.js"
+  ],
+  [
+   "js/admin/gallery-photo-import.js",
+   3,
+   "js/lib/photo-import.js"
+  ],
+  [
+   "js/admin/gallery-publication.js",
+   1,
+   "js/lib/supabase-client.js"
+  ],
+  [
+   "js/admin/gallery-publication.js",
+   2,
+   "js/services/gallery-album-service.js"
+  ],
+  [
+   "js/admin/gallery-publication.js",
+   3,
+   "js/admin/gallery-upload.js"
+  ],
+  [
+   "js/admin/gallery-upload.js",
+   1,
+   "js/lib/photo-import.js"
+  ],
+  [
+   "js/admin/gallery-upload.js",
+   2,
+   "js/lib/gallery-image.js"
+  ],
+  [
+   "js/admin/gallery-upload.js",
+   3,
+   "js/services/gallery-media.js"
+  ],
+  [
+   "js/admin/gallery-upload.js",
+   4,
+   "js/services/gallery-album-service.js"
+  ],
+  [
+   "js/admin/gallery.js",
+   1,
+   "js/lib/photo-import.js"
+  ],
+  [
+   "js/admin/gallery.js",
+   2,
+   "js/admin/catalog.js"
+  ],
+  [
+   "js/admin/gallery.js",
+   3,
+   "js/components/admin-nav.js"
+  ],
+  [
+   "js/admin/gallery.js",
+   4,
+   "js/lib/supabase-client.js"
+  ],
+  [
+   "js/admin/gallery.js",
+   5,
+   "js/lib/gallery-image.js"
+  ],
+  [
+   "js/admin/gallery.js",
+   6,
+   "js/admin/shared.js"
+  ],
+  [
+   "js/admin/gallery.js",
+   7,
+   "js/lib/auth.js"
+  ],
+  [
+   "js/admin/gallery.js",
+   8,
+   "js/lib/utils.js"
+  ],
+  [
+   "js/admin/gallery.js",
+   9,
+   "js/services/gallery-album-service.js"
+  ],
+  [
+   "js/admin/gallery.js",
+   12,
+   "js/services/gallery-service.js"
+  ],
+  [
+   "js/admin/gallery.js",
+   13,
+   "js/services/storage.js"
+  ],
+  [
+   "js/admin/gallery.js",
+   14,
+   "js/admin/gallery-photo-import.js"
+  ],
+  [
+   "js/admin/gallery.js",
+   15,
+   "js/admin/gallery-publication.js"
+  ],
+  [
+   "js/admin/gallery.js",
+   16,
+   "js/services/gallery-media.js"
+  ],
+  [
+   "js/admin/gallery.js",
+   17,
+   "js/admin/gallery-upload.js"
+  ],
+  [
+   "js/admin/home-albums.js",
+   1,
+   "js/services/site-settings-service.js"
+  ],
+  [
+   "js/admin/home-albums.js",
+   2,
+   "js/lib/home-albums.js"
+  ],
+  [
+   "js/admin/home-albums.js",
+   3,
+   "app/gallery-data.js"
+  ],
+  [
+   "js/admin/home-albums.js",
+   4,
+   "app/gallery-images.js"
+  ],
+  [
+   "js/admin/login.js",
+   1,
+   "js/lib/auth.js"
+  ],
+  [
+   "js/admin/music-review-autofill.js",
+   1,
+   "js/lib/utils.js"
+  ],
+  [
+   "js/admin/music-review-autofill.js",
+   2,
+   "js/services/music-service.js"
+  ],
+  [
+   "js/admin/music.js",
+   1,
+   "js/admin/discography.js"
+  ],
+  [
+   "js/admin/music.js",
+   2,
+   "js/admin/catalog.js"
+  ],
+  [
+   "js/admin/music.js",
+   3,
+   "js/components/admin-nav.js"
+  ],
+  [
+   "js/admin/music.js",
+   5,
+   "js/admin/shared.js"
+  ],
+  [
+   "js/admin/music.js",
+   6,
+   "js/lib/utils.js"
+  ],
+  [
+   "js/admin/music.js",
+   7,
+   "js/admin/music-review-autofill.js"
+  ],
+  [
+   "js/admin/music.js",
+   14,
+   "js/services/music-service.js"
+  ],
+  [
+   "js/admin/music.js",
+   26,
+   "js/services/storage.js"
+  ],
+  [
+   "js/admin/notes.js",
+   1,
+   "js/admin/writing.js"
+  ],
+  [
+   "js/admin/notes.js",
+   2,
+   "js/admin/shared.js"
+  ],
+  [
+   "js/admin/notes.js",
+   3,
+   "js/services/notes-service.js"
+  ],
+  [
+   "js/admin/notes.js",
+   4,
+   "js/lib/supabase-client.js"
+  ],
+  [
+   "js/admin/notes.js",
+   5,
+   "js/lib/utils.js"
+  ],
+  [
+   "js/admin/posts.js",
+   1,
+   "js/admin/writing.js"
+  ],
+  [
+   "js/admin/posts.js",
+   2,
+   "js/admin/shared.js"
+  ],
+  [
+   "js/admin/posts.js",
+   3,
+   "js/services/posts-service.js"
+  ],
+  [
+   "js/admin/posts.js",
+   4,
+   "js/services/storage.js"
+  ],
+  [
+   "js/admin/posts.js",
+   5,
+   "js/lib/utils.js"
+  ],
+  [
+   "js/admin/shared.js",
+   1,
+   "js/admin/catalog.js"
+  ],
+  [
+   "js/admin/shared.js",
+   2,
+   "js/components/admin-nav.js"
+  ],
+  [
+   "js/admin/shared.js",
+   3,
+   "js/lib/auth.js"
+  ],
+  [
+   "js/admin/shared.js",
+   4,
+   "js/lib/utils.js"
+  ],
+  [
+   "js/admin/writing.js",
+   1,
+   "js/lib/utils.js"
+  ],
+  [
+   "js/admin/writing.js",
+   2,
+   "js/components/admin-nav.js"
+  ],
+  [
+   "js/admin/writing.js",
+   3,
+   "js/admin/shared.js"
+  ],
+  [
+   "js/admin/writing.js",
+   4,
+   "js/services/storage.js"
+  ],
+  [
+   "js/components/background-music.js",
+   1,
+   "js/services/music-service.js"
+  ],
+  [
+   "js/components/global-header.js",
+   1,
+   "js/lib/site-config.js"
+  ],
+  [
+   "js/lib/auth.js",
+   1,
+   "js/lib/supabase-client.js"
+  ],
+  [
+   "js/lib/photo-import.js",
+   92,
+   "js/vendor/exifr-7.1.3.js"
+  ],
+  [
+   "js/main.js",
+   1,
+   "js/components/global-header.js"
+  ],
+  [
+   "js/main.js",
+   2,
+   "js/components/sidebar.js"
+  ],
+  [
+   "js/main.js",
+   3,
+   "js/components/content-protection.js"
+  ],
+  [
+   "js/pages/gallery.js",
+   1,
+   "js/services/gallery-service.js"
+  ],
+  [
+   "js/pages/gallery.js",
+   2,
+   "js/lib/utils.js"
+  ],
+  [
+   "js/pages/home.js",
+   1,
+   "js/services/notes-service.js"
+  ],
+  [
+   "js/pages/home.js",
+   2,
+   "js/services/posts-service.js"
+  ],
+  [
+   "js/pages/home.js",
+   3,
+   "js/services/gallery-service.js"
+  ],
+  [
+   "js/pages/home.js",
+   4,
+   "js/services/music-service.js"
+  ],
+  [
+   "js/pages/home.js",
+   5,
+   "js/services/site-settings-service.js"
+  ],
+  [
+   "js/pages/home.js",
+   6,
+   "js/lib/utils.js"
+  ],
+  [
+   "js/pages/music.js",
+   1,
+   "js/services/music-service.js"
+  ],
+  [
+   "js/pages/music.js",
+   6,
+   "js/lib/utils.js"
+  ],
+  [
+   "js/pages/notes.js",
+   1,
+   "js/services/notes-service.js"
+  ],
+  [
+   "js/pages/notes.js",
+   2,
+   "js/lib/utils.js"
+  ],
+  [
+   "js/pages/post.js",
+   1,
+   "js/services/posts-service.js"
+  ],
+  [
+   "js/pages/post.js",
+   2,
+   "js/lib/utils.js"
+  ],
+  [
+   "js/pages/writing.js",
+   1,
+   "js/services/posts-service.js"
+  ],
+  [
+   "js/pages/writing.js",
+   2,
+   "js/lib/utils.js"
+  ],
+  [
+   "js/services/gallery-album-service.js",
+   1,
+   "js/lib/supabase-client.js"
+  ],
+  [
+   "js/services/gallery-media.js",
+   1,
+   "js/lib/supabase-client.js"
+  ],
+  [
+   "js/services/gallery-media.js",
+   2,
+   "js/lib/gallery-image.js"
+  ],
+  [
+   "js/services/gallery-service.js",
+   1,
+   "js/lib/supabase-client.js"
+  ],
+  [
+   "js/services/music-service.js",
+   1,
+   "js/lib/supabase-client.js"
+  ],
+  [
+   "js/services/music-service.js",
+   2,
+   "js/lib/utils.js"
+  ],
+  [
+   "js/services/notes-service.js",
+   1,
+   "js/lib/supabase-client.js"
+  ],
+  [
+   "js/services/notes-service.js",
+   2,
+   "js/lib/utils.js"
+  ],
+  [
+   "js/services/posts-service.js",
+   1,
+   "js/lib/supabase-client.js"
+  ],
+  [
+   "js/services/site-settings-service.js",
+   1,
+   "js/lib/supabase-client.js"
+  ],
+  [
+   "js/services/storage.js",
+   1,
+   "js/lib/supabase-client.js"
+  ],
+  [
+   "scripts/sync-public-header.mjs",
+   2,
+   "js/components/global-header.js"
+  ]
+ ],
+ "long": [
+  [
+   "astro-site/public/app/album-viewer.js",
+   3,
+   417,
+   "createAlbumViewer"
+  ],
+  [
+   "astro-site/public/app/creation-calendar.js",
+   22,
+   167,
+   "mountCreationCalendar"
+  ],
+  [
+   "astro-site/public/app/deck.js",
+   76,
+   194,
+   "mountDeck"
+  ],
+  [
+   "astro-site/public/app/gallery.js",
+   128,
+   385,
+   "mountGallery"
+  ],
+  [
+   "astro-site/public/app/home-layout.js",
+   1,
+   98,
+   "layoutController"
+  ],
+  [
+   "astro-site/public/app/home-previews.js",
+   58,
+   135,
+   "animateNotes"
+  ],
+  [
+   "astro-site/public/app/home-previews.js",
+   149,
+   261,
+   "mountPreviews"
+  ],
+  [
+   "astro-site/public/app/home.js",
+   17,
+   427,
+   "mountHome"
+  ],
+  [
+   "astro-site/public/app/mini-deck.js",
+   31,
+   111,
+   "mountMiniDeck"
+  ],
+  [
+   "astro-site/public/app/notes.js",
+   5,
+   1271,
+   "mountNotes"
+  ],
+  [
+   "astro-site/public/app/notes.js",
+   367,
+   477,
+   "openNoteModal"
+  ],
+  [
+   "astro-site/public/app/notes.js",
+   568,
+   641,
+   "renderTimeline"
+  ],
+  [
+   "astro-site/public/app/notes.js",
+   691,
+   779,
+   "buildGraph"
+  ],
+  [
+   "astro-site/public/app/notes.js",
+   799,
+   879,
+   "renderGraph"
+  ],
+  [
+   "astro-site/public/app/notes.js",
+   1049,
+   1247,
+   "initEvents"
+  ],
+  [
+   "astro-site/public/app/photo-wall.js",
+   10,
+   203,
+   "mountPhotoWall"
+  ],
+  [
+   "astro-site/src/dev/design-editor/editor.js",
+   340,
+   415,
+   "tree"
+  ],
+  [
+   "astro-site/src/dev/design-editor/editor.js",
+   446,
+   712,
+   "props"
+  ],
+  [
+   "astro-site/src/dev/design-editor/editor.js",
+   496,
+   576,
+   "num"
+  ],
+  [
+   "astro-site/src/dev/design-editor/editor.js",
+   785,
+   885,
+   "point"
+  ],
+  [
+   "astro-site/src/dev/design-editor/editor.js",
+   936,
+   1009,
+   "mount"
+  ],
+  [
+   "astro-site/src/dev/design-editor/server.mjs",
+   6,
+   93,
+   "designServer"
+  ],
+  [
+   "astro-site/src/dev/design-editor/server.mjs",
+   12,
+   90,
+   null
+  ],
+  [
+   "browser-extension/popup.js",
+   213,
+   289,
+   null
+  ],
+  [
+   "js/admin/dashboard.js",
+   223,
+   393,
+   "bindHeroCoverForm"
+  ],
+  [
+   "js/admin/dashboard.js",
+   254,
+   392,
+   null
+  ],
+  [
+   "js/admin/discography.js",
+   77,
+   179,
+   "setupLibrary"
+  ],
+  [
+   "js/admin/gallery-photo-import.js",
+   8,
+   454,
+   "createPhotoImporter"
+  ],
+  [
+   "js/admin/gallery-photo-import.js",
+   231,
+   308,
+   "startBatch"
+  ],
+  [
+   "js/admin/home-albums.js",
+   6,
+   101,
+   "initHomeAlbums"
+  ],
+  [
+   "js/admin/music.js",
+   484,
+   574,
+   "bindItemForm"
+  ],
+  [
+   "js/admin/music.js",
+   502,
+   573,
+   null
+  ],
+  [
+   "js/admin/music.js",
+   646,
+   764,
+   "bindReviewForm"
+  ],
+  [
+   "js/admin/music.js",
+   691,
+   763,
+   null
+  ],
+  [
+   "js/admin/notes.js",
+   74,
+   202,
+   "initNotesAdminPage"
+  ],
+  [
+   "js/admin/photo-order.js",
+   2,
+   94,
+   "bindPhotoOrder"
+  ],
+  [
+   "js/admin/posts.js",
+   69,
+   155,
+   "initPostsAdminPage"
+  ],
+  [
+   "js/components/background-music.js",
+   17,
+   97,
+   "meter"
+  ],
+  [
+   "js/components/background-music.js",
+   135,
+   251,
+   "createPlayer"
+  ],
+  [
+   "js/components/sidebar.js",
+   5,
+   92,
+   "normalizeSidebar"
+  ],
+  [
+   "js/pages/gallery.js",
+   414,
+   530,
+   "renderGrid"
+  ],
+  [
+   "js/pages/home.js",
+   638,
+   745,
+   "renderBrowseGrid"
+  ],
+  [
+   "js/pages/music.js",
+   8,
+   291,
+   "mountPage"
+  ],
+  [
+   "js/pages/notes.js",
+   365,
+   472,
+   "openNoteModal"
+  ],
+  [
+   "js/pages/notes.js",
+   563,
+   636,
+   "renderTimeline"
+  ],
+  [
+   "js/pages/notes.js",
+   686,
+   774,
+   "buildGraph"
+  ],
+  [
+   "js/pages/notes.js",
+   794,
+   874,
+   "renderGraph"
+  ],
+  [
+   "js/pages/notes.js",
+   1042,
+   1240,
+   "initEvents"
+  ],
+  [
+   "js/pages/writing.js",
+   4,
+   215,
+   "mountPage"
+  ],
+  [
+   "scripts/migrate-content.js",
+   23,
+   94,
+   "main"
+  ],
+  [
+   "scripts/migrate-content.js",
+   178,
+   254,
+   "buildDatasets"
+  ],
+  [
+   "supabase/functions/backfill-note-titles/index.ts",
+   120,
+   197,
+   null
+  ],
+  [
+   "supabase/functions/generate-note-title/index.ts",
+   70,
+   154,
+   null
+  ],
+  [
+   "supabase/functions/import-x-manual/index.ts",
+   190,
+   319,
+   null
+  ]
+ ],
+ "cycles": [
+  [
+   "js/admin/catalog.js",
+   "js/admin/shared.js",
+   "js/admin/catalog.js"
+  ]
+ ]
+}

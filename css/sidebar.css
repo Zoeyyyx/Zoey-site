@@ -7,8 +7,8 @@
   height: auto;
   margin: 0;
   padding: 0;
-  background: linear-gradient(180deg, rgba(247, 240, 230, 0.96), rgba(243, 235, 224, 0.9));
-  border-right: 1px solid rgba(94, 79, 65, 0.1);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 96%, transparent), color-mix(in srgb, var(--surface-subtle) 90%, transparent));
+  border-right: 1px solid var(--border);
   box-sizing: border-box;
   overflow: hidden;
   z-index: 40;
@@ -55,7 +55,7 @@
 .sidebar-divider {
   height: 1px;
   margin: 18px 0 16px;
-  background: rgba(94, 79, 65, 0.12);
+  background: var(--surface-subtle);
 }
 
 .sidebar-body {
@@ -71,17 +71,16 @@
 .sidebar-section + .sidebar-section {
   margin-top: 18px;
   padding-top: 18px;
-  border-top: 1px solid rgba(94, 79, 65, 0.08);
+  border-top: 1px solid var(--border);
 }
 
 .sidebar-action-group {
   display: block;
 }
 
-.sidebar-action,
+.sidebar-action:not(.view-toggle),
 .subpage-sidebar-left .writing-category-button,
 .subpage-sidebar-left .visual-filter-button,
-.subpage-sidebar-left .view-toggle,
 .subpage-sidebar-left .subpage-side-list > a,
 .subpage-sidebar-left .subpage-side-list > span,
 .subpage-sidebar-left .subpage-side-chip-row > .subpage-side-chip,
@@ -106,10 +105,9 @@
   position: relative;
 }
 
-.sidebar-action::before,
+.sidebar-action:not(.view-toggle)::before,
 .subpage-sidebar-left .writing-category-button::before,
 .subpage-sidebar-left .visual-filter-button::before,
-.subpage-sidebar-left .view-toggle::before,
 .subpage-sidebar-left .subpage-side-list > a::before,
 .subpage-sidebar-left .subpage-side-list > span::before,
 .subpage-sidebar-left .subpage-side-chip-row > .subpage-side-chip::before,
@@ -118,13 +116,12 @@
   display: none;
 }
 
-.sidebar-action + .sidebar-action,
+.sidebar-action + .sidebar-action:not(.view-toggle),
 .subpage-sidebar-left .writing-category-button + .writing-category-button,
 .subpage-sidebar-left .visual-filter-button + .visual-filter-button,
-.subpage-sidebar-left .view-toggle + .view-toggle,
 .subpage-sidebar-left .subpage-side-list > * + *,
 .subpage-sidebar-left .subpage-side-chip-row > * + * {
-  border-top: 1px solid rgba(94, 79, 65, 0.08);
+  border-top: 1px solid var(--border);
 }
 
 .sidebar-action strong,
@@ -148,18 +145,11 @@
 
 .subpage-sidebar-left .subpage-side-list,
 .subpage-sidebar-left .subpage-side-chip-row,
-.subpage-sidebar-left .notes-view-switch,
 .subpage-sidebar-left .writing-category-nav,
 .subpage-sidebar-left .visual-filter {
   display: block;
   margin: 0;
   padding: 0;
-}
-
-.subpage-sidebar-left .notes-view-switch {
-  border: 0;
-  border-radius: 0;
-  background: transparent;
 }
 
 .subpage-sidebar-left .visual-filter {
@@ -172,9 +162,8 @@
 
 .subpage-sidebar-left .writing-category-button:hover,
 .subpage-sidebar-left .visual-filter-button:hover,
-.subpage-sidebar-left .view-toggle:hover,
 .subpage-sidebar-left .subpage-side-list > a:hover {
-  background: rgba(94, 79, 65, 0.05);
+  background: var(--hover);
   color: var(--text);
   box-shadow: none;
   transform: none;
@@ -182,14 +171,12 @@
 
 .subpage-sidebar-left .writing-category-button:hover::before,
 .subpage-sidebar-left .visual-filter-button:hover::before,
-.subpage-sidebar-left .view-toggle:hover::before,
 .subpage-sidebar-left .subpage-side-list > a:hover::before {
   display: none;
 }
 
 .subpage-sidebar-left .writing-category-button.is-active,
 .subpage-sidebar-left .visual-filter-button.is-active,
-.subpage-sidebar-left .view-toggle.is-active,
 .subpage-sidebar-left .subpage-side-list > .is-active,
 .subpage-sidebar-left .subpage-side-list > [aria-current="page"] {
   background: transparent;
@@ -201,7 +188,6 @@
 
 .subpage-sidebar-left .writing-category-button.is-active::after,
 .subpage-sidebar-left .visual-filter-button.is-active::after,
-.subpage-sidebar-left .view-toggle.is-active::after,
 .subpage-sidebar-left .subpage-side-list > .is-active::after,
 .subpage-sidebar-left .subpage-side-list > [aria-current="page"]::after {
   content: "";
@@ -212,109 +198,15 @@
   width: min(76px, 46%);
   height: 3px;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--color-yellow-soft, #ffd75a), var(--color-yellow, #f2b705));
+  background: linear-gradient(90deg, var(--color-yellow-soft, var(--highlight)), var(--color-yellow, var(--highlight)));
   transform: none;
 }
 
 .subpage-sidebar-left .writing-category-button.is-active::before,
 .subpage-sidebar-left .visual-filter-button.is-active::before,
-.subpage-sidebar-left .view-toggle.is-active::before,
 .subpage-sidebar-left .subpage-side-list > .is-active::before,
 .subpage-sidebar-left .subpage-side-list > [aria-current="page"]::before {
   display: none;
-}
-
-body[data-page="notes"] .subpage-sidebar-left {
-  background: linear-gradient(180deg, rgba(27, 24, 22, 0.985), rgba(20, 18, 17, 0.96));
-  border-right-color: rgba(255, 255, 255, 0.08);
-}
-
-body[data-page="notes"] .sidebar-description {
-  color: rgba(232, 222, 212, 0.72);
-}
-
-body[data-page="notes"] .sidebar-divider {
-  background: rgba(255, 255, 255, 0.1);
-}
-
-body[data-page="notes"] .sidebar-section + .sidebar-section {
-  border-top-color: rgba(255, 255, 255, 0.08);
-}
-
-body[data-page="notes"] .sidebar-action,
-body[data-page="notes"] .subpage-sidebar-left .writing-category-button,
-body[data-page="notes"] .subpage-sidebar-left .visual-filter-button,
-body[data-page="notes"] .subpage-sidebar-left .view-toggle,
-body[data-page="notes"] .subpage-sidebar-left .subpage-side-list > a,
-body[data-page="notes"] .subpage-sidebar-left .subpage-side-list > span,
-body[data-page="notes"] .subpage-sidebar-left .subpage-side-chip-row > .subpage-side-chip,
-body[data-page="notes"] .subpage-sidebar-left .subpage-side-chip-row > a,
-body[data-page="notes"] .subpage-sidebar-left .subpage-side-chip-row > button {
-  color: rgba(232, 222, 212, 0.74);
-}
-
-body[data-page="notes"] .sidebar-action::before,
-body[data-page="notes"] .subpage-sidebar-left .writing-category-button::before,
-body[data-page="notes"] .subpage-sidebar-left .visual-filter-button::before,
-body[data-page="notes"] .subpage-sidebar-left .view-toggle::before,
-body[data-page="notes"] .subpage-sidebar-left .subpage-side-list > a::before,
-body[data-page="notes"] .subpage-sidebar-left .subpage-side-list > span::before,
-body[data-page="notes"] .subpage-sidebar-left .subpage-side-chip-row > .subpage-side-chip::before,
-body[data-page="notes"] .subpage-sidebar-left .subpage-side-chip-row > a::before,
-body[data-page="notes"] .subpage-sidebar-left .subpage-side-chip-row > button::before {
-  border-color: rgba(232, 222, 212, 0.32);
-}
-
-body[data-page="notes"] .sidebar-action + .sidebar-action,
-body[data-page="notes"] .subpage-sidebar-left .writing-category-button + .writing-category-button,
-body[data-page="notes"] .subpage-sidebar-left .visual-filter-button + .visual-filter-button,
-body[data-page="notes"] .subpage-sidebar-left .view-toggle + .view-toggle,
-body[data-page="notes"] .subpage-sidebar-left .subpage-side-list > * + *,
-body[data-page="notes"] .subpage-sidebar-left .subpage-side-chip-row > * + * {
-  border-top-color: rgba(255, 255, 255, 0.08);
-}
-
-body[data-page="notes"] .sidebar-action small,
-body[data-page="notes"] .subpage-sidebar-left .subpage-side-list small,
-body[data-page="notes"] .subpage-sidebar-left .writing-category-button small {
-  color: rgba(232, 222, 212, 0.52);
-}
-
-body[data-page="notes"] .subpage-sidebar-left .writing-category-button:hover,
-body[data-page="notes"] .subpage-sidebar-left .visual-filter-button:hover,
-body[data-page="notes"] .subpage-sidebar-left .view-toggle:hover,
-body[data-page="notes"] .subpage-sidebar-left .subpage-side-list > a:hover {
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(250, 245, 238, 0.96);
-}
-
-body[data-page="notes"] .subpage-sidebar-left .writing-category-button:hover::before,
-body[data-page="notes"] .subpage-sidebar-left .visual-filter-button:hover::before,
-body[data-page="notes"] .subpage-sidebar-left .view-toggle:hover::before,
-body[data-page="notes"] .subpage-sidebar-left .subpage-side-list > a:hover::before {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: rgba(250, 245, 238, 0.52);
-}
-
-body[data-page="notes"] .subpage-sidebar-left .writing-category-button.is-active,
-body[data-page="notes"] .subpage-sidebar-left .visual-filter-button.is-active,
-body[data-page="notes"] .subpage-sidebar-left .view-toggle.is-active,
-body[data-page="notes"] .subpage-sidebar-left .subpage-side-list > .is-active,
-body[data-page="notes"] .subpage-sidebar-left .subpage-side-list > [aria-current="page"] {
-  background: transparent;
-  color: rgba(250, 245, 238, 0.96);
-  font-weight: 600;
-  box-shadow: none;
-  transform: none;
-}
-
-body[data-page="notes"] .subpage-sidebar-left .writing-category-button.is-active::before,
-body[data-page="notes"] .subpage-sidebar-left .visual-filter-button.is-active::before,
-body[data-page="notes"] .subpage-sidebar-left .view-toggle.is-active::before,
-body[data-page="notes"] .subpage-sidebar-left .subpage-side-list > .is-active::before,
-body[data-page="notes"] .subpage-sidebar-left .subpage-side-list > [aria-current="page"]::before {
-  background: rgba(255, 255, 255, 0.24);
-  border-color: rgba(250, 245, 238, 0.58);
 }
 
 @media (max-width: 980px) {

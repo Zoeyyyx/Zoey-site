@@ -1,0 +1,347 @@
+{
+ "errors": [
+  "Failed to load resource: net::ERR_FAILED"
+ ],
+ "external": [
+  "cdn.jsdelivr.net",
+  "fonts.googleapis.com"
+ ],
+ "status": 200,
+ "url": "/Zoey-site/gallery.html",
+ "info": {
+  "text": "Zoey\n碎碎念\nNOTES\n视觉\nVISUAL\n音乐\nMUSIC\n文章\nWRITING\n探索\nEXPLORE\n视觉\n全部\n摄影\n绘画\n画册目录\n00\n\n这个分类下还没有已发布的画册。",
+  "wide": 753,
+  "perf": {
+   "cls": 0.008631148726851853,
+   "long": [],
+   "lcp": [
+    156,
+    "album-status"
+   ]
+  },
+  "calls": [
+   "background_music_tracks",
+   "gallery_albums",
+   "gallery_items"
+  ],
+  "load": 166.59999999962747,
+  "paint": [
+   156,
+   156
+  ],
+  "res": [
+   [
+    "/Zoey-site/nav-fonts/brand.woff2",
+    1532,
+    1232,
+    27
+   ],
+   [
+    "/Zoey-site/nav-fonts/zh.woff2",
+    3472,
+    3172,
+    42
+   ],
+   [
+    "/Zoey-site/nav-fonts/en.woff2",
+    5636,
+    5336,
+    42
+   ],
+   [
+    "/Zoey-site/app/site.css",
+    755,
+    455,
+    42
+   ],
+   [
+    "/Zoey-site/astro-static/ClientRouter.astro_astro_type_script_index_0_lang.B5ach58y.js",
+    6101,
+    5801,
+    44
+   ],
+   [
+    "/Zoey-site/astro-static/Layout.DNDI8Phn.css",
+    2130,
+    1830,
+    48
+   ],
+   [
+    "/Zoey-site/astro-static/gallery.Q1NiKoMA.css",
+    3305,
+    3005,
+    48
+   ],
+   [
+    "/Zoey-site/assets/brand/zoey-v2.2.svg",
+    865,
+    565,
+    49
+   ],
+   [
+    "/Zoey-site/js/lib/runtime-config.js",
+    623,
+    323,
+    49
+   ],
+   [
+    "/Zoey-site/app/site.js",
+    1184,
+    884,
+    49
+   ],
+   [
+    "/Zoey-site/css/base.css",
+    988,
+    688,
+    15
+   ],
+   [
+    "/Zoey-site/css/shared.css",
+    1759,
+    1459,
+    16
+   ],
+   [
+    "/Zoey-site/css/layout.css",
+    2708,
+    2408,
+    17
+   ],
+   [
+    "/Zoey-site/css/sidebar.css",
+    2001,
+    1701,
+    17
+   ],
+   [
+    "/Zoey-site/css/components.css",
+    2241,
+    1941,
+    17
+   ],
+   [
+    "/Zoey-site/css/header.css",
+    2570,
+    2270,
+    17
+   ],
+   [
+    "/Zoey-site/css/home.css",
+    5845,
+    5545,
+    22
+   ],
+   [
+    "/Zoey-site/css/pages/notes.css",
+    6102,
+    5802,
+    22
+   ],
+   [
+    "/Zoey-site/css/theme.css",
+    26445,
+    26145,
+    26
+   ],
+   [
+    "/Zoey-site/js/components/global-header.js",
+    2157,
+    1857,
+    9
+   ],
+   [
+    "/Zoey-site/js/components/sidebar.js",
+    1209,
+    909,
+    10
+   ],
+   [
+    "/Zoey-site/js/components/background-music.js",
+    4152,
+    3852,
+    10
+   ],
+   [
+    "/Zoey-site/js/components/content-protection.js",
+    954,
+    654,
+    10
+   ],
+   [
+    "/Zoey-site/js/lib/site-config.js",
+    1065,
+    765,
+    6
+   ],
+   [
+    "/Zoey-site/js/services/music-service.js",
+    1799,
+    1499,
+    6
+   ],
+   [
+    "/Zoey-site/js/lib/supabase-client.js",
+    1214,
+    914,
+    5
+   ],
+   [
+    "/Zoey-site/js/lib/utils.js",
+    1695,
+    1395,
+    6
+   ],
+   [
+    "/Zoey-site/app/gallery.js",
+    5348,
+    5048,
+    8
+   ],
+   [
+    "/Zoey-site/assets/brand/zoey-v2.2.svg",
+    865,
+    565,
+    6
+   ],
+   [
+    "/Zoey-site/app/gallery-images.js",
+    1645,
+    1345,
+    10
+   ],
+   [
+    "/Zoey-site/js/lib/auth.js",
+    944,
+    644,
+    10
+   ],
+   [
+    "/Zoey-site/app/gallery-data.js",
+    1878,
+    1578,
+    11
+   ],
+   [
+    "/Zoey-site/app/album-viewer.js",
+    5070,
+    4770,
+    12
+   ],
+   [
+    "/Zoey-site/assets/brand/zoey-v2.2.ico",
+    42217,
+    41917,
+    10
+   ],
+   [
+    "/Zoey-site/app/published.js",
+    996,
+    696,
+    14
+   ]
+  ],
+  "style": [
+   [
+    "topbar global-header zoey-header",
+    "flex",
+    "fixed",
+    "Inter, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "16px",
+    "rgb(31, 45, 74)",
+    "1",
+    "matrix(1, 0, 0, 1, 0, 0)",
+    {
+     "x": 0,
+     "y": 0,
+     "width": 753,
+     "height": 88,
+     "top": 0,
+     "right": 753,
+     "bottom": 88,
+     "left": 0
+    }
+   ],
+   [
+    "nav-sound",
+    "block",
+    "relative",
+    "Inter, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "16px",
+    "rgb(31, 45, 74)",
+    "1",
+    "none",
+    {
+     "x": 147,
+     "y": 19.5,
+     "width": 102,
+     "height": 48,
+     "top": 19.5,
+     "right": 249,
+     "bottom": 67.5,
+     "left": 147
+    }
+   ],
+   [
+    "global-header-menu",
+    "none",
+    "static",
+    "Inter, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "16px",
+    "rgb(47, 37, 28)",
+    "1",
+    "none",
+    {
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 0,
+     "left": 0
+    }
+   ],
+   [
+    "subpage-main visual-page album-page",
+    "grid",
+    "static",
+    "\"Noto Serif SC\", \"Songti SC\", SimSun, Georgia, serif",
+    "16px",
+    "rgb(22, 36, 58)",
+    "1",
+    "none",
+    {
+     "x": 0,
+     "y": 88,
+     "width": 753,
+     "height": 832,
+     "top": 88,
+     "right": 753,
+     "bottom": 920,
+     "left": 0
+    }
+   ],
+   [
+    "subpage-sidebar-left",
+    "block",
+    "static",
+    "\"Noto Serif SC\", \"Songti SC\", SimSun, Georgia, serif",
+    "16px",
+    "rgb(22, 36, 58)",
+    "1",
+    "none",
+    {
+     "x": 0,
+     "y": 88,
+     "width": 753,
+     "height": 193.6875,
+     "top": 88,
+     "right": 753,
+     "bottom": 281.6875,
+     "left": 0
+    }
+   ]
+  ]
+ }
+}

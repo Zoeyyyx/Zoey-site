@@ -1,4 +1,4 @@
-﻿.tool-home-page,
+.tool-home-page,
 .tool-detail-page {
   gap: 20px;
 }
@@ -49,9 +49,9 @@
   min-height: 30px;
   padding: 0 12px;
   border-radius: 999px;
-  border: 1px solid rgba(92, 76, 60, 0.1);
-  background: rgba(255, 255, 255, 0.76);
-  color: #5f5349;
+  border: 1px solid var(--border);
+  background: var(--surface-light);
+  color: var(--text-secondary);
   font-size: 0.78rem;
 }
 
@@ -59,28 +59,28 @@
   min-height: 0;
   align-content: start;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(247, 241, 233, 0.94)),
-    radial-gradient(circle at top right, rgba(242, 231, 210, 0.5), transparent 42%);
+    linear-gradient(180deg, color-mix(in srgb, var(--bg) 96%, transparent), color-mix(in srgb, var(--bg) 94%, transparent)),
+    radial-gradient(circle at top right, color-mix(in srgb, var(--surface-subtle) 50%, transparent), transparent 42%);
 }
 
 .tool-card-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 16px 30px rgba(83, 68, 51, 0.1);
+  box-shadow: 0 16px 30px color-mix(in srgb, var(--text-primary) 10%, transparent);
 }
 
 .tool-card-muted {
   min-height: 220px;
-  background: rgba(250, 247, 241, 0.76);
+  background: var(--surface-light);
 }
 
 .tool-card-muted:hover {
   transform: translateY(-1px);
-  box-shadow: 0 12px 24px rgba(83, 68, 51, 0.06);
+  box-shadow: 0 12px 24px color-mix(in srgb, var(--text-primary) 6%, transparent);
 }
 
 .tool-card-state-muted {
-  color: #85776a;
-  background: rgba(252, 249, 244, 0.82);
+  color: var(--text-secondary);
+  background: var(--surface-light);
 }
 
 .tool-page-header {
@@ -147,9 +147,9 @@
   min-height: 30px;
   padding: 0 12px;
   border-radius: 999px;
-  border: 1px solid rgba(92, 76, 60, 0.08);
-  background: rgba(255, 255, 255, 0.72);
-  color: #6c5f55;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
   font-size: 0.78rem;
 }
 
@@ -162,8 +162,8 @@
   min-height: 44px;
   padding: 0 18px;
   border-radius: 999px;
-  border: 1px solid rgba(92, 76, 60, 0.12);
-  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--border);
+  background: var(--bg);
   color: var(--ink);
   transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
 }
@@ -172,8 +172,8 @@
 .tool-inline-link:hover,
 .tool-back-link:hover {
   transform: translateY(-1px);
-  box-shadow: 0 10px 22px rgba(83, 68, 51, 0.08);
-  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--text-primary) 8%, transparent);
+  background: var(--hover);
 }
 
 .tool-entry-card {

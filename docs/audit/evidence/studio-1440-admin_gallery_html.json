@@ -1,0 +1,325 @@
+{
+ "errors": [],
+ "external": [
+  "cdn.jsdelivr.net"
+ ],
+ "status": 200,
+ "url": "/Zoey-site/admin/gallery.html",
+ "info": {
+  "text": "Z\nZoey\n总览\n碎碎念\n视觉\n音乐\n文章\n退出\n视觉\n系列\n0\n单件作品\n0\n导入文件夹\n新建系列\n全部分类\n摄影\n绘画\n设计\n手稿\n全部状态\n草稿\n已发布\n\n暂无内容\n\n基本信息\n画册名称\n分类\n摄影\n绘画\n设计\n",
+  "wide": 1440,
+  "perf": {
+   "cls": 0,
+   "long": [],
+   "lcp": [
+    52,
+    "admin-notice"
+   ]
+  },
+  "calls": [
+   "admin_users",
+   "gallery_albums",
+   "gallery_items"
+  ],
+  "load": 102.5,
+  "paint": [
+   52,
+   52
+  ],
+  "res": [
+   [
+    "/Zoey-site/css/admin-gallery.css",
+    3590,
+    3290,
+    10
+   ],
+   [
+    "/Zoey-site/css/studio.css",
+    4369,
+    4069,
+    13
+   ],
+   [
+    "/Zoey-site/js/lib/runtime-config.js",
+    623,
+    323,
+    12
+   ],
+   [
+    "/Zoey-site/js/admin/gallery.js",
+    9444,
+    9144,
+    13
+   ],
+   [
+    "/Zoey-site/js/lib/photo-import.js",
+    3352,
+    3052,
+    5
+   ],
+   [
+    "/Zoey-site/js/lib/supabase-client.js",
+    1214,
+    914,
+    10
+   ],
+   [
+    "/Zoey-site/js/admin/catalog.js",
+    1706,
+    1406,
+    11
+   ],
+   [
+    "/Zoey-site/js/components/admin-nav.js",
+    2243,
+    1943,
+    11
+   ],
+   [
+    "/Zoey-site/js/lib/gallery-image.js",
+    1319,
+    1019,
+    12
+   ],
+   [
+    "/Zoey-site/js/admin/shared.js",
+    2125,
+    1825,
+    12
+   ],
+   [
+    "/Zoey-site/js/lib/auth.js",
+    944,
+    644,
+    11
+   ],
+   [
+    "/Zoey-site/js/lib/utils.js",
+    1695,
+    1395,
+    14
+   ],
+   [
+    "/Zoey-site/js/services/gallery-service.js",
+    963,
+    663,
+    15
+   ],
+   [
+    "/Zoey-site/js/services/gallery-album-service.js",
+    1357,
+    1057,
+    16
+   ],
+   [
+    "/Zoey-site/js/services/storage.js",
+    2247,
+    1947,
+    16
+   ],
+   [
+    "/Zoey-site/js/admin/gallery-publication.js",
+    2402,
+    2102,
+    16
+   ],
+   [
+    "/Zoey-site/js/admin/gallery-photo-import.js",
+    5763,
+    5463,
+    16
+   ],
+   [
+    "/Zoey-site/js/services/gallery-media.js",
+    1733,
+    1433,
+    17
+   ],
+   [
+    "/Zoey-site/js/admin/gallery-upload.js",
+    3324,
+    3024,
+    17
+   ],
+   [
+    "/Zoey-site/js/admin/photo-order.js",
+    1469,
+    1169,
+    4
+   ],
+   [
+    "/Zoey-site/js/admin/folders.js",
+    1044,
+    744,
+    4
+   ],
+   [
+    "/Zoey-site/assets/brand/zoey-v2.2.svg",
+    865,
+    565,
+    3
+   ],
+   [
+    "/Zoey-site/assets/brand/zoey-v2.2.ico",
+    42217,
+    41917,
+    3
+   ]
+  ],
+  "style": [
+   [
+    "topbar admin-topbar",
+    "flex",
+    "fixed",
+    "Inter, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "14px",
+    "rgb(25, 29, 37)",
+    "1",
+    "none",
+    "0px",
+    "0px",
+    "21.7px",
+    {
+     "x": 0,
+     "y": 0,
+     "width": 76,
+     "height": 900,
+     "top": 0,
+     "right": 76,
+     "bottom": 900,
+     "left": 0
+    }
+   ],
+   [
+    "subpage-main admin-main gallery-admin",
+    "block",
+    "static",
+    "Inter, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "14px",
+    "rgb(25, 29, 37)",
+    "1",
+    "none",
+    "0px",
+    "0px",
+    "21.7px",
+    {
+     "x": 76,
+     "y": 0,
+     "width": 1364,
+     "height": 811.46875,
+     "top": 0,
+     "right": 1440,
+     "bottom": 811.46875,
+     "left": 76
+    }
+   ]
+  ]
+ },
+ "coverage": [
+  [
+   "/Zoey-site/css/admin-gallery.css",
+   15533,
+   6492
+  ],
+  [
+   "/Zoey-site/css/studio.css",
+   14728,
+   6708
+  ],
+  [
+   "/Zoey-site/js/lib/runtime-config.js",
+   323,
+   323
+  ],
+  [
+   "/Zoey-site/js/admin/gallery.js",
+   29710,
+   9288
+  ],
+  [
+   "/Zoey-site/js/lib/photo-import.js",
+   8016,
+   754
+  ],
+  [
+   "/Zoey-site/js/lib/supabase-client.js",
+   914,
+   618
+  ],
+  [
+   "/Zoey-site/js/admin/catalog.js",
+   2508,
+   533
+  ],
+  [
+   "/Zoey-site/js/components/admin-nav.js",
+   4179,
+   3714
+  ],
+  [
+   "/Zoey-site/js/lib/gallery-image.js",
+   2562,
+   262
+  ],
+  [
+   "/Zoey-site/js/lib/auth.js",
+   2071,
+   1024
+  ],
+  [
+   "/Zoey-site/js/admin/shared.js",
+   3822,
+   1567
+  ],
+  [
+   "/Zoey-site/js/lib/utils.js",
+   4272,
+   145
+  ],
+  [
+   "/Zoey-site/js/services/gallery-service.js",
+   2046,
+   150
+  ],
+  [
+   "/Zoey-site/js/services/storage.js",
+   3715,
+   690
+  ],
+  [
+   "/Zoey-site/js/admin/gallery-publication.js",
+   4921,
+   265
+  ],
+  [
+   "/Zoey-site/js/admin/gallery-photo-import.js",
+   16846,
+   4984
+  ],
+  [
+   "/Zoey-site/js/services/gallery-album-service.js",
+   3164,
+   1557
+  ],
+  [
+   "/Zoey-site/js/services/gallery-media.js",
+   3242,
+   749
+  ],
+  [
+   "/Zoey-site/js/admin/gallery-upload.js",
+   7997,
+   499
+  ],
+  [
+   "/Zoey-site/js/admin/photo-order.js",
+   3459,
+   603
+  ],
+  [
+   "/Zoey-site/js/admin/folders.js",
+   1405,
+   351
+  ]
+ ]
+}
